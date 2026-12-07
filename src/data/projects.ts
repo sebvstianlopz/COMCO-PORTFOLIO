@@ -2,11 +2,11 @@ import type { ImageMetadata } from 'astro';
 import type { L } from '../i18n';
 import { site } from '../config/site';
 
-const files = import.meta.glob<{ default: ImageMetadata }>('../assets/media/**/*.png', { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/media/**/*.{png,jpg}', { eager: true });
 
 export type MediaItem = { key: string; src: ImageMetadata; alt: L };
 export const media = (key: string, alt: L): MediaItem => {
-  const mod = files[`../assets/media/${key}.png`];
+  const mod = files[`../assets/media/${key}.png`] ?? files[`../assets/media/${key}.jpg`];
   if (!mod) throw new Error(`Missing media: ${key}`);
   return { key, src: mod.default, alt };
 };
@@ -30,6 +30,12 @@ export type Project = {
 };
 
 const a = (en: string, es: string): L => ({ en, es });
+
+/** The owner's photos, supplied by COMCO (full resolution, not stand-ins). */
+export const owner = {
+  portrait: media('owner/pink-hoodie', a('COMCO’s owner in a black hoodie against a pink wall', 'El dueño de COMCO con sudadera negra frente a una pared rosada')),
+  rooftop: media('owner/rooftop', a('COMCO’s owner on a rooftop at dusk, city lights behind', 'El dueño de COMCO en una azotea al atardecer, con las luces de la ciudad detrás')),
+};
 
 export const projects: Project[] = [
   {

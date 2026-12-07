@@ -37,7 +37,7 @@ project page opens on a red slide and ends with the next project.
 
 FIRST VIEWPORT: Cream. Poster-size "COMC" in red Anton, with the final "O" drawn as the logo's
 speech bubble and its three breathing dots. The script word "Portfolio" in ink overlaps the first
-letters. Three prints lie over the letters: a portrait in the centre (the owner's photo slot), two
+letters. Three prints lie over the letters: a portrait in the centre (the owner's photo, supplied by COMCO), two
 tilted polaroids at the sides, drifting with slow parallax. Below: the H1 "Where creators &
 entrepreneurs meet." on the left; the offer, the red Let's talk button and a ghost See the work
 button on the right. The header is transparent until scroll, then forms a cream pill.

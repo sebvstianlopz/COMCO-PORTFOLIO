@@ -6,7 +6,7 @@ import Print from '../components/Print.astro';
 import ScriptHead from '../components/ScriptHead.astro';
 import PhoneFeed from '../components/PhoneFeed.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { projects } from '../data/projects';
+import { projects, owner } from '../data/projects';
 import { pillars, whyPoints, brands } from '../data/services';
 import { useT, href, type Lang } from '../i18n';
 
@@ -19,7 +19,7 @@ const feeds = projects.flatMap((p) => p.feeds ?? []);
 const order = ['misraices', 'pidekeai', 'monarcafit', 'trompos'];
 feeds.sort((a, b) => order.findIndex((o) => a.handle.includes(o)) - order.findIndex((o) => b.handle.includes(o)));
 
-const portrait = bySlug('portraits').cover; // owner slot until the owner's photo arrives
+const portrait = owner.portrait;
 const owners = bySlug('monarca-fitness').cover;
 const bacardi = bySlug('brand-activations').cover;
 // Collage tilts, repeated per project so each panel has its own rhythm.
@@ -32,7 +32,7 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
       <span class="script poster__script">{t.heads.hero.s}</span>
       <span class="poster__word">COMC<span class="poster__o"><svg viewBox="0 0 100 106"><circle cx="50" cy="50" r="50" fill="currentColor" /><path d="M18 84 L4 105 L40 97 Z" fill="currentColor" /><g style="fill: var(--c-bg)"><circle cx="29" cy="50" r="7" /><circle cx="50" cy="50" r="7" /><circle cx="71" cy="50" r="7" /></g></svg></span></span>
       <span class="hero__float hero__float--portrait" data-depth="-0.05">
-        <Print item={portrait} lang={lang} display={250} tilt={-2} eager decorative i={1} />
+        <Print item={portrait} lang={lang} display={300} tilt={-2} ratio="4 / 5" eager decorative i={1} />
       </span>
       <span class="hero__float hero__float--a" data-depth="0.09">
         <Print item={owners} lang={lang} display={190} tilt={-6} ratio="4 / 5" eager decorative i={2} />
@@ -208,7 +208,7 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
   }
 
   .hero__float { position: absolute; z-index: 2; display: block; will-change: transform; }
-  .hero__float--portrait { left: 50%; bottom: 0; width: 15.5%; max-width: 260px; margin-left: -7.3%; }
+  .hero__float--portrait { left: 50%; bottom: 0; width: 16.5%; max-width: 300px; margin-left: -7.8%; }
   .hero__float--a { left: 5%; bottom: 2%; width: 13%; max-width: 210px; }
   .hero__float--b { right: 4%; top: 56%; width: 12%; max-width: 200px; z-index: 3; }
 

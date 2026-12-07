@@ -3,9 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Print from '../components/Print.astro';
 import ScriptHead from '../components/ScriptHead.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Button from '../components/Button.astro';
 import { whyPoints, brands } from '../data/services';
-import { projects } from '../data/projects';
-import { useT, type Lang } from '../i18n';
+import { projects, owner } from '../data/projects';
+import { site } from '../config/site';
+import { useT, href, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -20,6 +22,21 @@ const micro = bySlug('design').gallery[0] ?? bySlug('design').cover;
     <div class="head__copy">
       <p class="lead" data-reveal style="--i:1">{t.about.lead}</p>
       {t.about.body.map((b, i) => <p class="muted" data-reveal style={`--i:${i + 2}`}>{b}</p>)}
+    </div>
+  </section>
+
+  <section class="owner" aria-labelledby="owner-title">
+    <div class="wrap owner__grid">
+      <div class="owner__prints">
+        <Print item={owner.rooftop} lang={lang} display={460} tilt={-2.5} ratio="4 / 5" class="owner__big" />
+        <Print item={owner.portrait} lang={lang} display={300} tilt={3.5} ratio="4 / 5" i={1} class="owner__small" />
+      </div>
+      <div class="owner__copy">
+        <ScriptHead id="owner-title" s={t.heads.owner.s} m={t.heads.owner.m} class="owner__title" />
+        {site.owner.name && <p class="owner__name" data-reveal style="--i:1">{site.owner.name}</p>}
+        {site.owner.role[lang] && <p class="owner__role muted" data-reveal style="--i:2">{site.owner.role[lang]}</p>}
+        <div data-reveal style="--i:3"><Button href={href(lang, '/contact')} size="lg">{t.cta.talk}</Button></div>
+      </div>
     </div>
   </section>
 
@@ -63,6 +80,17 @@ const micro = bySlug('design').gallery[0] ?? bySlug('design').cover;
   .head :global(.page-title) { font-size: clamp(3.6rem, 1.6rem + 8.5vw, 9.5rem); line-height: 0.86; max-width: 11ch; }
   .head__copy { display: grid; gap: 1.25rem; max-width: 44rem; }
   @media (min-width: 960px) { .head__copy { margin-left: auto; width: 50%; } }
+
+  .owner { padding-bottom: var(--section); }
+  .owner__grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); align-items: center; }
+  @media (min-width: 960px) { .owner__grid { grid-template-columns: 7fr 5fr; } }
+  .owner__prints { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+  .owner :global(.owner__big) { grid-column: 1 / span 8; grid-row: 1; }
+  .owner :global(.owner__small) { grid-column: 7 / span 5; grid-row: 1; margin-bottom: -8%; position: relative; z-index: 1; }
+  .owner__copy { display: grid; gap: 1.1rem; justify-items: start; }
+  .owner :global(.owner__title) { font-size: var(--fs-h1); max-width: 10ch; margin-bottom: 0.75rem; }
+  .owner__name { font-family: var(--font-display); text-transform: uppercase; font-size: var(--fs-h3); line-height: 1; }
+  .owner__role { font-size: var(--fs-lead); margin-top: -0.4rem; }
 
   .micros { padding-bottom: var(--section); }
   .micros__grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }

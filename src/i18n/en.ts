@@ -57,6 +57,7 @@ const en = {
     about: { s: 'About us', m: 'We take on the heavy lifting.' },
     aboutWhy: { s: 'Why', m: 'An agency over a freelancer?' },
     brands: { s: 'Brands', m: 'We have worked with' },
+    owner: { s: 'The person', m: 'behind COMCO.' },
     contact: { s: 'Let’s', m: 'Connect.' },
     next: 'Next',
   },

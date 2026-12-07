@@ -10,6 +10,14 @@ export const site = {
    */
   whatsapp: '10000000000',
   whatsappIsPlaceholder: true,
+  /**
+   * The owner, shown on the About page. PLACEHOLDER: leave empty until COMCO confirms
+   * the name and title; the lines are hidden while empty.
+   */
+  owner: {
+    name: '',
+    role: { en: '', es: '' },
+  },
   instagram: {
     misraices: 'cafemisraices',
     pidekeai: 'pidekeai',

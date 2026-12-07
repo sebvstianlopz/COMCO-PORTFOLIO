@@ -58,6 +58,7 @@ const es: Dict = {
     about: { s: 'Nosotros', m: 'Cargamos con el peso.' },
     aboutWhy: { s: '¿Por qué', m: 'una agencia y no un freelancer?' },
     brands: { s: 'Marcas', m: 'con las que hemos trabajado' },
+    owner: { s: 'La persona', m: 'detrás de COMCO.' },
     contact: { s: 'Vamos a', m: 'Conectar.' },
     next: 'Siguiente',
   },

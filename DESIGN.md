@@ -263,7 +263,7 @@ The `Print` component lays a photo on the page. A `.print-wrap` carries `--tilt`
 Fixed header with the wordmark (118px) and Schibsted 500 links in muted ink; hover fills `veil`, the current page is ink with an underline. Transparent at the top, a frosted cream pill on scroll; on pages that open on a red slide it starts inverted. Below the breakpoint, a circular button holding the three dots opens a full-screen red-slide menu with large Anton links. A bordered pill toggles EN/ES.
 
 ### Wordmark and the Three-Dot Bubble (signature)
-The SVG wordmark (C, O, envelope M, C, then a solid speech bubble with three dots) recurs throughout: header mark, ghosted at 6% behind the closing slide, the poster "O" on Home with breathing dots, the primary button icon, and the menu glyph. In the closing red slide (`CtaBand`) a paper bubble types the visitor's first line when it scrolls into view, with a red caret; it links to the contact form with that line pre-filled.
+The SVG wordmark, redrawn from COMCO's logo (`source/owner/logo-marble.jpg`): thin round C and O, a square M with a shallow notch, C, then a solid oval speech bubble with three dots. It recurs throughout: header mark, ghosted at 6% behind the closing slide, the poster "O" on Home with breathing dots, the primary button icon, and the menu glyph. In the closing red slide (`CtaBand`) a paper bubble types the visitor's first line when it scrolls into view, with a red caret; it links to the contact form with that line pre-filled.
 
 ### Brand Marquee
 A slow (70s) horizontal band of brand names in Anton uppercase separated by small dots, with a circular pause/play button (`aria-pressed`). It starts paused under reduced motion.

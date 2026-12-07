@@ -1,26 +1,27 @@
 ---
 /**
- * COMCO wordmark, redrawn as SVG from the logo: one line, C · O · envelope "M" · C,
- * ending in a solid speech bubble with three typing dots.
+ * COMCO wordmark, redrawn as SVG from COMCO's logo (source/owner/logo-marble.jpg):
+ * thin round letters C, O, a square "M" with a shallow notch, C, then a solid oval
+ * speech bubble with three typing dots.
  */
 interface Props { class?: string; title?: string; animated?: boolean }
 const { class: cls, title = 'COMCO', animated = false } = Astro.props;
 ---
-<svg class:list={['wordmark', cls, { 'wordmark--typing': animated }]} viewBox="0 0 268 64" role="img" aria-label={title} fill="none">
-  <g stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M42.3 15.7 A23 23 0 1 0 42.3 48.3" />
-    <circle cx="76" cy="32" r="23" />
-    <path d="M107 55 V9 L129.5 31 L152 9 V55 Z" />
-    <path d="M200.3 15.7 A23 23 0 1 0 200.3 48.3" />
+<svg class:list={['wordmark', cls, { 'wordmark--typing': animated }]} viewBox="0 3 250 55" role="img" aria-label={title} fill="none">
+  <g stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M41.7 18.95 A21.2 21.2 0 1 0 41.7 45.05" />
+    <circle cx="69" cy="32" r="21.2" />
+    <path d="M97 10.8 L118 24.8 L139 10.8 V53.2 H97 Z" />
+    <path d="M185.1 18.95 A21.2 21.2 0 1 0 185.1 45.05" />
   </g>
   <g fill="currentColor">
-    <circle cx="238" cy="30" r="27" />
-    <path d="M220 49 L207 61.5 L232 56 Z" />
+    <ellipse cx="218.5" cy="27.2" rx="28.4" ry="21.9" />
+    <path d="M192 37 L185 55 L205 46.5 Z" />
   </g>
   <g class="wordmark__dots" fill="var(--wordmark-dots, #f3ede4)">
-    <circle cx="226" cy="30" r="3.6" />
-    <circle cx="238" cy="30" r="3.6" />
-    <circle cx="250" cy="30" r="3.6" />
+    <circle cx="203" cy="27.2" r="2.9" />
+    <circle cx="218.5" cy="27.2" r="2.9" />
+    <circle cx="234" cy="27.2" r="2.9" />
   </g>
 </svg>
 <style>
