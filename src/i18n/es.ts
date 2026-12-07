@@ -79,9 +79,6 @@ const es: Dict = {
   work: {
     title: 'Trabajo',
     lead: 'Una selección de feeds, fotografía, reels, eventos y diseño para marcas y artistas en Puerto Rico.',
-    filterLabel: 'Filtrar proyectos',
-    all: 'Todo',
-    count: (n: number) => (n === 1 ? '1 proyecto' : `${n} proyectos`),
     clients: 'Clientes',
     client: 'Cliente',
     did: 'Lo que hicimos',

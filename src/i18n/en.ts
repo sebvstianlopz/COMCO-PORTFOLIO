@@ -78,9 +78,6 @@ const en = {
   work: {
     title: 'Work',
     lead: 'A selection of feeds, photography, reels, events and design for brands and artists in Puerto Rico.',
-    filterLabel: 'Filter projects',
-    all: 'All',
-    count: (n: number) => (n === 1 ? '1 project' : `${n} projects`),
     clients: 'Clients',
     client: 'Client',
     did: 'What we did',

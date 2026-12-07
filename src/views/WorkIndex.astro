@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Print from '../components/Print.astro';
 import ScriptHead from '../components/ScriptHead.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { getImage } from 'astro:assets';
@@ -12,9 +11,15 @@ import { useT, href, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
-const filters: (Discipline | 'all')[] = ['all', 'social', 'photo', 'video', 'events', 'design'];
-
-// The reel: one full-screen slide per discipline, in the same order as the filters.
+// The reel is the whole page: one full-screen slide per discipline. Each frame opens the project page
+// that best shows that discipline (every target is tagged with it in src/data/projects.ts).
+const frameProject: Record<Discipline, string> = {
+  social: 'hospitality',
+  photo: 'portraits',
+  video: 'event-recaps',
+  events: 'artists-live',
+  design: 'design',
+};
 // Frames are built by `npm run reel` (scripts/build-reel.mjs).
 const frameFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/media/reel/*.jpg', { eager: true });
 const reelItems: ReelItem[] = await Promise.all(
@@ -25,8 +30,8 @@ const reelItems: ReelItem[] = await Promise.all(
       alt: t.reel.alt(t.disciplines[d]),
       client: t.disciplines[d],
       title: t.reel[d],
-      tag: t.work.count(projects.filter((p) => p.disciplines.includes(d)).length),
-      href: `${href(lang, '/work')}?d=${d}#projects`,
+      tag: projects.find((p) => p.slug === frameProject[d])!.title[lang],
+      href: href(lang, `/work/${frameProject[d]}`),
     };
   }),
 );
@@ -38,33 +43,6 @@ const reelItems: ReelItem[] = await Promise.all(
   </section>
 
   <CursorReel client:visible items={reelItems} lag={0.5} className="reel" />
-
-  <section class="wrap work" id="projects" data-work>
-    <div class="filters" role="group" aria-label={t.work.filterLabel} data-reveal style="--i:2">
-      {filters.map((f) => (
-        <button type="button" class="filter" data-filter={f} aria-pressed={f === 'all' ? 'true' : 'false'}>
-          {f === 'all' ? t.work.all : t.disciplines[f]}
-        </button>
-      ))}
-      <p class="filters__count muted" aria-live="polite" data-count data-one={t.work.count(1)} data-many={t.work.count(2)}>{t.work.count(projects.length)}</p>
-    </div>
-
-    <ul role="list" class="grid">
-      {projects.map((p, i) => (
-        <li class="card" data-disciplines={p.disciplines.join(' ')} data-reveal style={`--i:${i % 2}`}>
-          <a href={href(lang, `/work/${p.slug}`)} class="card__link">
-            <Print item={p.cover} lang={lang} display={i % 4 === 0 || i % 4 === 3 ? 520 : 400} tilt={[-2, 2.5, -1.5, 3][i % 4]} class="card__print" transitionName={`cover-${p.slug}`} tag reveal={false} />
-            <span class="card__body">
-              <span class="card__title">{p.title[lang]}</span>
-              <span class="card__summary">{p.summary[lang]}</span>
-              <span class="card__tags">{p.disciplines.map((d) => <span>{t.disciplines[d]}</span>)}</span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <p class="disclaimer muted small">{t.work.disclaimer}</p>
-  </section>
 
   <CtaBand lang={lang} />
 </BaseLayout>
@@ -83,77 +61,8 @@ const reelItems: ReelItem[] = await Promise.all(
   @media (hover: none) {
     :global(.reel > div[aria-hidden='true'] > div:first-child) { translate: var(--gutter) calc(var(--y) - 50%); }
   }
-  .work { padding-top: var(--section); }
 
   .page-head { padding-top: clamp(9rem, 15vw, 12rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1.5rem; }
   .page-head :global(.page-title) { font-size: clamp(5rem, 1.5rem + 17vw, 17rem); line-height: 0.82; }
   @media (min-width: 960px) { .page-head { grid-template-columns: 1.3fr 1fr; align-items: end; gap: 4rem; } }
-
-  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding-block: 1.25rem; border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-  .filter {
-    min-height: 2.75rem; padding: 0 1.1rem; border-radius: var(--r-pill);
-    border: 1px solid var(--c-line-strong); background: transparent; color: var(--c-muted); font-weight: 500;
-    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-  }
-  .filter:hover { color: var(--c-fg); border-color: var(--c-fg); }
-  .filter[aria-pressed='true'] { background: var(--c-action); color: var(--c-on-action); border-color: var(--c-action); }
-  .filters__count { margin-left: auto; font-size: var(--fs-small); }
-
-  .grid { display: grid; gap: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 3vw, 3rem); grid-template-columns: 1fr; }
-  @media (min-width: 860px) {
-    .grid { grid-template-columns: repeat(12, 1fr); align-items: start; }
-    .card:nth-child(4n + 1) { grid-column: 1 / span 7; }
-    .card:nth-child(4n + 2) { grid-column: 9 / span 4; margin-top: 8rem; }
-    .card:nth-child(4n + 3) { grid-column: 2 / span 5; }
-    .card:nth-child(4n + 4) { grid-column: 7 / span 6; margin-top: 5rem; }
-  }
-  @media (min-width: 860px) {
-    .grid.is-filtered { grid-template-columns: 1fr 1fr; }
-    .grid.is-filtered .card { grid-column: auto; margin-top: 0; }
-    .grid.is-filtered .card:nth-child(even) { margin-top: 0; }
-  }
-  .card[hidden] { display: none; }
-  .card__link { display: grid; gap: 1.5rem; text-decoration: none; }
-  .card__link:hover :global(.print), .card__link:focus-visible :global(.print) { transform: rotate(calc(var(--tilt) * 0.4)) translateY(-6px); box-shadow: var(--shadow-lift); }
-  .card__body { display: grid; gap: 0.5rem; }
-  @media (max-width: 859px) {
-    .card :global(.card__print) { width: 82%; }
-    .card:nth-child(even) :global(.card__print) { margin-left: auto; }
-  }
-  .card__title { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.8rem); line-height: 1; transition: color var(--dur) var(--ease-out); }
-  .card__link:hover .card__title { color: var(--c-action); }
-  .card__summary { color: var(--c-muted); max-width: 48ch; }
-  .card__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .card__tags span { font-size: var(--fs-micro); padding: 0.2rem 0.6rem; border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); color: var(--c-muted); }
-  .disclaimer { margin-block: clamp(4rem, 8vw, 6rem) var(--section); max-width: 70ch; }
 </style>
-
-<script>
-  function setupFilters() {
-    const root = document.querySelector<HTMLElement>('[data-work]');
-    if (!root) return;
-    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
-    const cards = root.querySelectorAll<HTMLElement>('.card');
-    const count = root.querySelector<HTMLElement>('[data-count]')!;
-    const apply = (f: string, push = true) => {
-      let n = 0;
-      cards.forEach((c) => {
-        const show = f === 'all' || (c.dataset.disciplines ?? '').split(' ').includes(f);
-        c.hidden = !show;
-        if (show) { n++; c.classList.add('is-in'); }
-      });
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
-      root.querySelector('.grid')?.classList.toggle('is-filtered', f !== 'all');
-      count.textContent = n === 1 ? count.dataset.one! : count.dataset.many!.replace(/\d+/, String(n));
-      if (push) {
-        const url = new URL(location.href);
-        if (f === 'all') url.searchParams.delete('d'); else url.searchParams.set('d', f);
-        history.replaceState(history.state, '', url);
-      }
-    };
-    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
-    const initial = new URL(location.href).searchParams.get('d');
-    if (initial && [...buttons].some((b) => b.dataset.filter === initial)) apply(initial, false);
-  }
-  document.addEventListener('astro:page-load', setupFilters);
-</script>
