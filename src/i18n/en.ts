@@ -73,6 +73,9 @@ const en = {
     video: 'Reels for restaurants, brands and artists.',
     events: 'Concerts, brand activations and recaps.',
     design: 'Flyers, billboards, menus and album art.',
+    monarca: 'A studio’s feed and photography.',
+    activations: 'Bacardí and Dewar’s nights, on camera.',
+    and: '&',
     alt: (d: string) => `${d}: work samples laid out as prints`,
   },
   work: {

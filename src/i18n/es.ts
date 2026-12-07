@@ -74,6 +74,9 @@ const es: Dict = {
     video: 'Reels para restaurantes, marcas y artistas.',
     events: 'Conciertos, activaciones de marca y resúmenes.',
     design: 'Flyers, vallas, menús y portadas de álbum.',
+    monarca: 'El feed y la fotografía de un estudio.',
+    activations: 'Noches de Bacardí y Dewar’s, en cámara.',
+    and: 'y',
     alt: (d: string) => `${d}: muestras de trabajo dispuestas como fotos impresas`,
   },
   work: {

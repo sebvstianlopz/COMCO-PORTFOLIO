@@ -1,10 +1,10 @@
 /**
- * Builds the Work page reel frames: one 1920x1200 "slide" per discipline in a COMCO colour, with three
- * of that discipline's photos laid on it as tilted paper prints. The stand-ins are tiny, so a print is never
+ * Builds the Work page reel frames: one 1920x1200 "slide" per discipline (and per featured client) in a COMCO colour,
+ * with three of its photos laid on it as tilted paper prints. The stand-ins are tiny, so a print is never
  * enlarged past 4x its source; the colour carries the full screen. Prints sit in a central column so a phone
  * (which shows only the middle of the frame) still sees the front print whole.
  *
- * Run: npm run reel   (writes src/assets/media/reel/<discipline>.jpg)
+ * Run: npm run reel   (writes src/assets/media/reel/<frame>.jpg)
  * When high-res originals arrive, a frame can simply be replaced by one real photo.
  */
 import sharp from 'sharp';
@@ -18,10 +18,12 @@ const PAPER = { r: 251, g: 248, b: 243, alpha: 1 };
 
 const frames = {
   social: { bg: COLORS.red, photos: ['hospitality/feed-pidekeai', 'monarca/feed-monarca', 'hospitality/feed-misraices'] },
+  monarca: { bg: COLORS.ink, photos: ['monarca/spin', 'monarca/cable-row', 'monarca/owners'] },
   photo: { bg: COLORS.burgundy, photos: ['portraits/heist', 'hospitality/chef-plate', 'portraits/white-suit'] },
+  activations: { bg: COLORS.red, photos: ['activations/dewars-bottle', 'activations/bartenders', 'activations/bacardi-wall'] },
   video: { bg: COLORS.ink, photos: ['hospitality/reel-brasas', 'hospitality/reel-trompos', 'hospitality/reel-misraices'] },
-  events: { bg: COLORS.red, photos: ['events/jameson', 'activations/bacardi-wall', 'artists/red-stage-duo'] },
-  design: { bg: COLORS.burgundy, photos: ['design/food-promo', 'design/midnight-crisis', 'design/billboard'] },
+  events: { bg: COLORS.burgundy, photos: ['events/jameson', 'events/pudges-night', 'artists/red-stage-duo'] },
+  design: { bg: COLORS.red, photos: ['design/food-promo', 'design/midnight-crisis', 'design/billboard'] },
 };
 // back-left, back-right, front: offset from centre, tilt, and how big each may be (px, on the 1920 canvas).
 const slots = [
