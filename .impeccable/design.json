@@ -292,7 +292,7 @@
       {
         "name": "dur-slow",
         "value": "900ms",
-        "purpose": "Reveal entrance (rise 18px + unblur 6px, 90ms stagger)."
+        "purpose": "Reveal entrance (rise 18px, 90ms stagger)."
       },
       {
         "name": "reveal-drop",
