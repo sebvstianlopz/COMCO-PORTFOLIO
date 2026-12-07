@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T04:01:43+00:00",
+  "title": "Design System: COMCO Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "tonalRamp": [
+          "oklch(15% 0.01 75)",
+          "oklch(25% 0.014 75)",
+          "oklch(35% 0.018 75)",
+          "oklch(45% 0.02 75)",
+          "oklch(58% 0.02 75)",
+          "oklch(70% 0.02 75)",
+          "oklch(82% 0.015 75)",
+          "oklch(95% 0.01 75)"
+        ]
+      },
+      "cream-2": {
+        "role": "neutral",
+        "displayName": "Cream Shade",
+        "tonalRamp": [
+          "oklch(15% 0.013 75)",
+          "oklch(25% 0.018 75)",
+          "oklch(35% 0.022 75)",
+          "oklch(45% 0.025 75)",
+          "oklch(58% 0.025 75)",
+          "oklch(70% 0.024 75)",
+          "oklch(82% 0.019 75)",
+          "oklch(95% 0.013 75)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.005 75)",
+          "oklch(25% 0.007 75)",
+          "oklch(35% 0.009 75)",
+          "oklch(45% 0.01 75)",
+          "oklch(58% 0.01 75)",
+          "oklch(70% 0.01 75)",
+          "oklch(82% 0.008 75)",
+          "oklch(95% 0.005 75)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.002 60)",
+          "oklch(25% 0.003 60)",
+          "oklch(35% 0.004 60)",
+          "oklch(45% 0.004 60)",
+          "oklch(58% 0.004 60)",
+          "oklch(70% 0.004 60)",
+          "oklch(82% 0.003 60)",
+          "oklch(95% 0.002 60)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "tonalRamp": [
+          "oklch(15% 0.006 60)",
+          "oklch(25% 0.008 60)",
+          "oklch(35% 0.011 60)",
+          "oklch(45% 0.012 60)",
+          "oklch(58% 0.012 60)",
+          "oklch(70% 0.012 60)",
+          "oklch(82% 0.009 60)",
+          "oklch(95% 0.006 60)"
+        ]
+      },
+      "comco-red": {
+        "role": "primary",
+        "displayName": "COMCO Red",
+        "tonalRamp": [
+          "oklch(15% 0.094 27)",
+          "oklch(25% 0.127 27)",
+          "oklch(35% 0.16 27)",
+          "oklch(45% 0.18 27)",
+          "oklch(58% 0.18 27)",
+          "oklch(70% 0.176 27)",
+          "oklch(82% 0.137 27)",
+          "oklch(95% 0.094 27)"
+        ]
+      },
+      "comco-red-hover": {
+        "role": "primary",
+        "displayName": "Pressed Red",
+        "tonalRamp": [
+          "oklch(15% 0.089 27)",
+          "oklch(25% 0.12 27)",
+          "oklch(35% 0.151 27)",
+          "oklch(45% 0.17 27)",
+          "oklch(58% 0.17 27)",
+          "oklch(70% 0.166 27)",
+          "oklch(82% 0.129 27)",
+          "oklch(95% 0.089 27)"
+        ]
+      },
+      "comco-red-2": {
+        "role": "primary",
+        "displayName": "Slide Red Shade",
+        "tonalRamp": [
+          "oklch(15% 0.089 27)",
+          "oklch(25% 0.12 27)",
+          "oklch(35% 0.151 27)",
+          "oklch(45% 0.17 27)",
+          "oklch(58% 0.17 27)",
+          "oklch(70% 0.166 27)",
+          "oklch(82% 0.129 27)",
+          "oklch(95% 0.089 27)"
+        ]
+      },
+      "burgundy": {
+        "role": "secondary",
+        "displayName": "Burgundy",
+        "tonalRamp": [
+          "oklch(15% 0.063 25)",
+          "oklch(25% 0.085 25)",
+          "oklch(35% 0.106 25)",
+          "oklch(45% 0.12 25)",
+          "oklch(58% 0.12 25)",
+          "oklch(70% 0.117 25)",
+          "oklch(82% 0.091 25)",
+          "oklch(95% 0.063 25)"
+        ]
+      },
+      "burgundy-2": {
+        "role": "secondary",
+        "displayName": "Burgundy Shade",
+        "tonalRamp": [
+          "oklch(15% 0.057 25)",
+          "oklch(25% 0.077 25)",
+          "oklch(35% 0.098 25)",
+          "oklch(45% 0.11 25)",
+          "oklch(58% 0.11 25)",
+          "oklch(70% 0.107 25)",
+          "oklch(82% 0.083 25)",
+          "oklch(95% 0.057 25)"
+        ]
+      },
+      "on-red": {
+        "role": "neutral",
+        "displayName": "On-Red",
+        "tonalRamp": [
+          "oklch(15% 0.008 75)",
+          "oklch(25% 0.011 75)",
+          "oklch(35% 0.013 75)",
+          "oklch(45% 0.015 75)",
+          "oklch(58% 0.015 75)",
+          "oklch(70% 0.015 75)",
+          "oklch(82% 0.011 75)",
+          "oklch(95% 0.008 75)"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Error Red",
+        "tonalRamp": [
+          "oklch(15% 0.094 25)",
+          "oklch(25% 0.127 25)",
+          "oklch(35% 0.16 25)",
+          "oklch(45% 0.18 25)",
+          "oklch(58% 0.18 25)",
+          "oklch(70% 0.176 25)",
+          "oklch(82% 0.137 25)",
+          "oklch(95% 0.094 25)"
+        ]
+      },
+      "error-on-slide": {
+        "role": "error",
+        "displayName": "Error on Slide",
+        "tonalRamp": [
+          "oklch(15% 0.031 35)",
+          "oklch(25% 0.042 35)",
+          "oklch(35% 0.053 35)",
+          "oklch(45% 0.06 35)",
+          "oklch(58% 0.06 35)",
+          "oklch(70% 0.059 35)",
+          "oklch(82% 0.046 35)",
+          "oklch(95% 0.031 35)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline"
+      },
+      "veil": {
+        "role": "neutral",
+        "displayName": "Veil"
+      }
+    },
+    "typographyMeta": {
+      "poster": {
+        "displayName": "Poster",
+        "purpose": "Home opening only: COMC plus the bubble O in COMCO red."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Section heads on Home and the closing Let's talk slide."
+      },
+      "headline": {
+        "displayName": "Headline (H1)",
+        "purpose": "Page titles, Anton uppercase."
+      },
+      "headline-2": {
+        "displayName": "Headline (H2)",
+        "purpose": "Section titles, Anton uppercase."
+      },
+      "title": {
+        "displayName": "Title (H3)",
+        "purpose": "Sub-heads inside sections, Schibsted 600."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The line under each section head, max 46ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, measure 64ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, language switch, form labels."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Card tags and the preview tag on stand-in media."
+      },
+      "script": {
+        "displayName": "Script word",
+        "purpose": "One Great Vibes word per heading via ScriptHead; never body, labels or UI."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-print",
+        "value": "0 1px 1px rgb(60 30 20 / 0.08), 0 14px 28px -14px rgb(60 30 20 / 0.38)",
+        "purpose": "Prints and paper form panels at rest."
+      },
+      {
+        "name": "shadow-lift",
+        "value": "0 2px 2px rgb(60 30 20 / 0.08), 0 26px 44px -20px rgb(60 30 20 / 0.45)",
+        "purpose": "Prints on hover, floating WhatsApp button and label."
+      },
+      {
+        "name": "shadow-bubble",
+        "value": "0 24px 50px -30px rgb(40 0 0 / 0.55)",
+        "purpose": "Closing speech bubble on the red slide."
+      },
+      {
+        "name": "focus-field",
+        "value": "0 0 0 3px rgb(179 32 31 / 0.16)",
+        "purpose": "Focus halo on text fields (with ink border)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for reveals, drops, hovers."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Looping dots (breathe, type) and view-transition exit."
+      },
+      {
+        "name": "ease-press",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Press scale on buttons and chips."
+      },
+      {
+        "name": "dur-fast",
+        "value": "220ms",
+        "purpose": "Colour and border state changes."
+      },
+      {
+        "name": "dur",
+        "value": "480ms",
+        "purpose": "Print lift, icon nudges, header pill."
+      },
+      {
+        "name": "dur-slow",
+        "value": "900ms",
+        "purpose": "Reveal entrance (rise 18px + unblur 6px, 90ms stagger)."
+      },
+      {
+        "name": "reveal-drop",
+        "value": "opacity 700ms, transform 1.2s ease-out; from translateY(-26px) counter-tilt scale(1.03); 110ms stagger",
+        "purpose": "Prints dropping into place."
+      },
+      {
+        "name": "marquee",
+        "value": "70s linear infinite, pausable",
+        "purpose": "Brand band; paused by default under reduced motion."
+      },
+      {
+        "name": "parallax",
+        "value": "translate3d(0, scrollY * depth, 0), rAF, stops after 1.5 viewports",
+        "purpose": "Hero prints only; off under reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce collapses all durations, shows reveals, stops typing and parallax",
+        "purpose": "Accessibility floor."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rule-hidden",
+        "value": "860px"
+      },
+      {
+        "name": "feature-split",
+        "value": "900px"
+      },
+      {
+        "name": "head-split",
+        "value": "960px"
+      }
+    ],
+    "imagery": {
+      "source": "Client's own Canva deck 'PORTFOLIO COMCO EN' slide thumbnails (source/canva-slides/)",
+      "status": "All rasters in src/assets/media/ are low-resolution stand-ins, 'temporary' in src/data/media-status.ts",
+      "rights": "Intellectual property of the respective clients, per the site notice",
+      "generatedOrStock": false
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "COMCO red pill with the three-dot bubble icon that types on hover; cream with red text on slides.",
+      "html": "<a class=\"ds-btn ds-btn--primary\" href=\"#\">Let's talk<span class=\"ds-btn__icon\" aria-hidden=\"true\"><span class=\"ds-dots\"><i></i><i></i><i></i></span></span></a>",
+      "css": ":host{--cream:#f3ede4;--paper:#fbf8f3;--ink:#1d1c1b;--ink-2:#5e5751;--red:#b3201f;--red-hover:#9c1b1a;--on-red:#f8f1e8;}.ds-btn{display:inline-flex;align-items:center;gap:.85rem;padding:.35rem .35rem .35rem 1.4rem;min-height:3.25rem;border-radius:999px;font:600 1rem/1 'Schibsted Grotesk Variable','Schibsted Grotesk',system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background-color 220ms cubic-bezier(.16,1,.3,1),border-color 220ms cubic-bezier(.16,1,.3,1),transform 220ms cubic-bezier(.32,.72,0,1);} .ds-btn:active{transform:scale(.98);} .ds-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px;} .ds-btn__icon{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;transition:transform 480ms cubic-bezier(.16,1,.3,1);} .ds-btn:hover .ds-btn__icon{transform:translateX(2px) scale(1.05);} .ds-dots{display:inline-flex;gap:3px;} .ds-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;display:block;} @media (prefers-reduced-motion:no-preference){.ds-btn:hover .ds-dots i,.ds-btn:focus-visible .ds-dots i{animation:ds-dot 1.2s cubic-bezier(.65,0,.35,1) infinite;} .ds-btn:hover .ds-dots i:nth-child(2){animation-delay:.15s;} .ds-btn:hover .ds-dots i:nth-child(3){animation-delay:.3s;}} @keyframes ds-dot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-3px)}} .ds-btn--primary{background:#b3201f;color:#f8f1e8;} .ds-btn--primary:hover{background:#9c1b1a;} .ds-btn--primary .ds-btn__icon{background:#f8f1e8;color:#b3201f;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary pill: hairline border, arrow in a veil circle.",
+      "html": "<a class=\"ds-btn ds-btn--ghost\" href=\"#\">See the work<span class=\"ds-btn__icon\" aria-hidden=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13.5 6.5 19 12l-5.5 5.5\"/></svg></span></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.85rem;padding:.35rem .35rem .35rem 1.4rem;min-height:3.25rem;border-radius:999px;font:600 1rem/1 'Schibsted Grotesk Variable','Schibsted Grotesk',system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background-color 220ms cubic-bezier(.16,1,.3,1),border-color 220ms cubic-bezier(.16,1,.3,1),transform 220ms cubic-bezier(.32,.72,0,1);} .ds-btn:active{transform:scale(.98);} .ds-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px;} .ds-btn__icon{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;transition:transform 480ms cubic-bezier(.16,1,.3,1);} .ds-btn:hover .ds-btn__icon{transform:translateX(2px) scale(1.05);} .ds-dots{display:inline-flex;gap:3px;} .ds-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;display:block;} @media (prefers-reduced-motion:no-preference){.ds-btn:hover .ds-dots i,.ds-btn:focus-visible .ds-dots i{animation:ds-dot 1.2s cubic-bezier(.65,0,.35,1) infinite;} .ds-btn:hover .ds-dots i:nth-child(2){animation-delay:.15s;} .ds-btn:hover .ds-dots i:nth-child(3){animation-delay:.3s;}} @keyframes ds-dot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-3px)}} .ds-btn--ghost{background:transparent;color:#1d1c1b;border:1px solid rgb(29 28 27 / .32);} .ds-btn--ghost:hover{border-color:#1d1c1b;} .ds-btn--ghost .ds-btn__icon{background:rgb(29 28 27 / .06);}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Pill filter/chip; selected state fills with the action colour.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Events</button><button class=\"ds-chip\" aria-pressed=\"false\">Social</button></div>",
+      "css": ".ds-chips{display:flex;gap:.5rem;flex-wrap:wrap;} .ds-chip{min-height:2.75rem;padding:0 1.1rem;border-radius:999px;border:1px solid rgb(29 28 27 / .32);background:transparent;color:#5e5751;font:500 1rem 'Schibsted Grotesk Variable',system-ui,sans-serif;cursor:pointer;transition:background-color 220ms cubic-bezier(.16,1,.3,1),color 220ms,border-color 220ms;} .ds-chip:hover{color:#1d1c1b;border-color:#1d1c1b;} .ds-chip[aria-pressed='true']{background:#b3201f;color:#f8f1e8;border-color:#b3201f;} .ds-chip:focus-visible{outline:2px solid #1d1c1b;outline-offset:3px;}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Field on a paper panel; ink border and red halo on focus.",
+      "html": "<label class=\"ds-field\"><span>Your name</span><input class=\"ds-input\" placeholder=\"Name\" /></label>",
+      "css": ".ds-field{display:grid;gap:.5rem;font:600 .9375rem 'Schibsted Grotesk Variable',system-ui,sans-serif;color:#1d1c1b;background:#fbf8f3;padding:1.25rem;border-radius:1.25rem;} .ds-input{font:400 1.0625rem 'Schibsted Grotesk Variable',system-ui,sans-serif;padding:.8rem 1rem;border:1px solid rgb(29 28 27 / .32);border-radius:.75rem;background:#fbf8f3;color:#1d1c1b;caret-color:#b3201f;transition:border-color 220ms cubic-bezier(.16,1,.3,1),box-shadow 220ms;} .ds-input::placeholder{color:#5e5751;} .ds-input:hover{border-color:#5e5751;} .ds-input:focus-visible{outline:none;border-color:#1d1c1b;box-shadow:0 0 0 3px rgb(179 32 31 / .16);}"
+    },
+    {
+      "name": "Header Pill",
+      "kind": "nav",
+      "description": "Scrolled header: frosted cream pill, wordmark, muted links, three-dot menu glyph.",
+      "html": "<nav class=\"ds-nav\"><strong class=\"ds-nav__mark\">COMCO</strong><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Services</a><a href=\"#\">About</a><a class=\"ds-nav__lang\" href=\"#\">ES</a><button class=\"ds-nav__menu\" aria-label=\"Menu\"><i></i><i></i><i></i></button></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:.25rem;padding:.4rem .5rem .4rem 1.25rem;border-radius:999px;background:rgb(243 237 228 / .88);border:1px solid rgb(29 28 27 / .14);backdrop-filter:blur(16px) saturate(1.2);font:500 1rem 'Schibsted Grotesk Variable',system-ui,sans-serif;} .ds-nav__mark{font:400 1.6rem/1 Anton,'Arial Narrow',sans-serif;margin-right:auto;color:#1d1c1b;} .ds-nav a{padding:.6rem .9rem;border-radius:999px;color:#5e5751;text-decoration:none;transition:color 220ms,background-color 220ms;} .ds-nav a:hover{color:#1d1c1b;background:rgb(29 28 27 / .06);} .ds-nav a[aria-current='page']{color:#1d1c1b;text-decoration:underline;text-underline-offset:.45em;} .ds-nav__lang{border:1px solid rgb(29 28 27 / .14);font-weight:600;font-size:.9375rem;} .ds-nav__menu{display:inline-flex;gap:4px;align-items:center;justify-content:center;width:3.25rem;height:3.25rem;border-radius:50%;border:1px solid rgb(29 28 27 / .14);background:transparent;cursor:pointer;} .ds-nav__menu i{width:5px;height:5px;border-radius:50%;background:#b3201f;display:block;} .ds-nav__menu:focus-visible,.ds-nav a:focus-visible{outline:2px solid currentColor;outline-offset:3px;}"
+    },
+    {
+      "name": "Print",
+      "kind": "card",
+      "refersTo": "print",
+      "description": "Photo laid on the page: paper border, tilt from --tilt on the wrapper, warm shadow, lifts on hover.",
+      "html": "<a class=\"ds-print-link\" href=\"#\"><span class=\"ds-print\" style=\"--tilt:-3deg\"><span class=\"ds-print__img\"></span></span></a>",
+      "css": ".ds-print-link{display:inline-block;padding:1.5rem;background:#f3ede4;} .ds-print{display:block;width:200px;padding:7px 7px 22px;background:#fbf8f3;box-shadow:0 1px 1px rgb(60 30 20 / .08),0 14px 28px -14px rgb(60 30 20 / .38);transform:rotate(var(--tilt,0deg));transition:transform 480ms cubic-bezier(.16,1,.3,1),box-shadow 480ms cubic-bezier(.16,1,.3,1);} .ds-print__img{display:block;aspect-ratio:4/5;border-radius:3px;background:linear-gradient(160deg,#c9a48a,#7a3a2c);} .ds-print-link:hover .ds-print,.ds-print-link:focus-visible .ds-print{transform:rotate(calc(var(--tilt,0deg)*.4)) translateY(-6px);box-shadow:0 2px 2px rgb(60 30 20 / .08),0 26px 44px -20px rgb(60 30 20 / .45);} .ds-print-link:focus-visible{outline:2px solid #1d1c1b;outline-offset:3px;}"
+    },
+    {
+      "name": "Script Heading",
+      "kind": "custom",
+      "description": "ScriptHead: one Great Vibes word set into an Anton uppercase line, same heading element.",
+      "html": "<h2 class=\"ds-shead\"><span class=\"ds-shead__script\">Selected</span><span class=\"ds-shead__main\">Work</span></h2>",
+      "css": ".ds-shead{margin:0;font:400 clamp(2.4rem,1.5rem + 3.4vw,4.6rem)/.9 Anton,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.002em;color:#1d1c1b;} .ds-shead__script{display:block;font-family:'Great Vibes',cursive;text-transform:none;letter-spacing:0;line-height:.6;font-size:.62em;color:#b3201f;margin-bottom:-.08em;margin-left:-.04em;transform:rotate(-4deg);transform-origin:left bottom;position:relative;z-index:1;} .ds-shead__main{display:block;}"
+    },
+    {
+      "name": "Red Slide with Closing Bubble",
+      "kind": "custom",
+      "description": "Red slide that flips semantic roles; the paper speech bubble types the visitor's first line.",
+      "html": "<section class=\"ds-slide\"><p class=\"ds-bubble\">Hi! I'd like to talk about<span class=\"ds-caret\"></span></p><a class=\"ds-btn ds-btn--slide\" href=\"#\">Start the conversation<span class=\"ds-btn__icon\" aria-hidden=\"true\"><span class=\"ds-dots\"><i></i><i></i><i></i></span></span></a></section>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.85rem;padding:.35rem .35rem .35rem 1.4rem;min-height:3.25rem;border-radius:999px;font:600 1rem/1 'Schibsted Grotesk Variable','Schibsted Grotesk',system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background-color 220ms cubic-bezier(.16,1,.3,1),border-color 220ms cubic-bezier(.16,1,.3,1),transform 220ms cubic-bezier(.32,.72,0,1);} .ds-btn:active{transform:scale(.98);} .ds-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px;} .ds-btn__icon{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;transition:transform 480ms cubic-bezier(.16,1,.3,1);} .ds-btn:hover .ds-btn__icon{transform:translateX(2px) scale(1.05);} .ds-dots{display:inline-flex;gap:3px;} .ds-dots i{width:5px;height:5px;border-radius:50%;background:currentColor;display:block;} @media (prefers-reduced-motion:no-preference){.ds-btn:hover .ds-dots i,.ds-btn:focus-visible .ds-dots i{animation:ds-dot 1.2s cubic-bezier(.65,0,.35,1) infinite;} .ds-btn:hover .ds-dots i:nth-child(2){animation-delay:.15s;} .ds-btn:hover .ds-dots i:nth-child(3){animation-delay:.3s;}} @keyframes ds-dot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-3px)}} .ds-slide{display:grid;gap:2.5rem;justify-items:start;padding:3rem 2rem;background:#b3201f;color:#f8f1e8;} .ds-bubble{position:relative;margin:0;max-width:30rem;padding:1.6rem 1.8rem;border-radius:2.2rem;background:#f3ede4;color:#1d1c1b;font:500 1.4rem/1.35 'Schibsted Grotesk Variable',system-ui,sans-serif;letter-spacing:-.015em;box-shadow:0 24px 50px -30px rgb(40 0 0 / .55);transition:transform 480ms cubic-bezier(.16,1,.3,1);} .ds-bubble::after{content:'';position:absolute;left:2.2rem;bottom:-20px;border-left:6px solid transparent;border-right:28px solid transparent;border-top:22px solid #f3ede4;} .ds-bubble:hover{transform:translateY(-3px) rotate(-.6deg);} .ds-caret{display:inline-block;width:2px;height:1.1em;margin-left:2px;background:#b3201f;vertical-align:-.15em;animation:ds-caret 1s steps(1) infinite;} @keyframes ds-caret{50%{opacity:0}} .ds-btn--slide{background:#f3ede4;color:#b3201f;} .ds-btn--slide:hover{background:#fff;} .ds-btn--slide .ds-btn__icon{background:#b3201f;color:#f3ede4;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Warm Editorial Deck",
+    "overview": "The site reads as COMCO's own presentation deck brought to the web. Pages are cream stock with a faint paper grain. Whole sections turn into COMCO red or burgundy slides that invert everything inside them. Display type is Anton set uppercase at poster scale, and the work is laid on the page as photo prints with a paper border, a slight tilt and a warm table shadow. Every route ends in a conversation, carried by the wordmark's speech bubble and its three \"typing\" dots.\n\nDensity is generous and slide-like: one idea per section, large type, few elements, a lot of cream. Colour carries the structure (cream page, red slide, cream card inside the slide), so ornament stays light. The system rejects the category default of a dark agency hero with a showreel, an eyebrow label over a giant slogan, and rows of equal hover-zoom cards.\n\nAll imagery is the client's own work. Every raster in `src/assets/media/` is currently a low-resolution stand-in cropped from slide thumbnails of the client's Canva deck \"PORTFOLIO COMCO EN\" (`source/canva-slides/`), listed as `temporary` in `src/data/media-status.ts` and shown with the stand-in treatment described under Components. The media is the client's intellectual property, as the site notice states. No generated or stock imagery is used anywhere, and none should be added.",
+    "keyCharacteristics": [
+      "Cream pages, COMCO red and burgundy slides, ink type; colour roles are semantic and flip per slide.",
+      "Anton uppercase at poster scale; Schibsted Grotesk for everything read; one Great Vibes script word per heading.",
+      "Photos as tilted paper prints that drop into place and lift on hover.",
+      "The three-dot speech bubble as the recurring mark: wordmark, buttons, menu glyph, poster \"O\", closing bubble.",
+      "Calm motion that switches off entirely under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Slide Flip Rule",
+        "body": "Components never name a palette colour directly; they read semantic roles (`--c-bg`, `--c-bg-2`, `--c-paper`, `--c-fg`, `--c-muted`, `--c-line`, `--c-line-strong`, `--c-accent`, `--c-action`, `--c-action-hover`, `--c-on-action`, `--c-error`, `--c-veil`). A section becomes a slide by adding `.slide--red` or `.slide--burgundy`, which redefines those roles, and returns to ink inside it with `.slide--cream` or `.panel--paper`. On a slide the primary action becomes cream with red text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Whole-Slab Red Rule",
+        "body": "Red appears as entire slides, the primary action and a few small marks (script word on cream, scroll rule, caret, selection). It is not used for decorative borders, tinted cards or gradients.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Script Word Rule",
+        "body": "Great Vibes appears only as a single word set inside a heading, through the `ScriptHead` component (`s` = script word, `m` = main line) or the poster's \"Portfolio\". Both parts live in the same heading element so it reads as one phrase. Never in body text, labels, buttons or navigation. This was pinned by the user from the mood references.",
+        "section": "typography"
+      },
+      {
+        "name": "The Uppercase Is Anton Rule",
+        "body": "Uppercase is reserved for Anton display text. Schibsted is always sentence case; there are no letter-spaced uppercase labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Table Shadow Rule",
+        "body": "Only objects that are physically \"laid down\" (prints, paper panels, the bubble, the floating button) cast shadows, and every shadow is warm brown and soft. Text, slides, buttons and cards on slides stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build sections as slides: cream by default, `.slide--red` or `.slide--burgundy` for emphasis, and let the semantic roles flip the content.",
+      "**Do** set section heads with `ScriptHead`: one Great Vibes word plus an Anton uppercase line in the same heading.",
+      "**Do** show photos through `Print` with a small tilt (roughly -4deg to 4deg) and a stagger index, and keep stand-ins capped at about 4x their source width.",
+      "**Do** end each page in a conversation: the red closing slide with the typing bubble, a primary button, and email (plus WhatsApp once `waReady`).",
+      "**Do** use the client's own work only, recorded in `src/data/media-status.ts` with its status.",
+      "**Do** keep every animation behind `prefers-reduced-motion: no-preference` and give any looping motion a pause control."
+    ],
+    "donts": [
+      "**Don't** use a dark agency hero with a showreel, an eyebrow label over a giant slogan, or rows of equal hover-zoom cards.",
+      "**Don't** use Great Vibes for more than one word per heading, or anywhere outside a heading.",
+      "**Don't** put letter-spaced uppercase labels or kickers above headings; uppercase belongs to Anton.",
+      "**Don't** use cool grey or black shadows, or shadows on text, buttons or slides.",
+      "**Don't** add generated, AI or stock imagery, and don't upscale stand-ins past their cap.",
+      "**Don't** hard-code palette colours inside components; read the semantic roles so slides can flip them.",
+      "**Don't** show a WhatsApp link while `waReady` is false."
+    ]
+  }
+}
