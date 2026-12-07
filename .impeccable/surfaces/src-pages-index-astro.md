@@ -26,7 +26,8 @@ COMCO red (#B3201F) and burgundy (#6E1716) as whole slides that invert everythin
 Anton uppercase at poster scale for display; Schibsted Grotesk for body; Great Vibes for one
 handwritten word set into a heading (user-pinned from the references; never body or UI).
 Photos are prints: paper border, slight tilt, warm table shadow, lifting on hover. A soft paper
-grain over everything. The bubble with three dots is the recurring mark.
+grain over everything. The bubble with three dots is the recurring mark. A thin red scroll rule at
+the left edge (from the deck's red vertical rule; approved in the original plan) shows reading progress.
 
 STORY: In the first viewport the visitor sees COMCO's name as a poster with real work laid over
 it, the offer, and "Let's talk". A red band of brands they know follows, then a red slide of four

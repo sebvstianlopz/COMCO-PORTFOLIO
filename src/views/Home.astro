@@ -171,14 +171,14 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
   .hero {
     position: relative;
     overflow: hidden;
-    padding-top: clamp(8.5rem, 11vw, 10rem);
+    padding-top: clamp(8rem, 10vw, 9.5rem);
     padding-bottom: clamp(3rem, 6vw, 5rem);
   }
   .poster {
-    --size: min(31vw, 44svh);
+    --size: min(31vw, 40svh);
     position: relative;
     display: block;
-    height: calc(var(--size) * 1.2);
+    height: calc(var(--size) * 1.38);
     font-family: var(--font-display);
     text-transform: uppercase;
     line-height: 0.875;
@@ -208,7 +208,7 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
   }
 
   .hero__float { position: absolute; z-index: 2; display: block; will-change: transform; }
-  .hero__float--portrait { left: 50%; bottom: 0; width: 17.5%; max-width: 270px; margin-left: -8.2%; }
+  .hero__float--portrait { left: 50%; bottom: 0; width: 15.5%; max-width: 260px; margin-left: -7.3%; }
   .hero__float--a { left: 5%; bottom: 2%; width: 13%; max-width: 210px; }
   .hero__float--b { right: 4%; top: 56%; width: 12%; max-width: 200px; z-index: 3; }
 
@@ -223,11 +223,11 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
     .poster__word { animation-name: poster-in; animation-duration: 1.4s; }
     .hero__title { animation-delay: 380ms; }
     .hero__side { animation-delay: 520ms; }
-    .poster__script { animation: script-in 1.2s var(--ease-out) 700ms both; }
+    .poster__script { animation: script-in 1.2s var(--ease-out) 700ms backwards; }
   }
   @keyframes poster-in { from { opacity: 0; transform: translateY(0.08em); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-  @keyframes script-in { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes script-in { from { opacity: 0; clip-path: inset(-60% 100% -60% -10%); } to { clip-path: inset(-60% -10% -60% -10%); } }
 
   @media (max-width: 759px) {
     .hero { padding-top: 8.5rem; }

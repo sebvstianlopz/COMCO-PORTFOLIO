@@ -103,16 +103,15 @@ p { text-wrap: pretty; }
 
 /* Prints: photos laid on the page with a paper border and a slight tilt. */
 .print {
-  --tilt: 0deg;
   display: block;
   padding: clamp(5px, 0.6vw, 9px);
   padding-bottom: clamp(16px, 1.8vw, 26px);
   background: var(--paper);
   box-shadow: var(--shadow-print);
-  transform: rotate(var(--tilt));
+  transform: rotate(var(--tilt, 0deg));
   transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
 }
-a:hover > .print, a:focus-visible > .print, .print--lift:hover { transform: rotate(calc(var(--tilt) * 0.4)) translateY(-6px); box-shadow: var(--shadow-lift); }
+a:hover > .print, a:focus-visible > .print, .print--lift:hover { transform: rotate(calc(var(--tilt, 0deg) * 0.4)) translateY(-6px); box-shadow: var(--shadow-lift); }
 
 .lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--c-fg); max-width: 46ch; }
 .muted { color: var(--c-muted); }
