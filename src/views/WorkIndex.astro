@@ -3,13 +3,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Print from '../components/Print.astro';
 import ScriptHead from '../components/ScriptHead.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { getImage } from 'astro:assets';
+import { CursorReel, type ReelItem } from '@/components/ui/cursor-reel';
 import { projects, type Discipline } from '../data/projects';
+import '../styles/tailwind.css';
 import { useT, href, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 const filters: (Discipline | 'all')[] = ['all', 'social', 'photo', 'video', 'events', 'design'];
+
+// The reel: one full-screen slide per discipline, in the same order as the filters.
+// Frames are built by `npm run reel` (scripts/build-reel.mjs).
+const frameFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/media/reel/*.jpg', { eager: true });
+const reelItems: ReelItem[] = await Promise.all(
+  (['social', 'photo', 'video', 'events', 'design'] as const).map(async (d) => {
+    const img = await getImage({ src: frameFiles[`../assets/media/reel/${d}.jpg`].default, width: 1920, format: 'webp', quality: 80 });
+    return {
+      src: img.src,
+      alt: t.reel.alt(t.disciplines[d]),
+      client: t.disciplines[d],
+      title: t.reel[d],
+      tag: t.work.count(projects.filter((p) => p.disciplines.includes(d)).length),
+      href: `${href(lang, '/work')}?d=${d}#projects`,
+    };
+  }),
+);
 ---
 <BaseLayout lang={lang} title={t.work.title} description={t.work.lead}>
   <section class="page-head wrap" aria-labelledby="work-title">
@@ -17,7 +37,9 @@ const filters: (Discipline | 'all')[] = ['all', 'social', 'photo', 'video', 'eve
     <p class="lead" data-reveal style="--i:1">{t.work.lead}</p>
   </section>
 
-  <section class="wrap work" data-work>
+  <CursorReel client:visible items={reelItems} lag={0.5} className="reel" />
+
+  <section class="wrap work" id="projects" data-work>
     <div class="filters" role="group" aria-label={t.work.filterLabel} data-reveal style="--i:2">
       {filters.map((f) => (
         <button type="button" class="filter" data-filter={f} aria-pressed={f === 'all' ? 'true' : 'false'}>
@@ -48,6 +70,21 @@ const filters: (Discipline | 'all')[] = ['all', 'social', 'photo', 'video', 'eve
 </BaseLayout>
 
 <style>
+  /* ---------- Reel (src/components/ui/cursor-reel.tsx, kept as shipped; tuned from here) ---------- */
+  /* The site's global img rule (height: auto) is unlayered and beats Tailwind's size-full; restore cover. */
+  :global(.reel img) { width: 100%; height: 100%; max-width: none; }
+  /* The caption: COMCO's display face, and a soft shadow so it reads over light photos too. */
+  :global(.reel > div[aria-hidden='true']) { text-shadow: 0 1px 22px rgb(0 0 0 / 0.5); }
+  :global(.reel > div[aria-hidden='true'] > div:first-child > div:first-child) {
+    font-family: var(--font-display); font-weight: 400; letter-spacing: 0.01em; font-size: clamp(2rem, 1.2rem + 2.6vw, 3.4rem);
+  }
+  /* Touch screens have no pointer to follow: the caption rests at the left, mid-screen, instead of starting
+     at the centre and running off the edge. */
+  @media (hover: none) {
+    :global(.reel > div[aria-hidden='true'] > div:first-child) { translate: var(--gutter) calc(var(--y) - 50%); }
+  }
+  .work { padding-top: var(--section); }
+
   .page-head { padding-top: clamp(9rem, 15vw, 12rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1.5rem; }
   .page-head :global(.page-title) { font-size: clamp(5rem, 1.5rem + 17vw, 17rem); line-height: 0.82; }
   @media (min-width: 960px) { .page-head { grid-template-columns: 1.3fr 1fr; align-items: end; gap: 4rem; } }

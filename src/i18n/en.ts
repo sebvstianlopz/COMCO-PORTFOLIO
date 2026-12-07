@@ -67,6 +67,14 @@ const en = {
     start: 'Start the conversation',
     or: 'or',
   },
+  reel: {
+    social: 'Feeds we plan, post and manage.',
+    photo: 'Food, portraits, products and brands.',
+    video: 'Reels for restaurants, brands and artists.',
+    events: 'Concerts, brand activations and recaps.',
+    design: 'Flyers, billboards, menus and album art.',
+    alt: (d: string) => `${d}: work samples laid out as prints`,
+  },
   work: {
     title: 'Work',
     lead: 'A selection of feeds, photography, reels, events and design for brands and artists in Puerto Rico.',

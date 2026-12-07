@@ -268,6 +268,9 @@ The SVG wordmark, redrawn from COMCO's logo (`source/owner/logo-marble.jpg`): th
 ### Brand Marquee
 A slow (70s) horizontal band of brand names in Anton uppercase separated by small dots, with a circular pause/play button (`aria-pressed`). It starts paused under reduced motion.
 
+### Work Reel (React island)
+The Work page opens with `CursorReel` (`src/components/ui/cursor-reel.tsx`, a shadcn-style React component kept as shipped), right under the page title: one full-screen frame per discipline, in filter order (Social media, Photography, Video & reels, Events, Design). Each frame slides up over the last, which drifts back and dims; the discipline name and a one-line description ride the pointer (Anton, with a soft text shadow), the project count sits on the right edge, and touch screens park the caption at the left gutter. Each frame links to the grid below, filtered to that discipline (`?d=<discipline>#projects`). Frames are colour slides (red, burgundy, ink) with three tilted prints, built by `npm run reel` because the stand-ins are too small to fill a screen; a frame can become one real photo once originals arrive. Tailwind (utilities only, no preflight, scanning `src/components/ui` only) is loaded by the Work page alone; overrides live in `WorkIndex.astro`.
+
 ### WhatsApp Links
 Every WhatsApp entry point (floating bubble, closing pills, contact panel, footer) renders only when `waReady` in `src/config/site.ts` is true, which is false while the number is a placeholder. Email (`mailto`) is always present.
 

@@ -1,0 +1,11 @@
+/*
+ * Tailwind for React components in src/components/ui only.
+ * - No preflight: the site's own reset and styles in global.css stay in charge.
+ * - source(none) + @source: utilities are generated only from the ui components, so class names
+ *   used by the Astro pages (grid, sticky, hidden...) never pick up Tailwind rules by accident.
+ * Imported by the pages that render a ui component, not globally.
+ */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../components/ui";

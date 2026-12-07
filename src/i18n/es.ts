@@ -68,6 +68,14 @@ const es: Dict = {
     start: 'Empezar la conversación',
     or: 'o',
   },
+  reel: {
+    social: 'Feeds que planificamos, publicamos y gestionamos.',
+    photo: 'Comida, retratos, productos y marcas.',
+    video: 'Reels para restaurantes, marcas y artistas.',
+    events: 'Conciertos, activaciones de marca y resúmenes.',
+    design: 'Flyers, vallas, menús y portadas de álbum.',
+    alt: (d: string) => `${d}: muestras de trabajo dispuestas como fotos impresas`,
+  },
   work: {
     title: 'Trabajo',
     lead: 'Una selección de feeds, fotografía, reels, eventos y diseño para marcas y artistas en Puerto Rico.',
