@@ -188,6 +188,52 @@ html.js [data-reveal='drop'] {
   transition-delay: calc(var(--i, 0) * 110ms);
 }
 html.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+
+/* Written headings (ScriptHead, project titles, Words): the script word is written in left to right,
+   then each condensed word rises out of an invisible baseline. The heading itself never fades. */
+.wr { display: inline-block; overflow: clip; vertical-align: top; padding-block: 0.12em; margin-block: -0.12em; }
+.wr > span { display: inline-block; }
+html.js [data-reveal='head'] { opacity: 1; transform: none; filter: none; transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal='head'] .wr > span {
+    transform: translateY(110%);
+    transition: transform 760ms var(--ease-out);
+    transition-delay: calc(240ms + var(--i, 0) * 90ms + var(--w, 0) * 60ms);
+  }
+  html.js [data-reveal='head'] .script {
+    -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    -webkit-mask-size: 250% 100%; mask-size: 250% 100%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0; mask-position: 100% 0;
+    transition: mask-position 1s var(--ease-out), -webkit-mask-position 1s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  html.js [data-reveal='head'].is-in .wr > span { transform: none; }
+  html.js [data-reveal='head'].is-in .script { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+
+/* Slides arrive as slides: a red or burgundy section opens from a rounded card to full bleed as it
+   scrolls in. Scroll-linked, so it scrubs with the page; browsers without scroll timelines show the
+   resting state. The last keyframe drops the clip so nothing that overhangs the section is cut. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Longhands on purpose: the minifier would fold a shorthand plus animation-timeline into one
+       `animation` declaration, which browsers reject. */
+    [data-slide] {
+      animation-name: slide-open;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes slide-open {
+  0% { clip-path: inset(4rem 3vw 0 3vw round 2.5rem); }
+  99.9% { clip-path: inset(0 0 0 0 round 0); }
+  100% { clip-path: none; }
+}
 html.js [data-reveal='clip'].is-in { clip-path: inset(0 0 0 0); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -200,9 +246,22 @@ html.js [data-reveal='clip'].is-in { clip-path: inset(0 0 0 0); }
   html.js [data-reveal] { opacity: 1; transform: none; filter: none; clip-path: none; }
 }
 
-/* View transitions: a calm crossfade with a slight lift. */
-::view-transition-old(root) { animation: 260ms var(--ease-in-out) both vt-out; }
-::view-transition-new(root) { animation: 520ms var(--ease-out) both vt-in; }
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+/* Page change is a slide change: the old page sinks back onto the dark table and the new page wipes
+   up over it from the bottom edge, the same gesture as the Work reel. The header stays put. */
+::view-transition { background: var(--ink); }
+::view-transition-old(root) { animation: 340ms var(--ease-in-out) both vt-sink; }
+::view-transition-new(root) { animation: 680ms var(--ease-out) both vt-wipe; }
+@keyframes vt-sink { to { transform: scale(0.97); opacity: 0.6; } }
+@keyframes vt-wipe {
+  from { clip-path: inset(100% 0 0 0 round 2rem 2rem 0 0); }
+  to { clip-path: inset(0 0 0 0 round 0); }
+}
+.hdr { view-transition-name: hdr; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root) { animation: 200ms ease both vt-fade-out !important; }
+  ::view-transition-new(root) { animation: 200ms ease both vt-fade-in !important; }
+  ::view-transition-group(*) { animation-duration: 0.01ms !important; }
+}
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
 ::view-transition-group(*) { animation-duration: 640ms; animation-timing-function: var(--ease-out); }

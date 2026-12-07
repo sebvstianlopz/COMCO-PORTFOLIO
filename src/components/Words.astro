@@ -1,0 +1,13 @@
+---
+/**
+ * Splits a line of display type into words, each in a clipped box, so a `data-reveal="head"`
+ * heading can raise its words out of an invisible baseline. The text stays one run of real words
+ * (spaces included), so it reads and copies exactly as before.
+ */
+interface Props { text: string; start?: number }
+const { text, start = 0 } = Astro.props;
+const words = text.split(/\s+/).filter(Boolean);
+---
+{words.map((w, i) => (
+  <Fragment><span class="wr"><span style={`--w:${start + i}`}>{w}</span></span>{i < words.length - 1 ? ' ' : ''}</Fragment>
+))}

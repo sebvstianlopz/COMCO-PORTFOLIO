@@ -1,4 +1,5 @@
 ---
+import Words from '../components/Words.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Print from '../components/Print.astro';
 import PhoneFeed from '../components/PhoneFeed.astro';
@@ -15,12 +16,12 @@ const tilts = [-3, 2.5, -1.5, 3, -2, 1.5];
 ---
 <BaseLayout lang={lang} title={p.title[lang]} description={p.summary[lang]} invertHeader>
   <article>
-    <header class="slide--red phead">
+    <header class="slide--red phead" data-slide>
       <div class="wrap phead__inner">
         <a class="back" href={href(lang, '/work')}>{t.work.back}</a>
-        <h1 class="phead__title" data-reveal>
+        <h1 class="phead__title" data-reveal="head">
           <span class="script">{t.disciplines[p.disciplines[0]]}</span>
-          <span class="phead__main">{p.title[lang]}</span>
+          <span class="phead__main"><Words text={p.title[lang]} /></span>
         </h1>
         <p class="lead" data-reveal style="--i:1">{p.summary[lang]}</p>
       </div>
@@ -81,7 +82,7 @@ const tilts = [-3, 2.5, -1.5, 3, -2, 1.5];
 
     <p class="wrap disclaimer muted small">{t.work.disclaimer}</p>
 
-    <nav class="slide slide--burgundy next" aria-label={t.work.next}>
+    <nav class="slide slide--burgundy next" data-slide aria-label={t.work.next}>
       <a class="next__link" href={href(lang, `/work/${next.slug}`)}>
         <span class="wrap next__inner">
           <span class="next__text">
@@ -141,7 +142,8 @@ const tilts = [-3, 2.5, -1.5, 3, -2, 1.5];
   .events__name { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem); line-height: 1.05; }
   .events__venue { color: var(--c-muted); }
 
-  .gallery { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  /* overflow-x: clip keeps a tilted print in the last column from widening the page on phones. */
+  .gallery { padding-bottom: clamp(3rem, 6vw, 5rem); overflow-x: clip; }
   .gallery__grid { columns: 4 12rem; column-gap: clamp(1rem, 2.5vw, 2.25rem); }
   @media (max-width: 599px) { .gallery__grid { columns: 2; } }
   .gallery__grid li { break-inside: avoid; margin-bottom: clamp(1.25rem, 3vw, 2.5rem); }

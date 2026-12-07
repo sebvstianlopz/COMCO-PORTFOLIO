@@ -14,7 +14,7 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.typed)}`;
 ---
-<section class="slide slide--red cta" aria-labelledby="cta-title">
+<section class="slide slide--red cta" data-slide aria-labelledby="cta-title">
   <div class="cta__ghost" aria-hidden="true"><Wordmark /></div>
   <div class="wrap cta__grid">
     <div class="cta__head">

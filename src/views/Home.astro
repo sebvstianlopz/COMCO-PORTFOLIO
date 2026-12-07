@@ -54,9 +54,9 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
   </section>
 
   <!-- Red band: the brands, moving slowly -->
-  <section class="band slide--red" aria-labelledby="brands-title" data-band>
+  <section class="band slide--red" data-slide aria-labelledby="brands-title" data-band>
     <h2 id="brands-title" class="sr-only">{t.a11y.brands}</h2>
-    <div class="band__track">
+    <div class="band__track" tabindex="0" role="group" aria-labelledby="brands-title">
       <ul role="list" class="band__list">{brands.map((b) => <li>{b}</li>)}</ul>
       <ul role="list" class="band__list" aria-hidden="true">{brands.map((b) => <li>{b}</li>)}</ul>
     </div>
@@ -68,7 +68,7 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
   </section>
 
   <!-- Selected work: a red slide with cream panels -->
-  <section class="slide slide--red work" aria-labelledby="featured-title">
+  <section class="slide slide--red work" data-slide aria-labelledby="featured-title">
     <div class="wrap">
       <div class="work__head">
         <ScriptHead id="featured-title" s={t.heads.featured.s} m={t.heads.featured.m} class="work__title" />
@@ -87,7 +87,7 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
             </div>
             <div class="collage" aria-hidden="true" style={`--n:${Math.min(4, 1 + p.gallery.length)}`}>
               {[p.cover, ...p.gallery].slice(0, 4).map((m, j) => (
-                <Print item={m} lang={lang} display={230} tilt={tilts[i][j]} decorative i={j} class={`collage__item collage__item--${j}`} />
+                <Print item={m} lang={lang} display={230} tilt={tilts[i][j]} decorative i={j} transitionName={j === 0 ? `cover-${p.slug}` : undefined} class={`collage__item collage__item--${j}`} />
               ))}
             </div>
           </li>
@@ -130,7 +130,7 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
   </section>
 
   <!-- Why a team: burgundy slide -->
-  <section class="slide slide--burgundy why" aria-labelledby="why-title">
+  <section class="slide slide--burgundy why" data-slide aria-labelledby="why-title">
     <div class="wrap">
       <div class="why__head">
         <ScriptHead id="why-title" s={t.heads.why.s} m={t.heads.why.m} class="why__title" />

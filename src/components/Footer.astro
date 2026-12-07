@@ -8,7 +8,7 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const year = new Date().getFullYear();
 ---
-<footer class="ftr slide--burgundy">
+<footer class="ftr slide--burgundy" data-slide>
   <div class="wrap ftr__top">
     <a href={href(lang, '/')} class="ftr__mark" aria-label={t.a11y.home}><Wordmark /></a>
     <p class="ftr__tag">{t.footer.tagline}</p>

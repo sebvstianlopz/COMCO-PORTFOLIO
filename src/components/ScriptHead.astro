@@ -2,13 +2,16 @@
 /**
  * Section heading: one handwritten script word set into a condensed uppercase line.
  * Both parts live in the same heading element, so it reads as one phrase.
+ * On entry the script word is written in, then the condensed words rise from their baseline
+ * (`data-reveal="head"`, styled in global.css).
  */
+import Words from './Words.astro';
 interface Props { as?: 'h1' | 'h2' | 'h3'; s: string; m: string; id?: string; class?: string; reveal?: boolean }
 const { as: Tag = 'h2', s, m, id, class: cls, reveal = true } = Astro.props;
 ---
-<Tag id={id} class:list={['shead', cls]} data-reveal={reveal ? '' : undefined}>
+<Tag id={id} class:list={['shead', cls]} data-reveal={reveal ? 'head' : undefined}>
   <span class="script">{s}</span>
-  <span class="shead__main">{m}</span>
+  <span class="shead__main"><Words text={m} /></span>
 </Tag>
 <style>
   .shead { display: block; }
