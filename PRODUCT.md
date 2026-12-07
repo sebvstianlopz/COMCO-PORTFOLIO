@@ -42,10 +42,12 @@ businesses expect to start a conversation on WhatsApp. Enquiries go to ce@comco.
 - Trompo's Instagram handle: undecided (the deck shows "@trompo's", which is invalid as written).
 
 ## Brand Commitments
-- Name **COMCO**. Wordmark is COM/CO stacked, with a speech-bubble (three dots) "O" and an
-  envelope-like "M".
-- Existing identity in the deck: charcoal ground, deep red accent, white type, tall condensed
-  uppercase display type, thin red vertical rule, three red dots.
+- Name **COMCO**. Wordmark is one line: C · O · envelope-like "M" · C, ending in a solid
+  speech bubble with three dots (the final "O").
+- Deck identity: charcoal, deep red accent (#B3201F), tall condensed uppercase display type,
+  three red dots. Website world (user-chosen from mood references, 2026-12-07): cream pages with
+  COMCO red and burgundy slides, poster-size condensed type, one handwritten script word per
+  heading, photos as tilted prints.
 - Required notices: "The examples shown are illustrative and tailored to each client's needs.
   Results may vary." "All media shown is the intellectual property of the respective clients."
 

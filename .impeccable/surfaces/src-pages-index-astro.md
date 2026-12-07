@@ -16,36 +16,38 @@ Constraints: stand-in media (about 100–250px crops), EN/ES parity, WCAG 2.2 AA
 
 ## Direction contract
 
-THESIS: The site is COMCO's feed turned into a calm exhibition. The work moves on its own, quietly,
-and every surface ends in a conversation, using the wordmark's speech bubble and its three
-"typing" dots. It refuses the category default: a dark agency hero with a showreel and a giant
-slogan, an eyebrow label, then a grid of equal hover-zoom cards.
+THESIS: COMCO's portfolio as a warm editorial deck: cream pages and red slides, poster-size type,
+and the work laid on the page as prints. Every section ends in a conversation through the
+wordmark's speech bubble and its three "typing" dots. It refuses the category default: a dark
+agency hero with a showreel and a giant slogan, an eyebrow label, then equal hover-zoom cards.
 
-OWN-WORLD: Warm charcoal ground (#1D1C1B) with raised charcoal panels. Bone type (#F2EEE8).
-COMCO red (#B3201F) only on actions, the left-edge red rule and the three dots. Anton, uppercase,
-for display. Schibsted Grotesk for body. Hairline bone rules at 12% opacity, photo tiles with
-4px radii, a ghosted COM/CO wordmark at 4% behind section heads, and the speech bubble with
-three dots as the recurring mark.
+OWN-WORLD: Cream ground (#F3EDE4), paper (#FBF8F3), ink (#1D1C1B), muted ink (#5E5751).
+COMCO red (#B3201F) and burgundy (#6E1716) as whole slides that invert everything inside them.
+Anton uppercase at poster scale for display; Schibsted Grotesk for body; Great Vibes for one
+handwritten word set into a heading (user-pinned from the references; never body or UI).
+Photos are prints: paper border, slight tilt, warm table shadow, lifting on hover. A soft paper
+grain over everything. The bubble with three dots is the recurring mark.
 
-STORY: In seconds the visitor sees real work from brands they know, understands that COMCO runs
-social, content and events end to end, and drifts from project to project. Each path ends at a
-speech bubble that invites them to start typing. They send the form or tap WhatsApp.
+STORY: In the first viewport the visitor sees COMCO's name as a poster with real work laid over
+it, the offer, and "Let's talk". A red band of brands they know follows, then a red slide of four
+projects as collages. They read the services, see why a team beats a freelancer, see the feeds
+COMCO runs, and arrive at a red "Let's talk." slide where the bubble types their first line. Each
+project page opens on a red slide and ends with the next project.
 
-FIRST VIEWPORT: Full-bleed "work wall": 6 columns (3 on mobile) of COMCO photo tiles drifting
-vertically at slow, alternating speeds, dimmed by a charcoal scrim weighted to the lower left.
-Bottom left: the Anton headline "WHERE CREATORS & ENTREPRENEURS MEET." (clamp to 6rem, red "&"),
-a one-line offer under it, then the primary red "Let's talk" button with the three-dot bubble and
-a ghost "See the work" button. A typographic brand marquee runs along the viewport's bottom edge.
-The header (wordmark, nav, EN/ES, Let's talk) is transparent over the wall. Tiles are links to
-projects; hovering pauses the column and names the client.
+FIRST VIEWPORT: Cream. Poster-size "COMC" in red Anton, with the final "O" drawn as the logo's
+speech bubble and its three breathing dots. The script word "Portfolio" in ink overlaps the first
+letters. Three prints lie over the letters: a portrait in the centre (the owner's photo slot), two
+tilted polaroids at the sides, drifting with slow parallax. Below: the H1 "Where creators &
+entrepreneurs meet." on the left; the offer, the red Let's talk button and a ghost See the work
+button on the right. The header is transparent until scroll, then forms a cream pill.
 
-FORM: seed: none (pinned). The user approved the plan: "keep COMCO's identity, quieter.
-Base charcoal … accent red #B3201F used sparingly … Anton (display) + a calm humanist sans",
-"Motion (calm): slow ease-out reveals … smooth scrolling with Lenis, cross-page View Transitions …
-a slow logo marquee", and the Home flow "hero ('Where creators & entrepreneurs meet.') → brand
-marquee → featured work → services in 3 pillars → why an agency → client feeds → closing CTA".
-Signature interaction: the three-dot "typing" bubble. It breathes on the Let's talk buttons,
-serves as the menu glyph and page-transition marker, and in the closing band it types the
-visitor's first line, which pre-fills the contact form.
+FORM: seed: none (user-pinned). The user chose "Cream + COMCO red" and "Giant type + photo
+overlap" after sharing four references (a red/cream editorial deck, a burgundy strategy deck, a
+greige portfolio, editorial web portfolios), taking inspiration, not copying. Signature
+interaction: the three-dot "typing" bubble: it breathes on the Let's talk buttons and the poster,
+serves as the menu glyph, and in the closing slide it types the visitor's first line, which
+pre-fills the contact form. Deliberate deviations from the craft floor: the script word (user-pinned)
+and the tilted prints (the stand-in images are tiny, so photos are shown small and the type and
+colour carry the scale).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
