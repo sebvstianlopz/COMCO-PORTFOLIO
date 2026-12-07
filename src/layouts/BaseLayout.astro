@@ -32,7 +32,15 @@ const ogLocale = lang === 'es' ? 'es_PR' : 'en_US';
     <meta property="og:description" content={desc} />
     <meta property="og:locale" content={ogLocale} />
     <meta name="twitter:card" content="summary" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- The page swap replaces <html>'s classes, so carry "js" (reveals start hidden) and Lenis's own classes
+         onto each new page before it is shown; otherwise reveals in view on arrival would skip their entrance. -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      document.addEventListener('astro:before-swap', function (e) {
+        var keep = [].filter.call(document.documentElement.classList, function (c) { return c === 'js' || c.indexOf('lenis') === 0; });
+        e.newDocument.documentElement.classList.add.apply(e.newDocument.documentElement.classList, keep);
+      });
+    </script>
     <ClientRouter fallback="swap" />
   </head>
   <body>

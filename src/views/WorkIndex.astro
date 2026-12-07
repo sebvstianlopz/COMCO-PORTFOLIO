@@ -79,15 +79,15 @@ const reelItems: ReelItem[] = await Promise.all(
     .handoff .page-head { position: sticky; top: 0; }
     .handoff :global(.reel) { z-index: 1; }
     @supports (animation-timeline: view()) {
-      .handoff { timeline-scope: --reel; }
-      .handoff :global(.reel) { view-timeline-name: --reel; }
+      /* The title recedes over exactly the scroll it takes the reel to cover it: from the top of the page to the
+         title's own height (--head, measured by the script below), so it is fully at rest before any scroll. */
       .handoff .page-head {
         transform-origin: 50% 0;
         animation-name: title-recede;
         animation-fill-mode: both;
         animation-timing-function: linear;
-        animation-timeline: --reel;
-        animation-range: entry 0% entry 100%;
+        animation-timeline: scroll(root);
+        animation-range: 0px var(--head, 70vh);
       }
     }
   }
@@ -95,3 +95,16 @@ const reelItems: ReelItem[] = await Promise.all(
   .page-head :global(.page-title) { font-size: clamp(5rem, 1.5rem + 17vw, 17rem); line-height: 0.82; }
   @media (min-width: 960px) { .page-head { grid-template-columns: 1.3fr 1fr; align-items: end; gap: 4rem; } }
 </style>
+
+<script>
+  // The title's height is how far the page scrolls before the first frame covers it (see the hand-off above).
+  let headRO: ResizeObserver | undefined;
+  document.addEventListener('astro:page-load', () => {
+    headRO?.disconnect();
+    const handoff = document.querySelector<HTMLElement>('.handoff');
+    const head = handoff?.querySelector<HTMLElement>('.page-head');
+    if (!handoff || !head) return;
+    headRO = new ResizeObserver(() => handoff.style.setProperty('--head', `${head.offsetHeight}px`));
+    headRO.observe(head);
+  });
+</script>

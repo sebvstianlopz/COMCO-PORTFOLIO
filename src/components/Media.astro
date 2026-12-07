@@ -30,9 +30,9 @@ const display = capPx ? Math.min(wanted, capPx) : wanted;
 // How far a stand-in is stretched on a 2x screen; soften accordingly (up to 3px for heavy stretches).
 const stretch = (display * 2) / item.src.width;
 const blur = temporary ? Math.min(stretch > 6 ? 3 : 1.4, Math.max(0, (stretch - 2) * 0.2)).toFixed(2) : '0';
-const style = [ratio ? `aspect-ratio:${ratio}` : '', `--soft:${blur}px`, capPx ? `max-width:${capPx}px` : ''].filter(Boolean).join(';');
+const style = [ratio ? `aspect-ratio:${ratio}` : '', `--soft:${blur}px`, capPx ? `max-width:${capPx}px` : '', transitionName ? `view-transition-name:${transitionName}` : ''].filter(Boolean).join(';');
 ---
-<figure class:list={['media', { 'media--preview': temporary }, cls]} style={style} transition:name={transitionName}>
+<figure class:list={['media', { 'media--preview': temporary }, cls]} style={style}>
   <Image
     src={item.src}
     alt={decorative ? '' : item.alt[lang]}

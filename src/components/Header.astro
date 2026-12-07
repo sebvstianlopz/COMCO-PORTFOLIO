@@ -213,7 +213,16 @@ const isActive = (p: string) => base === `${p}/` || base.startsWith(`${p}/`) || 
       openBtn.setAttribute('aria-expanded', 'false');
       document.documentElement.style.overflow = '';
       window.dispatchEvent(new CustomEvent('comco:lock', { detail: false }));
-      setTimeout(() => { menu.hidden = true; }, 300);
+      // Hide once the closing circle (or fade) has finished; the timer is only a backstop.
+      let done = false;
+      const onEnd = (e: TransitionEvent) => { if (e.target === menu) hide(); };
+      const hide = () => {
+        menu.removeEventListener('transitionend', onEnd);
+        if (done || menu.classList.contains('is-open')) return;
+        done = true; menu.hidden = true;
+      };
+      menu.addEventListener('transitionend', onEnd);
+      setTimeout(hide, 450);
       lastFocus?.focus();
     };
     openBtn.addEventListener('click', open);
