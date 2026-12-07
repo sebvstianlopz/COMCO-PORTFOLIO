@@ -15,7 +15,7 @@ const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.ty
     <h2 id="cta-title" class="cta__title" data-reveal>{title ?? t.closing.title}</h2>
     <div class="cta__talk">
       <div class="bubble" data-typing data-text={t.closing.typed}>
-        <p class="bubble__text"><span data-typed>{t.closing.typed}</span><span class="bubble__caret" aria-hidden="true"></span></p>
+        <p class="bubble__text"><span class="sr-only">{t.closing.typed}</span><span data-typed aria-hidden="true">{t.closing.typed}</span><span class="bubble__caret" aria-hidden="true"></span></p>
         <svg class="bubble__tail" viewBox="0 0 40 30" aria-hidden="true"><path d="M0 0h40L6 30Z" fill="currentColor" /></svg>
       </div>
       <div class="cta__actions">
@@ -67,7 +67,6 @@ const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.ty
       if (!target || reduce || el.dataset.ready) return;
       el.dataset.ready = '1';
       target.textContent = '';
-      el.setAttribute('aria-label', text);
       const io = new IntersectionObserver((entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         io.disconnect();

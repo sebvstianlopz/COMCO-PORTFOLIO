@@ -6,10 +6,12 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 ---
+<aside aria-label={t.cta.whatsappShort}>
 <a class="wa" href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener" data-wa>
   <span class="wa__label">{t.cta.whatsapp}<span class="sr-only"> ({t.a11y.newTab})</span></span>
   <span class="wa__icon" aria-hidden="true"><Icon name="whatsapp" size={26} /></span>
 </a>
+</aside>
 <style>
   .wa {
     position: fixed; right: var(--gutter); bottom: max(1.1rem, env(safe-area-inset-bottom));

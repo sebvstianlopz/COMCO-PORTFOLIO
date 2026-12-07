@@ -23,8 +23,10 @@ const ogLocale = lang === 'es' ? 'es_PR' : 'en_US';
     <meta name="description" content={desc} />
     <meta name="theme-color" content="#1d1c1b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {langs.map((l) => <link rel="alternate" hreflang={l === 'es' ? 'es-PR' : 'en'} href={href(l, base)} />)}
-    <link rel="alternate" hreflang="x-default" href={href('en', base)} />
+    {/* Language alternates need absolute URLs: they appear once `site` is set in astro.config.mjs. */}
+    {Astro.site && langs.map((l) => <link rel="alternate" hreflang={l === 'es' ? 'es-PR' : 'en'} href={new URL(href(l, base), Astro.site)} />)}
+    {Astro.site && <link rel="alternate" hreflang="x-default" href={new URL(href('en', base), Astro.site)} />}
+    {Astro.site && <link rel="canonical" href={new URL(href(lang, base), Astro.site)} />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />

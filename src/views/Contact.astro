@@ -232,6 +232,8 @@ const options = Object.entries(c.options) as [string, string][];
       const lines = [...details, '', `${labels.message}:`, String(data.get('message')).trim()];
       const subject = form.dataset.subject!.replace('{who}', who);
       const href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      // The address link in the confirmation re-opens the same pre-filled email.
+      sent.querySelector('a')!.href = href;
       sent.hidden = false;
       window.location.href = href;
     });
