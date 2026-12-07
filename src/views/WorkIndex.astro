@@ -41,20 +41,27 @@ const reelItems: ReelItem[] = await Promise.all(
 );
 ---
 <BaseLayout lang={lang} title={t.work.title} description={t.work.lead}>
-  <section class="page-head wrap" aria-labelledby="work-title">
-    <ScriptHead as="h1" id="work-title" s={t.heads.work.s} m={t.heads.work.m} class="page-title" />
-    <p class="lead" data-reveal style="--i:1">{t.work.lead}</p>
-  </section>
+  <!-- Hand-off: the title stays pinned and the first frame slides up over it, so the page is one deck. -->
+  <div class="handoff">
+    <section class="page-head wrap" aria-labelledby="work-title">
+      <ScriptHead as="h1" id="work-title" s={t.heads.work.s} m={t.heads.work.m} class="page-title" />
+      <p class="lead" data-reveal style="--i:1">{t.work.lead}</p>
+    </section>
 
-  <CursorReel client:visible items={reelItems} lag={0.5} className="reel" />
+    <CursorReel client:visible items={reelItems} lag={0.5} className="reel" />
+  </div>
 
   <CtaBand lang={lang} />
 </BaseLayout>
 
 <style>
-  /* ---------- Reel (src/components/ui/cursor-reel.tsx, kept as shipped; tuned from here) ---------- */
+  /* ---------- Reel (src/components/ui/cursor-reel.tsx; COMCO adds the frame settle and the progress dots) ---------- */
   /* The site's global img rule (height: auto) is unlayered and beats Tailwind's size-full; restore cover. */
   :global(.reel img) { width: 100%; height: 100%; max-width: none; }
+  /* Frame settle: each photo eases from 1.08 to 1 as its frame takes the screen (--enter comes from the reel). */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.reel img) { scale: calc(1.08 - 0.08 * var(--enter, 1)); }
+  }
   /* The caption: COMCO's display face, and a soft shadow so it reads over light photos too. */
   :global(.reel > div[aria-hidden='true']) { text-shadow: 0 1px 22px rgb(0 0 0 / 0.5); }
   :global(.reel > div[aria-hidden='true'] > div:first-child > div:first-child) {
@@ -67,6 +74,24 @@ const reelItems: ReelItem[] = await Promise.all(
   }
 
   .page-head { padding-top: clamp(9rem, 15vw, 12rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1.5rem; }
+  /* Hand-off: the title is pinned under the reel and recedes as the first frame covers it. */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+    .handoff .page-head { position: sticky; top: 0; }
+    .handoff :global(.reel) { z-index: 1; }
+    @supports (animation-timeline: view()) {
+      .handoff { timeline-scope: --reel; }
+      .handoff :global(.reel) { view-timeline-name: --reel; }
+      .handoff .page-head {
+        transform-origin: 50% 0;
+        animation-name: title-recede;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: --reel;
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+  @keyframes title-recede { to { scale: 0.94; opacity: 0.4; } }
   .page-head :global(.page-title) { font-size: clamp(5rem, 1.5rem + 17vw, 17rem); line-height: 0.82; }
   @media (min-width: 960px) { .page-head { grid-template-columns: 1.3fr 1fr; align-items: end; gap: 4rem; } }
 </style>

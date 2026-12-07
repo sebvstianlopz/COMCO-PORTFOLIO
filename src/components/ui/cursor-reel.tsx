@@ -103,6 +103,9 @@ export function CursorReel({ items, lag = 0.5, className = "" }: Props) {
         // uncovers stays hidden under the frame coming up.
         node.style.transform = `translateY(${(-cover * 22).toFixed(2)}vh)`;
         node.style.filter = cover > 0.001 ? `brightness(${(1 - cover * 0.55).toFixed(3)})` : "";
+        // How far this frame has come up onto the screen (0 below the fold, 1 when it fills it): the photo
+        // settles from a slight zoom as it arrives.
+        node.style.setProperty("--enter", reduced ? "1" : clamp(1 - top / vh, 0, 1).toFixed(3));
       });
       if (now_ !== shown) {
         setPrev({ index: shown, dir: now_ > shown ? 1 : -1 });
@@ -175,7 +178,13 @@ export function CursorReel({ items, lag = 0.5, className = "" }: Props) {
             {(i) => (items[i].client ? items[i].title : "")}
           </Swap>
         </div>
-        <div className="absolute right-[3vw] hidden translate-y-[calc(var(--y)_-_50%)] text-[14px] font-medium md:block">
+        {/* Where you are in the reel: one dot per frame, the current one filled. */}
+        <ol role="list" className="absolute top-1/2 right-4 hidden -translate-y-1/2 flex-col gap-2.5 md:flex">
+          {items.map((_, i) => (
+            <li key={i} className={`size-2 rounded-full border border-white/80 transition-[background-color,scale] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${i === active ? "scale-125 bg-white" : "bg-transparent"}`} />
+          ))}
+        </ol>
+        <div className="absolute right-[calc(3vw+1.25rem)] hidden translate-y-[calc(var(--y)_-_50%)] text-[14px] font-medium md:block">
           <Swap index={active} prev={prev} delay={120}>
             {(i) => items[i].tag ?? ""}
           </Swap>

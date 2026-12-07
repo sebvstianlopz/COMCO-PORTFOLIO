@@ -3,18 +3,20 @@
  * COMCO wordmark, redrawn as SVG from COMCO's logo (source/owner/logo-marble.jpg):
  * thin round letters C, O, a square "M" with a shallow notch, C, then a solid oval
  * speech bubble with three typing dots.
+ * `animated`: the dots keep typing. `draw`: when it scrolls into view, the letters draw themselves, then the
+ * bubble arrives and its dots type twice.
  */
-interface Props { class?: string; title?: string; animated?: boolean }
-const { class: cls, title = 'COMCO', animated = false } = Astro.props;
+interface Props { class?: string; title?: string; animated?: boolean; draw?: boolean }
+const { class: cls, title = 'COMCO', animated = false, draw = false } = Astro.props;
 ---
-<svg class:list={['wordmark', cls, { 'wordmark--typing': animated }]} viewBox="0 3 250 55" role="img" aria-label={title} fill="none">
-  <g stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M41.7 18.95 A21.2 21.2 0 1 0 41.7 45.05" />
-    <circle cx="69" cy="32" r="21.2" />
-    <path d="M97 10.8 L118 24.8 L139 10.8 V53.2 H97 Z" />
-    <path d="M185.1 18.95 A21.2 21.2 0 1 0 185.1 45.05" />
+<svg class:list={['wordmark', cls, { 'wordmark--typing': animated, 'wordmark--draw': draw }]} data-reveal={draw ? 'draw' : undefined} viewBox="0 3 250 55" role="img" aria-label={title} fill="none">
+  <g class="wordmark__strokes" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M41.7 18.95 A21.2 21.2 0 1 0 41.7 45.05" pathLength="1" style="--s:0" />
+    <circle cx="69" cy="32" r="21.2" pathLength="1" transform="rotate(-90 69 32)" style="--s:1" />
+    <path d="M97 53.2 V10.8 L118 24.8 L139 10.8 V53.2 Z" pathLength="1" style="--s:2" />
+    <path d="M185.1 18.95 A21.2 21.2 0 1 0 185.1 45.05" pathLength="1" style="--s:3" />
   </g>
-  <g fill="currentColor">
+  <g class="wordmark__bubble" fill="currentColor">
     <ellipse cx="218.5" cy="27.2" rx="28.4" ry="21.9" />
     <path d="M192 37 L185 55 L205 46.5 Z" />
   </g>
@@ -36,4 +38,24 @@ const { class: cls, title = 'COMCO', animated = false } = Astro.props;
     30% { transform: translateY(-3px); opacity: 0.55; }
   }
   .wordmark__dots circle { transform-box: fill-box; transform-origin: center; }
+
+  /* Draw: stays visible (no fade); the strokes draw, the bubble pops from its tail, the dots type twice. */
+  :global(html.js) .wordmark--draw[data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
+  .wordmark__bubble { transform-box: fill-box; transform-origin: 8% 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .wordmark--draw .wordmark__strokes > * {
+      stroke-dasharray: 1 2; stroke-dashoffset: 1;
+      transition: stroke-dashoffset 1.1s var(--ease-in-out);
+      transition-delay: calc(var(--s) * 90ms);
+    }
+    :global(html.js) .wordmark--draw .wordmark__bubble,
+    :global(html.js) .wordmark--draw .wordmark__dots { opacity: 0; scale: 0.85; transition: opacity 400ms var(--ease-out) 1s, scale 400ms var(--ease-pop) 1s; }
+    :global(html.js) .wordmark--draw .wordmark__dots { scale: 1; transition-duration: 300ms; transition-delay: 1.25s; }
+    :global(html.js) .wordmark--draw.is-in .wordmark__strokes > * { stroke-dashoffset: 0; }
+    :global(html.js) .wordmark--draw.is-in .wordmark__bubble,
+    :global(html.js) .wordmark--draw.is-in .wordmark__dots { opacity: 1; scale: 1; }
+    :global(html.js) .wordmark--draw.is-in .wordmark__dots circle { animation: typing 1.6s var(--ease-in-out) 1.5s 2; }
+    :global(html.js) .wordmark--draw.is-in .wordmark__dots circle:nth-child(2) { animation-delay: 1.68s; }
+    :global(html.js) .wordmark--draw.is-in .wordmark__dots circle:nth-child(3) { animation-delay: 1.86s; }
+  }
 </style>
