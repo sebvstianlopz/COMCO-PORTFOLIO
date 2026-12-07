@@ -1,0 +1,81 @@
+---
+/**
+ * Image with the stand-in "preview" treatment while its source is temporary
+ * (see src/data/media-status.ts). Final media renders clean with no layout change.
+ */
+import { Image } from 'astro:assets';
+import type { MediaItem } from '../data/projects';
+import { statusOf } from '../data/media-status';
+import { useT, type Lang } from '../i18n';
+
+interface Props {
+  item: MediaItem;
+  lang: Lang;
+  /** Largest CSS width this image is shown at (px). Drives the softening for upscaled stand-ins. */
+  display: number;
+  ratio?: string;
+  tag?: boolean;
+  eager?: boolean;
+  class?: string;
+  transitionName?: string;
+  decorative?: boolean;
+}
+const { item, lang, display, ratio, tag = false, eager = false, class: cls, transitionName, decorative = false } = Astro.props;
+const t = useT(lang);
+const temporary = statusOf(item.key) === 'temporary';
+// How far a stand-in is stretched on a 2x screen; soften accordingly (max 1.4px).
+const stretch = (display * 2) / item.src.width;
+const blur = temporary ? Math.min(1.4, Math.max(0, (stretch - 2) * 0.18)).toFixed(2) : '0';
+const style = [ratio ? `aspect-ratio:${ratio}` : '', `--soft:${blur}px`].filter(Boolean).join(';');
+---
+<figure class:list={['media', { 'media--preview': temporary }, cls]} style={style} transition:name={transitionName}>
+  <Image
+    src={item.src}
+    alt={decorative ? '' : item.alt[lang]}
+    width={item.src.width}
+    height={item.src.height}
+    format="webp"
+    quality={90}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+  />
+  {temporary && tag && <span class="media__tag" aria-hidden="true">{t.a11y.preview}</span>}
+</figure>
+
+<style>
+  .media {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-tile);
+    background: var(--c-raised);
+    isolation: isolate;
+  }
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Stand-in treatment: gentle softening, a charcoal veil and a finer grain hide the upscaling. */
+  .media--preview img { filter: blur(var(--soft)) saturate(0.92) contrast(1.04); transform: scale(1.02); }
+  .media--preview::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg, rgb(29 28 27 / 0.04), rgb(29 28 27 / 0.16));
+  }
+  .media--preview::after {
+    content: '';
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    opacity: 0.16; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .media__tag {
+    position: absolute; left: 0.75rem; bottom: 0.75rem; z-index: 2;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--r-pill);
+    background: rgb(22 21 20 / 0.72);
+    color: var(--c-bone);
+    font-size: var(--fs-micro); font-weight: 500;
+    backdrop-filter: blur(6px);
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { useT, type Lang } from '../i18n';
+import { waUrl } from '../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<a class="wa" href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener" data-wa>
+  <span class="wa__label">{t.cta.whatsapp}<span class="sr-only"> ({t.a11y.newTab})</span></span>
+  <span class="wa__icon" aria-hidden="true"><Icon name="whatsapp" size={26} /></span>
+</a>
+<style>
+  .wa {
+    position: fixed; right: var(--gutter); bottom: max(1.1rem, env(safe-area-inset-bottom));
+    z-index: var(--z-float);
+    display: flex; align-items: center; gap: 0.6rem;
+    text-decoration: none;
+  }
+  .wa__icon {
+    display: grid; place-items: center;
+    width: 3.5rem; height: 3.5rem; border-radius: 50% 50% 50% 14%;
+    background: var(--c-bone); color: var(--c-ground);
+    box-shadow: var(--shadow-lift);
+    transition: transform var(--dur) var(--ease-out), border-radius var(--dur) var(--ease-out);
+  }
+  .wa__label {
+    padding: 0.55rem 0.95rem; border-radius: var(--r-pill);
+    background: var(--c-raised-2); color: var(--c-bone);
+    font-size: var(--fs-small); font-weight: 600;
+    box-shadow: var(--shadow-lift);
+    opacity: 0; transform: translateX(8px); pointer-events: none;
+    transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+  }
+  .wa:hover .wa__label, .wa:focus-visible .wa__label { opacity: 1; transform: none; }
+  .wa:hover .wa__icon { transform: translateY(-2px); border-radius: 50%; }
+  .wa:focus-visible { outline: none; }
+  .wa:focus-visible .wa__icon { outline: 2px solid var(--c-bone); outline-offset: 3px; }
+</style>

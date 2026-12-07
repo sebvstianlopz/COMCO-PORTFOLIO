@@ -1,0 +1,69 @@
+---
+/**
+ * Pill button. Primary = COMCO red with the three-dot bubble that "types" on hover.
+ * Trailing icon sits in its own circle (button-in-button).
+ */
+import Icon from './Icon.astro';
+interface Props {
+  href: string;
+  variant?: 'primary' | 'ghost' | 'light';
+  icon?: 'dots' | 'arrow-right' | 'arrow-up-right' | 'whatsapp' | 'mail';
+  external?: boolean;
+  class?: string;
+  size?: 'md' | 'lg';
+  [key: string]: unknown;
+}
+const { href, variant = 'primary', icon = variant === 'primary' ? 'dots' : 'arrow-right', external = false, class: cls, size = 'md', ...rest } = Astro.props;
+const ext = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+<a href={href} class:list={['btn', `btn--${variant}`, `btn--${size}`, cls]} {...ext} {...rest}>
+  <span class="btn__label"><slot /></span>
+  <span class="btn__icon" aria-hidden="true">
+    {icon === 'dots' ? (
+      <span class="dots"><i></i><i></i><i></i></span>
+    ) : (
+      <Icon name={icon} size={18} />
+    )}
+  </span>
+</a>
+<style>
+  .btn {
+    --pad: 0.35rem;
+    display: inline-flex; align-items: center; gap: 0.85rem;
+    padding: var(--pad) var(--pad) var(--pad) 1.4rem;
+    min-height: 3.25rem;
+    border-radius: var(--r-pill);
+    font-weight: 600; font-size: 1rem; letter-spacing: -0.005em;
+    text-decoration: none; white-space: nowrap;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-press), border-color var(--dur-fast) var(--ease-out);
+  }
+  .btn--lg { min-height: 3.75rem; font-size: 1.0625rem; padding-left: 1.6rem; }
+  .btn:active { transform: scale(0.98); }
+  .btn__icon {
+    display: grid; place-items: center;
+    width: 2.6rem; height: 2.6rem; border-radius: 50%;
+    transition: transform var(--dur) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+  .btn--lg .btn__icon { width: 3rem; height: 3rem; }
+  .btn:hover .btn__icon { transform: translateX(2px) scale(1.05); }
+
+  .btn--primary { background: var(--c-red); color: var(--c-on-red); }
+  .btn--primary:hover { background: var(--c-red-hover); }
+  .btn--primary .btn__icon { background: var(--c-on-red); color: var(--c-red); }
+
+  .btn--ghost { color: var(--c-bone); border: 1px solid var(--c-line-strong); background: rgb(29 28 27 / 0.35); }
+  .btn--ghost:hover { border-color: var(--c-bone); }
+  .btn--ghost .btn__icon { background: rgb(242 238 232 / 0.1); }
+
+  .btn--light { background: var(--c-bone); color: var(--c-ground); }
+  .btn--light .btn__icon { background: var(--c-ground); color: var(--c-bone); }
+
+  .dots { display: inline-flex; gap: 3px; }
+  .dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:hover .dots i, .btn:focus-visible .dots i { animation: dot 1.2s var(--ease-in-out) infinite; }
+    .btn:hover .dots i:nth-child(2), .btn:focus-visible .dots i:nth-child(2) { animation-delay: 0.15s; }
+    .btn:hover .dots i:nth-child(3), .btn:focus-visible .dots i:nth-child(3) { animation-delay: 0.3s; }
+  }
+  @keyframes dot { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-3px); } }
+</style>

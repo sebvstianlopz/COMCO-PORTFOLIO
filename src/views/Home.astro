@@ -1,0 +1,330 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkWall from '../components/WorkWall.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Media from '../components/Media.astro';
+import PhoneFeed from '../components/PhoneFeed.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { projects } from '../data/projects';
+import { pillars, whyPoints, brands } from '../data/services';
+import { useT, href, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const featured = ['hospitality', 'brand-activations', 'artists-live', 'monarca-fitness', 'design']
+  .map((s) => projects.find((p) => p.slug === s)!);
+const feeds = projects.flatMap((p) => p.feeds ?? []);
+const order = ['misraices', 'pidekeai', 'monarcafit', 'trompos'];
+feeds.sort((a, b) => order.findIndex((o) => a.handle.includes(o)) - order.findIndex((o) => b.handle.includes(o)));
+---
+<BaseLayout lang={lang}>
+  <!-- Opening: the work wall -->
+  <section class="hero" aria-labelledby="hero-title">
+    <WorkWall lang={lang} />
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="wrap hero__content">
+      <h1 id="hero-title" class="hero__title">
+        {t.home.heroTitle.split(' ').map((w, i) => (
+          <span class="hero__word" style={`--i:${i}`}>{w} </span>
+        ))}
+      </h1>
+      <p class="hero__lead">{t.home.heroLead}</p>
+      <div class="hero__actions">
+        <Button href={href(lang, '/contact')} size="lg">{t.cta.talk}</Button>
+        <Button href={href(lang, '/work')} variant="ghost" size="lg">{t.cta.seeWork}</Button>
+      </div>
+    </div>
+    <div class="hero__base">
+      <div class="marquee" data-marquee>
+        <h2 class="sr-only">{t.a11y.brands}</h2>
+        <ul role="list" class="marquee__list">
+          {brands.map((b) => <li>{b}</li>)}
+        </ul>
+        <ul role="list" class="marquee__list" aria-hidden="true">
+          {brands.map((b) => <li>{b}</li>)}
+        </ul>
+      </div>
+      <button class="hero__pause" type="button" data-wall-toggle aria-pressed="false" data-label-pause={t.a11y.pauseWall} data-label-play={t.a11y.playWall}>
+        <span class="sr-only" data-wall-label>{t.a11y.pauseWall}</span>
+        <span class="hero__pause-icon" data-icon="pause" aria-hidden="true"><Icon name="pause" size={16} /></span>
+        <span class="hero__pause-icon" data-icon="play" aria-hidden="true" hidden><Icon name="play" size={16} /></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Selected work: an index with a sticky viewer -->
+  <section class="section featured" aria-labelledby="featured-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="featured-title" data-reveal>{t.home.featuredTitle}</h2>
+        <p class="lead muted" data-reveal style="--i:1">{t.home.featuredLead}</p>
+      </div>
+      <div class="index" data-index>
+        <ol role="list" class="index__list">
+          {featured.map((p, i) => (
+            <li class="index__row" data-reveal style={`--i:${i}`}>
+              <a href={href(lang, `/work/${p.slug}`)} class="index__link" data-index-item={i}>
+                <span class="index__title">{p.title[lang]}</span>
+                <span class="index__meta">
+                  <span class="index__summary">{p.summary[lang]}</span>
+                  <span class="index__tags">{p.disciplines.map((d) => <span>{t.disciplines[d]}</span>)}</span>
+                </span>
+                <span class="index__thumbs" aria-hidden="true">
+                  {[p.cover, ...p.gallery].slice(0, 3).map((m) => <Media item={m} lang={lang} display={160} decorative />)}
+                </span>
+                <Icon name="arrow-up-right" size={28} class="index__arrow" />
+              </a>
+            </li>
+          ))}
+        </ol>
+        <div class="index__viewer" aria-hidden="true">
+          {featured.map((p, i) => (
+            <div class:list={['index__frame', { 'is-active': i === 0 }]} data-index-frame={i}>
+              <Media item={p.cover} lang={lang} display={560} ratio="4 / 5" tag />
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="featured__foot" data-reveal>
+        <a class="link-arrow" href={href(lang, '/work')}>{t.home.allWork}<Icon name="arrow-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services: three pillars as rows -->
+  <section class="section services" aria-labelledby="services-title">
+    <div class="wrap">
+      <h2 id="services-title" class="services__title" data-reveal>{t.home.servicesTitle}</h2>
+      <div class="pillars">
+        {pillars.map((p, i) => (
+          <article class="pillar" data-reveal style={`--i:${i}`}>
+            <h3 class="pillar__title display">{p.title[lang]}</h3>
+            <p class="pillar__summary">{p.summary[lang]}</p>
+            <ul role="list" class="pillar__items">
+              {p.items.map((it) => <li>{it.title[lang]}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <div data-reveal>
+        <a class="link-arrow" href={href(lang, '/services')}>{t.home.servicesLink}<Icon name="arrow-right" size={18} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why a team -->
+  <section class="section why" aria-labelledby="why-title">
+    <div class="wrap why__grid">
+      <div class="why__intro">
+        <h2 id="why-title" data-reveal>{t.home.whyTitle}</h2>
+        <p class="lead muted" data-reveal style="--i:1">{t.home.whyLead}</p>
+        <div data-reveal style="--i:2">
+          <a class="link-arrow" href={href(lang, '/about')}>{t.home.whyLink}<Icon name="arrow-right" size={18} /></a>
+        </div>
+      </div>
+      <ul role="list" class="why__points">
+        {whyPoints.slice(0, 3).map((w, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <h3>{w.title[lang]}</h3>
+            <p class="muted">{w.text[lang]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Feeds we run -->
+  <section class="section feeds" aria-labelledby="feeds-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="feeds-title" data-reveal>{t.home.feedsTitle}</h2>
+        <p class="lead muted" data-reveal style="--i:1">{t.home.feedsLead}</p>
+      </div>
+      <div class="feeds__row">
+        {feeds.map((f, i) => <PhoneFeed {...f} lang={lang} i={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__scrim {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(0deg, rgb(29 28 27 / 0.97) 0%, rgb(29 28 27 / 0.82) 30%, rgb(29 28 27 / 0.2) 62%, rgb(29 28 27 / 0.3) 100%),
+      linear-gradient(90deg, rgb(29 28 27 / 0.65) 0%, rgb(29 28 27 / 0) 60%);
+  }
+  .hero__content {
+    position: relative; z-index: 2;
+    align-self: end;
+    padding-top: 8rem;
+    padding-bottom: clamp(2rem, 5vh, 3.5rem);
+    pointer-events: none;
+  }
+  .hero__content > * { pointer-events: auto; }
+  .hero__title { font-size: var(--fs-display); max-width: 13ch; }
+  .hero__word { display: inline-block; white-space: pre; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__word { animation: word-in 1.1s var(--ease-out) both; animation-delay: calc(500ms + var(--i) * 70ms); }
+    .hero__lead, .hero__actions { animation: word-in 1.1s var(--ease-out) both; }
+    .hero__lead { animation-delay: 950ms; }
+    .hero__actions { animation-delay: 1080ms; }
+  }
+  @keyframes word-in { from { opacity: 0; transform: translateY(0.35em); filter: blur(8px); } }
+  .hero__lead { font-size: var(--fs-lead); line-height: 1.5; max-width: 44ch; margin-top: 1.5rem; color: var(--c-bone); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+  .hero__base {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; gap: 1rem;
+    border-top: 1px solid var(--c-line);
+    padding: 1.1rem var(--gutter);
+    padding-right: calc(var(--gutter) + 4.75rem);
+  }
+  .marquee {
+    flex: 1; min-width: 0; display: flex; overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee__list { display: flex; flex-shrink: 0; gap: 3rem; padding-right: 3rem; animation: marquee 60s linear infinite; }
+  .marquee__list li { white-space: nowrap; font-size: 1.125rem; font-weight: 500; color: var(--c-ash); display: flex; align-items: center; gap: 3rem; }
+  .marquee__list li::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--c-red); }
+  .hero.is-paused .marquee__list { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee__list { animation: none; } .marquee { overflow-x: auto; } }
+  .hero__pause {
+    flex-shrink: 0;
+    width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    border: 1px solid var(--c-line-strong); background: rgb(29 28 27 / 0.6);
+    display: grid; place-items: center;
+  }
+  .hero__pause:hover { border-color: var(--c-bone); }
+  .hero__pause-icon[hidden] { display: none; }
+
+  /* Section heads */
+  .head { display: grid; gap: 1.25rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 960px) { .head { grid-template-columns: 1fr 1fr; align-items: end; gap: 4rem; } }
+
+  /* Featured index */
+  .index { display: grid; gap: 3rem; }
+  @media (min-width: 1024px) { .index { grid-template-columns: 1.35fr 1fr; gap: clamp(3rem, 6vw, 6rem); } }
+  .index__list { border-top: 1px solid var(--c-line); }
+  .index__row { border-bottom: 1px solid var(--c-line); }
+  .index__link {
+    display: grid; grid-template-columns: 1fr auto; gap: 0.6rem 1.5rem;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+    text-decoration: none;
+  }
+  .index__title {
+    font-family: var(--font-display); text-transform: uppercase;
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem); line-height: 1;
+    transition: color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+  }
+  .index__meta { grid-column: 1; display: grid; gap: 0.6rem; max-width: 52ch; }
+  .index__summary { color: var(--c-ash); }
+  .index__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .index__tags span { font-size: var(--fs-micro); padding: 0.2rem 0.6rem; border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); color: var(--c-ash); }
+  .index :global(.index__arrow) { grid-column: 2; grid-row: 1; align-self: center; color: var(--c-ash); transition: transform var(--dur) var(--ease-out), color var(--dur) var(--ease-out); }
+  .index__link:hover :global(.index__arrow), .index__link:focus-visible :global(.index__arrow) { color: var(--c-red); transform: translate(3px, -3px); }
+  .index__link:hover .index__title { transform: translateX(6px); }
+  .index__list:hover .index__link:not(:hover) .index__title { color: var(--c-ash); }
+  .index__thumbs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 0.75rem; }
+  .index__thumbs :global(.media) { aspect-ratio: 1; }
+  @media (min-width: 1024px) { .index__thumbs { display: none; } }
+
+  .index__viewer { display: none; }
+  @media (min-width: 1024px) {
+    .index__viewer { display: block; position: sticky; top: 7rem; align-self: start; aspect-ratio: 4 / 5; }
+    .index__frame {
+      position: absolute; inset: 0;
+      opacity: 0; transform: scale(1.03);
+      clip-path: inset(6% 6% 6% 6% round 4px);
+      transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out), clip-path 900ms var(--ease-out);
+    }
+    .index__frame.is-active { opacity: 1; transform: none; clip-path: inset(0 0 0 0 round 4px); }
+    .index__frame :global(.media) { height: 100%; }
+  }
+  .featured__foot { margin-top: 3rem; }
+
+  /* Services rows */
+  .services { background: var(--c-raised); }
+  .services__title { max-width: 18ch; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .pillars { border-top: 1px solid var(--c-line); margin-bottom: 3rem; }
+  .pillar {
+    display: grid; gap: 1rem 3rem;
+    padding-block: clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--c-line);
+  }
+  @media (min-width: 960px) { .pillar { grid-template-columns: 1.1fr 1fr 1fr; align-items: start; } }
+  .pillar__title { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.9rem); line-height: 1; font-weight: 400; letter-spacing: 0.005em; }
+  .pillar__summary { color: var(--c-bone); max-width: 36ch; }
+  .pillar__items { display: grid; gap: 0.45rem; color: var(--c-ash); }
+  .pillar__items li { display: flex; align-items: baseline; gap: 0.7rem; }
+  .pillar__items li::before { content: ''; width: 5px; height: 5px; flex-shrink: 0; border-radius: 50%; background: var(--c-red); transform: translateY(-2px); }
+
+  /* Why */
+  .why__grid { display: grid; gap: 3rem; }
+  @media (min-width: 960px) { .why__grid { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vw, 7rem); } }
+  .why__intro { display: grid; gap: 1.5rem; align-content: start; }
+  .why__intro h2 { font-size: var(--fs-display); }
+  @media (min-width: 960px) { .why__intro { position: sticky; top: 8rem; align-self: start; } }
+  .why__points { display: grid; }
+  .why__points li { padding-block: 2rem; border-top: 1px solid var(--c-line); display: grid; gap: 0.6rem; }
+  .why__points li:last-child { border-bottom: 1px solid var(--c-line); }
+
+  /* Feeds */
+  .feeds { padding-top: 0; }
+  .feeds__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.5rem); }
+  @media (max-width: 960px) {
+    .feeds__row { grid-template-columns: repeat(4, 62vw); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+    .feeds__row > :global(*) { scroll-snap-align: start; }
+  }
+  @media (min-width: 961px) {
+    .feeds__row > :global(:nth-child(even)) { margin-top: 4rem; }
+  }
+</style>
+
+<script>
+  function setupHome() {
+    const index = document.querySelector<HTMLElement>('[data-index]');
+    if (index) {
+      const frames = index.querySelectorAll<HTMLElement>('[data-index-frame]');
+      const show = (i: string) => frames.forEach((f) => f.classList.toggle('is-active', f.dataset.indexFrame === i));
+      index.querySelectorAll<HTMLElement>('[data-index-item]').forEach((a) => {
+        const i = a.dataset.indexItem!;
+        a.addEventListener('mouseenter', () => show(i));
+        a.addEventListener('focus', () => show(i));
+      });
+    }
+    const toggle = document.querySelector<HTMLButtonElement>('[data-wall-toggle]');
+    const hero = document.querySelector<HTMLElement>('.hero');
+    const wall = document.querySelector<HTMLElement>('[data-wall]');
+    if (toggle && hero && wall) {
+      const label = toggle.querySelector<HTMLElement>('[data-wall-label]')!;
+      const set = (paused: boolean) => {
+        hero.classList.toggle('is-paused', paused);
+        wall.classList.toggle('is-paused', paused);
+        toggle.setAttribute('aria-pressed', String(paused));
+        label.textContent = paused ? toggle.dataset.labelPlay! : toggle.dataset.labelPause!;
+        toggle.querySelector<HTMLElement>('[data-icon="pause"]')!.hidden = paused;
+        toggle.querySelector<HTMLElement>('[data-icon="play"]')!.hidden = !paused;
+      };
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) set(true);
+      toggle.addEventListener('click', () => set(toggle.getAttribute('aria-pressed') !== 'true'));
+    }
+  }
+  document.addEventListener('astro:page-load', setupHome);
+</script>

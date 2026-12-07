@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppBubble from '../components/WhatsAppBubble.astro';
+import { useT, href, basePath, langs, type Lang } from '../i18n';
+
+interface Props { lang: Lang; title?: string; description?: string; /** Hide the floating WhatsApp bubble (the contact page has its own card). */ hideBubble?: boolean }
+const { lang, title, description } = Astro.props;
+const t = useT(lang);
+const pageTitle = title ? `${title} | COMCO` : t.meta.title;
+const desc = description ?? t.meta.description;
+const base = basePath(Astro.url.pathname);
+const ogLocale = lang === 'es' ? 'es_PR' : 'en_US';
+---
+<!doctype html>
+<html lang={lang === 'es' ? 'es-PR' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#1d1c1b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {langs.map((l) => <link rel="alternate" hreflang={l === 'es' ? 'es-PR' : 'en'} href={href(l, base)} />)}
+    <link rel="alternate" hreflang="x-default" href={href('en', base)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.a11y.skip}</a>
+    <div class="rule" aria-hidden="true"><span data-progress></span></div>
+    <Header lang={lang} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    {!Astro.props.hideBubble && <WhatsAppBubble lang={lang} />}
+    <script src="../scripts/motion.ts"></script>
+  </body>
+</html>
+
+<style>
+  main:focus { outline: none; }
+  .rule {
+    position: fixed; left: clamp(0.6rem, 1.4vw, 1.4rem); top: 22vh; bottom: 22vh; width: 2px;
+    background: var(--c-line); z-index: var(--z-float); pointer-events: none; border-radius: 2px;
+  }
+  .rule span {
+    position: absolute; inset: 0; background: var(--c-red); border-radius: 2px;
+    transform-origin: top; transform: scaleY(0);
+  }
+  @media (max-width: 860px) { .rule { display: none; } }
+</style>

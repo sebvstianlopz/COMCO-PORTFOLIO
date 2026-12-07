@@ -1,0 +1,60 @@
+/* COMCO design tokens. Charcoal ground, bone type, COMCO red reserved for actions and the brand marks. */
+:root {
+  /* Color */
+  --c-ground: #1d1c1b;
+  --c-raised: #262422;
+  --c-raised-2: #302d2a;
+  --c-sunken: #161514;
+  --c-bone: #f2eee8;
+  --c-ash: #aea89f;          /* secondary text, 7:1 on ground */
+  --c-line: rgb(242 238 232 / 0.12);
+  --c-line-strong: rgb(242 238 232 / 0.24);
+  --c-red: #b3201f;          /* COMCO red: actions, rule, dots */
+  --c-red-hover: #c72b27;
+  --c-red-deep: #8e1918;
+  --c-on-red: #fff7f2;       /* 6.3:1 on red */
+  --c-error: #ff8a7a;        /* error text, 7.4:1 on ground */
+
+  /* Type */
+  --font-display: 'Anton', 'Arial Narrow', sans-serif;
+  --font-body: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
+  --fs-display: clamp(3.1rem, 1.6rem + 6.2vw, 6rem);
+  --fs-h1: clamp(2.8rem, 1.7rem + 4.6vw, 5.5rem);
+  --fs-h2: clamp(2.2rem, 1.5rem + 3vw, 4rem);
+  --fs-h3: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem);
+  --fs-lead: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-micro: 0.8125rem;
+  --lh-display: 0.94;
+  --lh-body: 1.6;
+
+  /* Space */
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --section: clamp(6rem, 3rem + 10vw, 11rem);
+  --max: 1440px;
+  --measure: 64ch;
+
+  /* Shape */
+  --r-tile: 4px;
+  --r-panel: 1.5rem;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);       /* expo out */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-press: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 220ms;
+  --dur: 480ms;
+  --dur-slow: 900ms;
+
+  /* Depth */
+  --shadow-lift: 0 18px 40px -18px rgb(0 0 0 / 0.55), 0 4px 10px -4px rgb(0 0 0 / 0.35);
+
+  /* Layers */
+  --z-wall-ui: 2;
+  --z-header: 40;
+  --z-float: 45;
+  --z-menu: 50;
+  --z-grain: 60;
+}

@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site, waUrl } from '../config/site';
+import { useT, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const c = t.contact;
+const options = Object.entries(c.options) as [string, string][];
+---
+<BaseLayout lang={lang} title={c.title} description={c.lead} hideBubble>
+  <section class="wrap contact" aria-labelledby="contact-title">
+    <header class="contact__head">
+      <h1 id="contact-title" data-reveal>{c.title}</h1>
+      <p class="lead muted" data-reveal style="--i:1">{c.lead}</p>
+    </header>
+
+    <div class="shell" data-reveal style="--i:2">
+      <form class="panel" novalidate data-contact
+        data-email={site.email}
+        data-subject={c.subject('{who}')}
+        data-labels={JSON.stringify({ name: c.name, business: c.business, email: c.email, phone: c.phone, needs: c.needs, message: c.message })}>
+        <div class="summary" role="alert" tabindex="-1" hidden data-summary>
+          <p>{c.errors.summary}</p>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="f-name">{c.name}</label>
+            <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" />
+            <p class="err" id="e-name" hidden>{c.errors.name}</p>
+          </div>
+          <div class="field">
+            <label for="f-business">{c.business} <span class="opt">({c.optional})</span></label>
+            <input id="f-business" name="business" autocomplete="organization" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="f-email">{c.email}</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email" />
+            <p class="err" id="e-email" hidden>{c.errors.email}</p>
+          </div>
+          <div class="field">
+            <label for="f-phone">{c.phone} <span class="opt">({c.optional})</span></label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+          </div>
+        </div>
+
+        <fieldset class="needs">
+          <legend>{c.needs} <span class="opt">{c.needsHint}</span></legend>
+          <div class="chips">
+            {options.map(([k, label]) => (
+              <label class="chip"><input type="checkbox" name="needs" value={label} data-key={k} /><span>{label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-message">{c.message}</label>
+          <p class="hint" id="h-message">{c.messageHint}</p>
+          <textarea id="f-message" name="message" rows="6" required aria-describedby="h-message e-message"></textarea>
+          <p class="err" id="e-message" hidden>{c.errors.message}</p>
+        </div>
+
+        <div class="submit">
+          <button type="submit" class="btn-submit">
+            <span>{c.send}</span>
+            <span class="btn-submit__icon" aria-hidden="true"><Icon name="mail" size={18} /></span>
+          </button>
+          <p class="hint">{c.sendNote}</p>
+        </div>
+        <p class="sent" role="status" hidden data-sent>{c.sent} <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </form>
+    </div>
+
+    <aside class="side" aria-label={c.preferWa}>
+      <div class="wa" data-reveal style="--i:3">
+        <h2>{c.preferWa}</h2>
+        <p class="muted">{c.preferWaBody}</p>
+        <a class="wa__btn" href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={22} />
+          <span>{t.cta.whatsapp}</span>
+          <span class="sr-only">({t.a11y.newTab})</span>
+        </a>
+        {site.whatsappIsPlaceholder && <p class="small muted">{c.waPlaceholder}</p>}
+      </div>
+      <div class="mail" data-reveal style="--i:4">
+        <p class="muted">{c.emailDirect}</p>
+        <a class="mail__link" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </aside>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact { padding-top: clamp(9rem, 16vw, 12rem); padding-bottom: var(--section); display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  @media (min-width: 1020px) {
+    .contact { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+    .contact__head { grid-column: 1 / -1; }
+    .side { position: sticky; top: 7.5rem; }
+  }
+  .contact__head { display: grid; gap: 1.25rem; }
+  .contact__head h1 { font-size: clamp(4rem, 2rem + 10vw, 10rem); line-height: 0.85; }
+
+  /* Double bezel: outer tray + inner panel. */
+  .shell { padding: 0.5rem; border-radius: calc(var(--r-panel) + 0.5rem); background: rgb(242 238 232 / 0.03); border: 1px solid var(--c-line); }
+  .panel { display: grid; gap: 1.75rem; padding: clamp(1.25rem, 3.5vw, 2.75rem); border-radius: var(--r-panel); background: var(--c-raised); box-shadow: inset 0 1px 0 rgb(242 238 232 / 0.06); }
+  .row { display: grid; gap: 1.75rem; }
+  @media (min-width: 700px) { .row { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: 0.5rem; align-content: start; }
+  label, legend { font-weight: 600; }
+  .opt { font-weight: 400; color: var(--c-ash); }
+  .hint { font-size: var(--fs-small); color: var(--c-ash); }
+  input:not([type='checkbox']), textarea {
+    width: 100%; min-height: 3.25rem; padding: 0.8rem 1rem;
+    font: inherit; color: var(--c-bone); background: var(--c-sunken);
+    border: 1px solid var(--c-line-strong); border-radius: 0.75rem;
+    transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+  textarea { resize: vertical; min-height: 9rem; line-height: 1.5; }
+  input:not([type='checkbox']):hover, textarea:hover { border-color: var(--c-ash); }
+  input:not([type='checkbox']):focus-visible, textarea:focus-visible { outline: none; border-color: var(--c-bone); box-shadow: 0 0 0 3px rgb(242 238 232 / 0.18); }
+  [aria-invalid='true'] { border-color: var(--c-error) !important; }
+  .err { color: var(--c-error); font-size: var(--fs-small); }
+
+  .needs { border: 0; padding: 0; margin: 0; display: grid; gap: 0.85rem; }
+  .needs legend { padding: 0; margin-bottom: 0.85rem; }
+  .needs legend .opt { display: block; font-size: var(--fs-small); margin-top: 0.25rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip { position: relative; font-weight: 500; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem;
+    border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); color: var(--c-ash);
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-press);
+  }
+  .chip:hover span { color: var(--c-bone); border-color: var(--c-bone); }
+  .chip input:checked + span { background: var(--c-bone); color: var(--c-ground); border-color: var(--c-bone); }
+  .chip input:focus-visible + span { outline: 2px solid var(--c-bone); outline-offset: 3px; }
+  .chip input:active + span { transform: scale(0.97); }
+
+  .summary { padding: 1rem 1.25rem; border-radius: 0.75rem; border: 1px solid var(--c-error); color: var(--c-error); }
+  .summary:focus { outline: none; }
+
+  .submit { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+  .btn-submit {
+    display: inline-flex; align-items: center; gap: 0.9rem; min-height: 3.5rem; padding: 0.4rem 0.45rem 0.4rem 1.5rem;
+    border: 0; border-radius: var(--r-pill); background: var(--c-red); color: var(--c-on-red);
+    font: inherit; font-weight: 600; font-size: 1.0625rem; cursor: pointer;
+    transition: background-color var(--dur) var(--ease-out), transform var(--dur-fast) var(--ease-press);
+  }
+  .btn-submit:hover { background: var(--c-red-hover); }
+  .btn-submit:active { transform: scale(0.98); }
+  .btn-submit__icon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: rgb(0 0 0 / 0.18); transition: transform var(--dur) var(--ease-out); }
+  .btn-submit:hover .btn-submit__icon { transform: translate(2px, -1px) scale(1.05); }
+  .sent { padding: 1rem 1.25rem; border-radius: 0.75rem; background: var(--c-raised-2); }
+  .sent a { color: var(--c-bone); }
+
+  .side { display: grid; gap: 1.25rem; }
+  .wa { display: grid; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--r-panel); background: var(--c-bone); color: var(--c-ground); }
+  .wa h2 { font-size: var(--fs-h3); }
+  .wa .muted { color: #4a4642; }
+  .wa__btn {
+    display: inline-flex; align-items: center; gap: 0.75rem; width: fit-content; min-height: 3.25rem; padding: 0 1.4rem;
+    border-radius: var(--r-pill); background: var(--c-ground); color: var(--c-bone); text-decoration: none; font-weight: 600;
+    transition: transform var(--dur-fast) var(--ease-press), background-color var(--dur) var(--ease-out);
+  }
+  .wa__btn:hover { background: #000; }
+  .wa__btn:active { transform: scale(0.98); }
+  .wa .small { color: #4a4642; }
+  .mail { display: grid; gap: 0.35rem; padding: 0 clamp(1.5rem, 3vw, 2.25rem); }
+  .mail__link { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.2rem); text-decoration: none; overflow-wrap: anywhere; }
+  .mail__link:hover { color: var(--c-red-hover); }
+</style>
+
+<script>
+  function setupContact() {
+    const form = document.querySelector<HTMLFormElement>('[data-contact]');
+    if (!form) return;
+    const summary = form.querySelector<HTMLElement>('[data-summary]')!;
+    const sent = form.querySelector<HTMLElement>('[data-sent]')!;
+    const labels = JSON.parse(form.dataset.labels!) as Record<string, string>;
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLTextAreaElement;
+
+    // Prefill from ?msg= (the closing band's typed line).
+    const msg = new URL(location.href).searchParams.get('msg');
+    if (msg && !field('message').value) field('message').value = msg.replace(/…$/, '') + ' ';
+
+    const rules: Record<string, (v: string) => boolean> = {
+      name: (v) => v.trim().length > 0,
+      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+      message: (v) => v.trim().length > 0 && v.trim() !== (msg ?? '').replace(/…$/, '').trim(),
+    };
+    const check = (n: string) => {
+      const el = field(n);
+      const ok = rules[n](el.value);
+      el.setAttribute('aria-invalid', String(!ok));
+      document.getElementById(`e-${n}`)!.hidden = ok;
+      return ok;
+    };
+    Object.keys(rules).forEach((n) => {
+      field(n).addEventListener('blur', () => { if (field(n).getAttribute('aria-invalid')) check(n); });
+      field(n).addEventListener('input', () => { if (field(n).getAttribute('aria-invalid') === 'true') check(n); });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bad = Object.keys(rules).filter((n) => !check(n));
+      if (bad.length) {
+        summary.hidden = false;
+        summary.focus();
+        field(bad[0]).focus();
+        return;
+      }
+      summary.hidden = true;
+      const data = new FormData(form);
+      const needs = data.getAll('needs').map(String);
+      const name = String(data.get('name')).trim();
+      const business = String(data.get('business') ?? '').trim();
+      const who = business ? `${name} (${business})` : name;
+      const phone = String(data.get('phone') ?? '').trim();
+      const details = [
+        `${labels.name}: ${name}`,
+        business ? `${labels.business}: ${business}` : '',
+        `${labels.email}: ${String(data.get('email')).trim()}`,
+        phone ? `${labels.phone}: ${phone}` : '',
+        needs.length ? `${labels.needs} ${needs.join(', ')}` : '',
+      ].filter(Boolean);
+      const lines = [...details, '', `${labels.message}:`, String(data.get('message')).trim()];
+      const subject = form.dataset.subject!.replace('{who}', who);
+      const href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      sent.hidden = false;
+      window.location.href = href;
+    });
+  }
+  document.addEventListener('astro:page-load', setupContact);
+</script>

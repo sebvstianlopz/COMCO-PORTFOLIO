@@ -1,0 +1,44 @@
+---
+import Wordmark from './Wordmark.astro';
+import Icon from './Icon.astro';
+import { useT, href, type Lang } from '../i18n';
+import { site, waUrl } from '../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap ftr__top">
+    <a href={href(lang, '/')} class="ftr__mark" aria-label={t.a11y.home}><Wordmark /></a>
+    <p class="ftr__tag">{t.footer.tagline}</p>
+    <nav class="ftr__nav" aria-label="Footer">
+      <ul role="list">
+        <li><a href={href(lang, '/work')}>{t.nav.work}</a></li>
+        <li><a href={href(lang, '/services')}>{t.nav.services}</a></li>
+        <li><a href={href(lang, '/about')}>{t.nav.about}</a></li>
+        <li><a href={href(lang, '/contact')}>{t.nav.contact}</a></li>
+      </ul>
+    </nav>
+    <ul role="list" class="ftr__contact">
+      <li><a href={`mailto:${site.email}`}><Icon name="mail" size={18} />{site.email}</a></li>
+      <li><a href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />{t.cta.whatsappShort}<span class="sr-only"> ({t.a11y.newTab})</span></a></li>
+    </ul>
+  </div>
+  <div class="wrap ftr__base">
+    <p>© {year} COMCO. {t.footer.rights}</p>
+    <p>{t.footer.ip}</p>
+    <p>{t.a11y.previewNote}</p>
+  </div>
+</footer>
+<style>
+  .ftr { border-top: 1px solid var(--c-line); padding-block: clamp(3.5rem, 7vw, 6rem) 6rem; }
+  .ftr__top { display: grid; gap: 2rem 3rem; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 860px) { .ftr__top { grid-template-columns: auto 1fr auto auto; } }
+  .ftr__mark { display: block; width: 96px; color: var(--c-bone); --wordmark-dots: var(--c-ground); border-radius: 6px; }
+  .ftr__tag { color: var(--c-ash); max-width: 22ch; align-self: center; }
+  .ftr__nav ul, .ftr__contact { display: grid; gap: 0.35rem; }
+  .ftr a { text-decoration: none; color: var(--c-bone); display: inline-flex; align-items: center; gap: 0.55rem; padding-block: 0.35rem; }
+  .ftr a:hover { color: var(--c-ash); }
+  .ftr__base { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--c-line); display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; color: var(--c-ash); font-size: var(--fs-micro); }
+</style>

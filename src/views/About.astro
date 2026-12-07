@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Media from '../components/Media.astro';
+import Wordmark from '../components/Wordmark.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { whyPoints, brands } from '../data/services';
+import { projects } from '../data/projects';
+import { useT, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const bySlug = (s: string) => projects.find((p) => p.slug === s)!;
+const macro = bySlug('artists-live').cover;
+const micro = bySlug('design').gallery[0] ?? bySlug('design').cover;
+---
+<BaseLayout lang={lang} title={lang === 'en' ? 'About' : 'Nosotros'} description={t.about.lead}>
+  <section class="wrap head" aria-labelledby="about-title">
+    <div class="head__mark" aria-hidden="true"><Wordmark /></div>
+    <h1 id="about-title" data-reveal>{t.about.title}</h1>
+    <div class="head__copy">
+      <p class="lead" data-reveal style="--i:1">{t.about.lead}</p>
+      {t.about.body.map((b, i) => <p class="muted" data-reveal style={`--i:${i + 2}`}>{b}</p>)}
+    </div>
+  </section>
+
+  <section class="micros" aria-labelledby="micros-title">
+    <div class="wrap micros__grid">
+      <figure class="micros__big" data-reveal="clip"><Media item={macro} lang={lang} display={760} ratio="4 / 5" tag /></figure>
+      <figure class="micros__small" data-reveal="clip" style="--i:1"><Media item={micro} lang={lang} display={360} ratio="1 / 1" /></figure>
+      <div class="micros__copy">
+        <h2 id="micros-title" data-reveal>{t.about.microsTitle}</h2>
+        <p class="lead muted" data-reveal style="--i:1">{t.about.micros}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap why" aria-labelledby="why-title">
+    <h2 id="why-title" class="why__title" data-reveal>{t.about.whyTitle}</h2>
+    <ol class="why__list">
+      {whyPoints.map((w, i) => (
+        <li data-reveal style={`--i:${i % 3}`}>
+          <h3>{w.title[lang]}</h3>
+          <p class="muted">{w.text[lang]}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap brands" aria-labelledby="brands-title">
+    <h2 id="brands-title" class="brands__title" data-reveal>{t.a11y.brands}</h2>
+    <ul role="list" class="brands__list" data-reveal style="--i:1">
+      {brands.map((b) => <li>{b}</li>)}
+    </ul>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>
+
+<style>
+  .head { position: relative; padding-top: clamp(9rem, 16vw, 13rem); padding-bottom: var(--section); display: grid; gap: 2.5rem; }
+  .head h1 { font-size: clamp(3.6rem, 1.6rem + 8.5vw, 9.5rem); line-height: 0.86; max-width: 11ch; }
+  .head__copy { display: grid; gap: 1.25rem; max-width: 44rem; }
+  @media (min-width: 960px) { .head__copy { margin-left: auto; width: 50%; } }
+  .head__mark { position: absolute; right: var(--gutter); top: clamp(7rem, 12vw, 9rem); width: clamp(9rem, 22vw, 20rem); opacity: 0.06; pointer-events: none; }
+
+  .micros { padding-bottom: var(--section); }
+  .micros__grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+  .micros__big { grid-column: 1 / span 7; }
+  .micros__small { grid-column: 8 / span 3; margin-bottom: 18%; }
+  .micros__copy { grid-column: 1 / -1; display: grid; gap: 1.25rem; max-width: 46rem; margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .micros__copy h2 { font-size: var(--fs-h1); }
+  @media (max-width: 760px) {
+    .micros__big { grid-column: 1 / span 9; }
+    .micros__small { grid-column: 7 / span 6; margin-top: -30%; margin-bottom: 0; }
+  }
+
+  .why { padding-bottom: var(--section); display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .why__title { font-size: var(--fs-h1); max-width: 14ch; }
+  .why__list { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--c-line); }
+  @media (min-width: 760px) { .why__list { grid-template-columns: repeat(2, 1fr); column-gap: clamp(2rem, 5vw, 5rem); } }
+  @media (min-width: 1100px) { .why__list { grid-template-columns: repeat(3, 1fr); } }
+  .why__list li { display: grid; gap: 0.6rem; align-content: start; padding-block: 2rem 2.25rem; border-bottom: 1px solid var(--c-line); }
+  .why__list h3 { font-size: 1.25rem; font-weight: 600; }
+
+  .brands { padding-bottom: var(--section); display: grid; gap: 2rem; }
+  @media (min-width: 960px) { .brands { grid-template-columns: 4fr 8fr; } }
+  .brands__title { font-size: var(--fs-h2); max-width: 12ch; }
+  .brands__list { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; align-content: start; }
+  .brands__list li { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.4rem, 1rem + 1.4vw, 2.2rem); line-height: 1.1; color: var(--c-ash); }
+</style>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { useT, href, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<BaseLayout lang={lang} title={t.notFound.title} description={t.notFound.body}>
+  <section class="wrap nf">
+    <p class="nf__code" aria-hidden="true">404</p>
+    <h1>{t.notFound.title}</h1>
+    <p class="lead muted">{t.notFound.body}</p>
+    <div class="nf__actions">
+      <Button href={href(lang, '/work')} variant="light">{t.cta.seeWork}</Button>
+      <a class="link-arrow" href={href(lang, '/')}>{t.notFound.home}</a>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .nf { min-height: 100dvh; display: grid; align-content: center; gap: 1.5rem; padding-block: 9rem 6rem; }
+  .nf__code { font-family: var(--font-display); font-size: clamp(7rem, 4rem + 18vw, 18rem); line-height: 0.8; color: var(--c-red); }
+  .nf h1 { font-size: var(--fs-h1); max-width: 14ch; }
+  .nf__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 1rem; }
+</style>

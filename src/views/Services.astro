@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Media from '../components/Media.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { pillars } from '../data/services';
+import { projects } from '../data/projects';
+import { useT, href, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<BaseLayout lang={lang} title={t.services.title} description={t.services.lead}>
+  <section class="wrap page-head" aria-labelledby="services-title">
+    <h1 id="services-title" data-reveal>{t.services.title}</h1>
+    <p class="lead" data-reveal style="--i:1">{t.services.lead}</p>
+  </section>
+
+  <nav class="wrap jump" aria-label={t.services.title} data-reveal style="--i:2">
+    <ul role="list">
+      {pillars.map((p) => <li><a href={`#${p.id}`}>{p.title[lang]}</a></li>)}
+    </ul>
+  </nav>
+
+  {pillars.map((p, i) => {
+    const work = projects.find((x) => x.slug === p.work)!;
+    return (
+      <section id={p.id} class:list={['pillar', { 'pillar--alt': i % 2 === 1 }]} aria-labelledby={`${p.id}-title`}>
+        <div class="wrap pillar__grid">
+          <div class="pillar__intro">
+            <h2 id={`${p.id}-title`} data-reveal>{p.title[lang]}</h2>
+            <p class="lead muted" data-reveal style="--i:1">{p.summary[lang]}</p>
+            <a class="pillar__work" href={href(lang, `/work/${work.slug}`)} data-reveal style="--i:2">
+              <Media item={work.cover} lang={lang} display={420} ratio="4 / 3" decorative />
+              <span class="pillar__work-label">{work.title[lang]}<Icon name="arrow-up-right" size={18} /></span>
+            </a>
+          </div>
+          <ul role="list" class="pillar__items">
+            {p.items.map((it, j) => (
+              <li data-reveal style={`--i:${j}`}>
+                <h3>{it.title[lang]}</h3>
+                <p class="muted">{it.text[lang]}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="wrap" data-reveal>
+    <div class="rates">
+      <p class="rates__text">{t.services.more}</p>
+      <p class="muted">{t.services.rates}</p>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>
+
+<style>
+  .page-head { padding-top: clamp(9rem, 16vw, 13rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1.5rem; }
+  .page-head h1 { font-size: clamp(4rem, 2rem + 10vw, 10rem); line-height: 0.85; }
+  @media (min-width: 960px) { .page-head { grid-template-columns: 1fr 1fr; align-items: end; } }
+
+  .jump ul { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-block: 1.25rem; border-top: 1px solid var(--c-line); }
+  .jump a { display: inline-flex; min-height: 2.75rem; align-items: center; padding: 0 1.1rem; border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); text-decoration: none; font-weight: 500; }
+  .jump a:hover { border-color: var(--c-bone); }
+
+  .pillar { padding-block: var(--section); scroll-margin-top: 5rem; }
+  .pillar--alt { background: var(--c-raised); }
+  .pillar__grid { display: grid; gap: 3rem; }
+  @media (min-width: 960px) {
+    .pillar__grid { grid-template-columns: 5fr 7fr; gap: clamp(3rem, 7vw, 7rem); }
+    .pillar__intro { position: sticky; top: 7.5rem; align-self: start; }
+  }
+  .pillar__intro { display: grid; gap: 1.5rem; }
+  .pillar__intro h2 { font-size: var(--fs-h1); }
+  .pillar__work { display: grid; gap: 0.75rem; text-decoration: none; max-width: 24rem; margin-top: 1rem; }
+  .pillar__work-label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+  .pillar__work:hover .pillar__work-label { text-decoration: underline; text-underline-offset: 0.22em; }
+  .pillar__items { border-top: 1px solid var(--c-line); }
+  .pillar__items li { display: grid; gap: 0.5rem; padding-block: clamp(1.5rem, 3vw, 2.25rem); border-bottom: 1px solid var(--c-line); }
+  @media (min-width: 760px) { .pillar__items li { grid-template-columns: 1fr 1.3fr; gap: 2rem; align-items: baseline; } }
+
+  .rates { padding-block: var(--section); display: grid; gap: 1rem; max-width: 52rem; }
+  .rates__text { font-family: var(--font-display); text-transform: uppercase; font-size: var(--fs-h2); line-height: 0.95; }
+</style>

@@ -1,0 +1,143 @@
+import type { Dict } from './en';
+
+const es: Dict = {
+  meta: {
+    title: 'COMCO: Redes sociales, contenido y eventos en Puerto Rico',
+    description:
+      'COMCO es un equipo de mercadeo y multimedia en Puerto Rico. Manejamos redes sociales, creamos contenido en foto y video, desarrollamos marcas y cubrimos eventos, desde la gran campaña hasta el último highlight cover.',
+  },
+  a11y: {
+    skip: 'Saltar al contenido',
+    menu: 'Menú',
+    closeMenu: 'Cerrar menú',
+    home: 'Inicio de COMCO',
+    brands: 'Marcas con las que hemos trabajado',
+    preview: 'Imagen de muestra',
+    previewNote: 'Imágenes de muestra: pronto tendremos el material final en alta resolución.',
+    newTab: 'se abre en una pestaña nueva',
+    pauseWall: 'Pausar imágenes en movimiento',
+    playWall: 'Reanudar imágenes en movimiento',
+  },
+  nav: { work: 'Trabajo', services: 'Servicios', about: 'Nosotros', contact: 'Contacto' },
+  lang: { label: 'English', switchTo: 'View in English', code: 'EN' },
+  cta: {
+    talk: 'Hablemos',
+    seeWork: 'Ver el trabajo',
+    whatsapp: 'Escríbenos por WhatsApp',
+    whatsappShort: 'WhatsApp',
+    whatsappText: '¡Hola COMCO! Me gustaría hablar sobre un proyecto.',
+    email: 'Escríbenos',
+  },
+  home: {
+    heroTitle: 'Donde creadores y emprendedores se encuentran.',
+    heroLead:
+      'COMCO maneja redes sociales, contenido y eventos para marcas en Puerto Rico, desde la gran campaña hasta el último highlight cover.',
+    featuredTitle: 'Trabajo seleccionado',
+    featuredLead: 'Feeds, fotos, tarimas y pantallas para las marcas que nos confían su imagen.',
+    allWork: 'Ver todos los proyectos',
+    servicesTitle: 'Un solo equipo para todo lo que tu marca le muestra al mundo.',
+    servicesLink: 'Conoce los servicios',
+    whyTitle: 'Un equipo, no un freelancer.',
+    whyLead:
+      'Más de cinco años en mercadeo, contenido y manejo de proyectos, con gente que se cubre entre sí.',
+    whyLink: 'Por qué COMCO',
+    feedsTitle: 'Feeds que manejamos.',
+    feedsLead: 'Publicaciones diarias, copy, manejo de comunidad y contenido para estas cuentas.',
+    feedsView: 'Ver en Instagram',
+  },
+  closing: {
+    title: 'Cuéntanos qué estás construyendo.',
+    typed: 'Hola COMCO, busco ayuda con…',
+    start: 'Empezar la conversación',
+    or: 'o',
+  },
+  work: {
+    title: 'Trabajo',
+    lead: 'Una selección de feeds, fotografía, reels, eventos y diseño para marcas y artistas en Puerto Rico.',
+    filterLabel: 'Filtrar proyectos',
+    all: 'Todo',
+    count: (n: number) => (n === 1 ? '1 proyecto' : `${n} proyectos`),
+    clients: 'Clientes',
+    client: 'Cliente',
+    did: 'Lo que hicimos',
+    next: 'Próximo proyecto',
+    back: 'Todo el trabajo',
+    onInstagram: (h: string) => `@${h} en Instagram`,
+    gallery: 'Galería',
+    events: 'Eventos cubiertos',
+    disclaimer:
+      'Los ejemplos son ilustrativos y se adaptan a las necesidades de cada cliente. Todo el material es propiedad intelectual de sus respectivos clientes.',
+  },
+  disciplines: {
+    social: 'Redes sociales',
+    photo: 'Fotografía',
+    video: 'Video y reels',
+    events: 'Eventos',
+    design: 'Diseño',
+  },
+  services: {
+    title: 'Servicios',
+    lead: 'Desde la estrategia hasta el último story highlight, un solo equipo se encarga de todo para que tú te enfoques en tu negocio.',
+    rates: 'Cada marca es diferente, y cada cotización también. Pregúntanos por nuestras tarifas.',
+    more: 'Y mucho más. Si vive en línea o en la calle, pregúntanos.',
+  },
+  about: {
+    title: 'Nosotros cargamos con el peso.',
+    lead:
+      'Somos suplidores multimedia, profesionales del mercadeo y gerentes de proyecto con más de cinco años de experiencia ayudando a negocios y organizaciones a crecer en el mundo digital.',
+    body: [
+      'Confíanos tu mercadeo digital y tus necesidades del día a día, y recupera tu tiempo para lo que solo tú puedes hacer. No solo entregamos un servicio o un producto: cargamos con el peso para que te enfoques en las tareas de hoy y en las metas de mañana.',
+    ],
+    microsTitle: 'Lo macro y lo micro.',
+    micros:
+      'La mayoría se queda en el panorama general. Nosotros también atendemos los detalles que otros pasan por alto: desde campañas de anuncios hasta las portadas de tus highlights en Instagram, incluso la logística y la coordinación de eventos. El resultado es una marca que se ve y suena igual en todas partes, con asesoría de mercadeo que sigue afinando el plan.',
+    whyTitle: '¿Por qué una agencia y no un freelancer?',
+  },
+  contact: {
+    title: 'Hablemos.',
+    lead: 'Cuéntanos un poco sobre tu marca y lo que necesitas. Te responderemos pronto.',
+    name: 'Tu nombre',
+    business: 'Negocio o marca',
+    email: 'Correo electrónico',
+    phone: 'Teléfono o WhatsApp',
+    optional: 'opcional',
+    needs: '¿Qué necesitas?',
+    needsHint: 'Escoge todas las que apliquen.',
+    message: 'Cuéntanos del proyecto',
+    messageHint: 'Metas, fechas, enlaces a tus cuentas: todo ayuda.',
+    send: 'Enviar mensaje',
+    sendNote: 'Esto abre tu app de correo con tu mensaje listo para enviar.',
+    sent: 'Tu app de correo debería abrirse con tu mensaje. Si no abrió, escríbenos a',
+    errors: {
+      name: 'Escribe tu nombre para saber a quién responderle.',
+      email: 'Escribe un correo como nombre@ejemplo.com.',
+      message: 'Cuéntanos un poco del proyecto.',
+      summary: 'Faltan algunos datos. Revisa los campos marcados abajo.',
+    },
+    subject: (who: string) => `Nueva consulta de proyecto de ${who}`,
+    options: {
+      social: 'Manejo de redes sociales',
+      content: 'Contenido en foto y video',
+      brand: 'Desarrollo de marca',
+      events: 'Cobertura de eventos',
+      ads: 'Anuncios y SEO local',
+      other: 'Otra cosa',
+    },
+    preferWa: '¿Prefieres chatear?',
+    preferWaBody: 'La mayoría de nuestros clientes empieza por WhatsApp. Escríbenos y seguimos la conversación desde ahí.',
+    emailDirect: 'O escríbenos directamente a',
+    waPlaceholder: 'Número de WhatsApp disponible pronto.',
+  },
+  footer: {
+    tagline: 'Mercadeo, multimedia y manejo de proyectos.',
+    rights: 'Todos los derechos reservados.',
+    ip: 'Todo el material mostrado es propiedad intelectual de sus respectivos clientes.',
+  },
+  notFound: {
+    title: 'Esta página no está aquí.',
+    body: 'Puede que el enlace sea viejo o que la página se haya movido. El trabajo sigue donde siempre.',
+    home: 'Ir al inicio',
+  },
+};
+
+export default es;

@@ -1,0 +1,69 @@
+---
+/**
+ * The home "work wall": columns of COMCO's photos drifting slowly, at alternating speeds.
+ * Decorative duplicate of the work (it all appears again, accessibly, further down the page),
+ * so it is hidden from assistive tech and keyboard order; mouse users can still click through.
+ */
+import Media from './Media.astro';
+import { wallTiles } from '../data/projects';
+import { href, type Lang } from '../i18n';
+
+interface Props { lang: Lang; columns?: number }
+const { lang, columns = 6 } = Astro.props;
+const tiles = wallTiles();
+const cols: typeof tiles[] = Array.from({ length: columns }, () => []);
+tiles.forEach((t, i) => cols[i % columns].push(t));
+const speeds = [92, 74, 104, 82, 98, 70];
+---
+<div class="wall" aria-hidden="true" data-wall>
+  {cols.map((col, c) => (
+    <div class:list={['wall__col', { 'wall__col--down': c % 2 === 1, 'wall__col--m': c >= 3 }]} style={`--dur:${speeds[c % speeds.length]}s; --c:${c}`}>
+      <div class="wall__track">
+        {[0, 1].map((copy) => col.map(({ item, slug }, j) => (
+          <a class="wall__tile" href={href(lang, `/work/${slug}`)} tabindex="-1" data-copy={copy}>
+            <Media item={item} lang={lang} display={260} decorative eager={copy === 0 && j < 3} />
+          </a>
+        )))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .wall {
+    position: absolute; inset: 0;
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px;
+    padding-inline: 10px;
+    overflow: hidden;
+  }
+  .wall__col { position: relative; overflow: hidden; }
+  .wall__track {
+    display: flex; flex-direction: column; gap: 10px;
+    animation: drift var(--dur) linear infinite;
+    will-change: transform;
+  }
+  .wall__col--down .wall__track { animation-direction: reverse; }
+  .wall__col:hover .wall__track,
+  .wall.is-paused .wall__track { animation-play-state: paused; }
+  .wall__tile { display: block; border-radius: var(--r-tile); }
+  .wall__tile :global(.media) { transition: filter var(--dur) var(--ease-out); }
+  .wall:hover .wall__tile :global(.media) { filter: brightness(0.75); }
+  .wall .wall__tile:hover :global(.media) { filter: brightness(1.05); }
+
+  @keyframes drift { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 5px)); } }
+
+  /* Load-in: columns rise into place one after another. */
+  @media (prefers-reduced-motion: no-preference) {
+    .wall__col { animation: col-in 1.4s var(--ease-out) both; animation-delay: calc(var(--c) * 90ms + 120ms); }
+  }
+  @keyframes col-in { from { opacity: 0; transform: translateY(60px); } }
+
+  @media (max-width: 860px) {
+    .wall { grid-template-columns: repeat(3, 1fr); gap: 8px; padding-inline: 8px; }
+    .wall__col--m { display: none; }
+    .wall__track { gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wall__track { animation: none; }
+  }
+</style>

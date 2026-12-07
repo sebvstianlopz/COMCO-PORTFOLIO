@@ -1,0 +1,24 @@
+/**
+ * Everything COMCO may need to change without touching layout lives here.
+ */
+export const site = {
+  name: 'COMCO',
+  email: 'ce@comco.digital',
+  /**
+   * WhatsApp number in international format, digits only (e.g. "17875551234").
+   * PLACEHOLDER until COMCO supplies the real number.
+   */
+  whatsapp: '10000000000',
+  whatsappIsPlaceholder: true,
+  instagram: {
+    misraices: 'cafemisraices',
+    pidekeai: 'pidekeai',
+    monarca: 'monarcafit',
+    /** PLACEHOLDER: the deck shows "@trompo's", which is not a valid handle. Confirm with COMCO. */
+    trompos: 'trompos',
+  },
+} as const;
+
+export const igUrl = (handle: string) => `https://www.instagram.com/${handle}/`;
+export const waUrl = (text: string) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;

@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Media from '../components/Media.astro';
+import Icon from '../components/Icon.astro';
+import PhoneFeed from '../components/PhoneFeed.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { nextProject, type Project } from '../data/projects';
+import { useT, href, type Lang } from '../i18n';
+
+interface Props { lang: Lang; project: Project }
+const { lang, project: p } = Astro.props;
+const t = useT(lang);
+const next = nextProject(p.slug);
+---
+<BaseLayout lang={lang} title={p.title[lang]} description={p.summary[lang]}>
+  <article>
+    <header class="wrap phead">
+      <a class="back" href={href(lang, '/work')}><Icon name="arrow-left" size={18} />{t.work.back}</a>
+      <h1 data-reveal>{p.title[lang]}</h1>
+      <p class="lead" data-reveal style="--i:1">{p.summary[lang]}</p>
+    </header>
+
+    <section class="wrap intro">
+      <Media item={p.cover} lang={lang} display={820} class="intro__cover" transitionName={`cover-${p.slug}`} eager tag />
+      <div class="intro__side">
+        <p class="intro__body" data-reveal>{p.body[lang]}</p>
+        <dl class="meta" data-reveal style="--i:1">
+          {p.clients.length > 0 && (
+            <div>
+              <dt>{p.clients.length === 1 ? t.work.client : t.work.clients}</dt>
+              <dd>{p.clients.join(', ')}</dd>
+            </div>
+          )}
+          <div>
+            <dt>{t.work.did}</dt>
+            <dd><ul role="list">{p.did.map((d) => <li>{d[lang]}</li>)}</ul></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    {p.feeds && (
+      <section class="wrap feeds" aria-label="Instagram">
+        <ul role="list" class:list={['feeds__row', { 'feeds__row--one': p.feeds.length === 1 }]}>
+          {p.feeds.map((f, i) => <li><PhoneFeed {...f} lang={lang} i={i} /></li>)}
+        </ul>
+      </section>
+    )}
+
+    {p.events && (
+      <section class="wrap events" aria-labelledby="events-title">
+        <h2 id="events-title" class="events__title" data-reveal>{t.work.events}</h2>
+        <ul role="list" class="events__list">
+          {p.events.map((e, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <span class="events__name">{e.name}</span>
+              {e.venue && <span class="events__venue">{e.venue}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {p.gallery.length > 0 && (
+      <section class="wrap gallery" aria-label={t.work.gallery}>
+        <ul role="list" class="gallery__grid">
+          {p.gallery.map((m, i) => (
+            <li data-reveal="clip" style={`--i:${i % 4}`}><Media item={m} lang={lang} display={340} /></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <p class="wrap disclaimer muted small">{t.work.disclaimer}</p>
+
+    <nav class="next" aria-label={t.work.next}>
+      <a class="next__link" href={href(lang, `/work/${next.slug}`)}>
+        <span class="wrap next__inner">
+          <span class="next__label">{t.work.next}</span>
+          <span class="next__title">{next.title[lang]}</span>
+          <span class="next__thumb" aria-hidden="true"><Media item={next.cover} lang={lang} display={320} ratio="4 / 5" decorative /></span>
+          <Icon name="arrow-right" size={40} class="next__arrow" />
+        </span>
+      </a>
+    </nav>
+  </article>
+  <CtaBand lang={lang} />
+</BaseLayout>
+
+<style>
+  .phead { padding-top: clamp(8.5rem, 14vw, 11.5rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1.25rem; }
+  .phead h1 { font-size: clamp(3.4rem, 1.8rem + 7.5vw, 8.5rem); line-height: 0.88; max-width: 12ch; }
+  .phead .lead { color: var(--c-ash); }
+  .back { display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content; color: var(--c-ash); text-decoration: none; font-weight: 500; padding-block: 0.5rem; margin-bottom: 1rem; }
+  .back:hover { color: var(--c-bone); }
+
+  .intro { display: grid; gap: clamp(2.5rem, 5vw, 4rem); padding-bottom: var(--section); }
+  @media (min-width: 960px) {
+    .intro { grid-template-columns: 7fr 5fr; align-items: start; }
+    .intro__side { position: sticky; top: 7.5rem; }
+  }
+  .intro :global(.intro__cover) { max-height: 88vh; }
+  .intro__side { display: grid; gap: 2.5rem; }
+  .intro__body { font-size: var(--fs-lead); line-height: 1.55; max-width: 40ch; }
+  .meta { display: grid; gap: 1.75rem; border-top: 1px solid var(--c-line); padding-top: 1.75rem; }
+  .meta dt { color: var(--c-ash); font-size: var(--fs-small); margin-bottom: 0.35rem; }
+  .meta dd { margin: 0; font-weight: 500; }
+  .meta ul { display: grid; gap: 0.25rem; }
+
+  .feeds { padding-bottom: var(--section); }
+  .feeds__row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 3rem); max-width: 60rem; margin-inline: auto; }
+  .feeds__row--one { grid-template-columns: minmax(0, 18rem); justify-content: center; }
+  @media (max-width: 760px) {
+    .feeds__row { grid-template-columns: repeat(3, 66vw); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
+    .feeds__row--one { grid-template-columns: 66vw; overflow: visible; margin-inline: auto; }
+    .feeds__row > li { scroll-snap-align: start; }
+  }
+
+  .events { padding-bottom: var(--section); display: grid; gap: 2.5rem; }
+  @media (min-width: 960px) { .events { grid-template-columns: 4fr 8fr; } }
+  .events__title { font-size: var(--fs-h2); }
+  .events__list { border-top: 1px solid var(--c-line); }
+  .events__list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--c-line); }
+  .events__name { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.6rem); line-height: 1.05; }
+  .events__venue { color: var(--c-ash); }
+
+  .gallery { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .gallery__grid { columns: 4 13rem; column-gap: clamp(0.75rem, 1.5vw, 1.25rem); }
+  .gallery__grid li { break-inside: avoid; margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem); }
+  .disclaimer { padding-bottom: var(--section); max-width: 70ch; }
+
+  .next { border-top: 1px solid var(--c-line); }
+  .next__link { display: block; text-decoration: none; overflow: hidden; }
+  .next__inner {
+    position: relative;
+    display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.75rem 2rem;
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  }
+  .next__label { grid-column: 1 / -1; color: var(--c-ash); font-weight: 500; }
+  .next__title { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(3rem, 1.5rem + 7vw, 8rem); line-height: 0.9; transition: transform var(--dur-slow) var(--ease-out); }
+  .next :global(.next__arrow) { color: var(--c-ash); transition: transform var(--dur-slow) var(--ease-out), color var(--dur) var(--ease-out); }
+  .next__thumb {
+    position: absolute; right: 18%; top: 50%; width: clamp(8rem, 14vw, 13rem);
+    transform: translateY(-40%) rotate(4deg) scale(0.9); opacity: 0;
+    transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+    pointer-events: none;
+  }
+  .next__link:hover .next__thumb, .next__link:focus-visible .next__thumb { opacity: 1; transform: translateY(-50%) rotate(-3deg); }
+  .next__link:hover .next__title { transform: translateX(10px); }
+  .next__link:hover :global(.next__arrow) { color: var(--c-red); transform: translateX(8px); }
+  @media (max-width: 760px) { .next__thumb { display: none; } }
+</style>

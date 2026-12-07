@@ -1,0 +1,69 @@
+{
+  "_note": "Crop boxes [left, top, right, bottom] in px of the 596x336 Canva slide thumbnails in source/canva-slides. Stand-in media only; replace with originals later.",
+  "hospitality": {
+    "misraices-chef": ["13", [245, 52, 333, 168]],
+    "burger-fries": ["13", [49, 171, 159, 328]],
+    "coco-can-spread": ["14", [286, 28, 411, 151]],
+    "grilled-sandwich": ["14", [413, 60, 543, 190]],
+    "terrace-dining": ["14", [34, 154, 151, 321]],
+    "margarita": ["14", [153, 154, 255, 321]],
+    "chef-prep": ["14", [257, 154, 365, 321]],
+    "pink-cocktail": ["14", [367, 154, 451, 321]],
+    "chef-plate": ["14", [453, 192, 543, 321]],
+    "reel-misraices": ["19", [72, 112, 166, 281]],
+    "reel-los3cuernos": ["19", [201, 112, 294, 281]],
+    "reel-trompos": ["19", [331, 112, 424, 281]],
+    "reel-brasas": ["19", [472, 112, 566, 281]],
+    "feed-misraices": ["07", [58, 130, 152, 318]],
+    "feed-pidekeai": ["07", [187, 130, 286, 318]],
+    "feed-trompos": ["07", [468, 130, 567, 318]]
+  },
+  "monarca": {
+    "owners": ["13", [426, 52, 562, 329]],
+    "cable-row": ["13", [335, 52, 424, 180]],
+    "spin": ["13", [326, 183, 424, 329]],
+    "feed-monarca": ["07", [327, 130, 427, 318]]
+  },
+  "activations": {
+    "bacardi-wall": ["15", [48, 79, 184, 327]],
+    "dewars-bottle": ["15", [186, 79, 323, 327]],
+    "bartenders": ["15", [325, 79, 411, 327]],
+    "bacardi-shaker": ["15", [419, 77, 527, 185]],
+    "bacardi-cup": ["15", [413, 187, 527, 327]],
+    "nightlife-host": ["13", [161, 171, 221, 328]],
+    "club-crowd": ["13", [223, 171, 324, 328]]
+  },
+  "artists": {
+    "orange-suit": ["17", [81, 96, 194, 272]],
+    "stage-flag": ["17", [196, 59, 294, 148]],
+    "vip-crowd": ["17", [301, 59, 454, 131]],
+    "red-stage-duo": ["17", [456, 59, 558, 175]],
+    "bandana": ["17", [196, 151, 294, 299]],
+    "white-outfit": ["17", [339, 133, 454, 297]],
+    "yellow-hoodie": ["17", [456, 190, 558, 297]],
+    "mic-closeup": ["17", [36, 96, 79, 300]]
+  },
+  "events": {
+    "pudges-night": ["21", [35, 125, 291, 267]],
+    "la-destileria": ["22", [57, 127, 261, 270]],
+    "jameson": ["22", [419, 96, 535, 262]]
+  },
+  "portraits": {
+    "waterfall": ["16", [53, 93, 196, 185]],
+    "white-suit": ["16", [198, 93, 342, 321]],
+    "masks-crowd": ["16", [344, 38, 453, 175]],
+    "beard": ["16", [455, 38, 541, 175]],
+    "scooters": ["16", [53, 187, 196, 321]],
+    "fruit": ["16", [344, 177, 443, 321]],
+    "heist": ["16", [445, 177, 541, 321]],
+    "table-talk": ["16", [251, 38, 342, 91]]
+  },
+  "design": {
+    "billboard": ["18", [26, 107, 306, 234]],
+    "midnight-crisis": ["18", [308, 107, 439, 234]],
+    "food-promo": ["18", [441, 107, 570, 234]],
+    "barking-lounge": ["18", [26, 235, 218, 307]],
+    "menu-flyers": ["18", [220, 235, 328, 307]],
+    "until-i-met-you": ["18", [330, 235, 570, 307]]
+  }
+}

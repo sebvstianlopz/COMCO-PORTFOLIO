@@ -1,0 +1,52 @@
+---
+/** An Instagram feed in a phone frame (outer shell + inner screen), linking to the profile. */
+import Media from './Media.astro';
+import type { MediaItem } from '../data/projects';
+import { igUrl } from '../config/site';
+import { useT, type Lang } from '../i18n';
+interface Props { handle: string; name: string; image: MediaItem; lang: Lang; i?: number }
+const { handle, name, image, lang, i = 0 } = Astro.props;
+const t = useT(lang);
+---
+<a class="phone" href={igUrl(handle)} target="_blank" rel="noopener" data-reveal style={`--i:${i}`}>
+  <span class="phone__shell">
+    <span class="phone__screen">
+      <span class="phone__bar" aria-hidden="true"><i></i></span>
+      <Media item={image} lang={lang} display={240} />
+    </span>
+  </span>
+  <span class="phone__meta">
+    <span class="phone__handle">@{handle}</span>
+    <span class="phone__name">{name}</span>
+    <span class="sr-only">{t.home.feedsView} ({t.a11y.newTab})</span>
+  </span>
+</a>
+<style>
+  .phone { position: relative; display: grid; gap: 1rem; text-decoration: none; }
+  .phone__shell {
+    display: block;
+    padding: 7px;
+    border-radius: 2.4rem;
+    background: linear-gradient(160deg, #3a3633, #1a1918 60%);
+    border: 1px solid var(--c-line-strong);
+    box-shadow: var(--shadow-lift);
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+  .phone__screen {
+    position: relative; display: block;
+    border-radius: calc(2.4rem - 7px);
+    overflow: hidden;
+    background: #0c0c0c;
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.12);
+    aspect-ratio: 9 / 18;
+  }
+  .phone__bar { position: absolute; top: 8px; left: 0; right: 0; z-index: 3; display: flex; justify-content: center; }
+  .phone__bar i { width: 34%; height: 18px; border-radius: 999px; background: #050505; display: block; }
+  .phone__screen :global(.media) { position: absolute; inset: 0; border-radius: 0; }
+  .phone__screen :global(.media img) { object-position: top; }
+  .phone:hover .phone__shell { transform: translateY(-6px); }
+  .phone__meta { display: grid; gap: 0.1rem; padding-left: 0.4rem; }
+  .phone__handle { font-weight: 600; }
+  .phone__name { color: var(--c-ash); font-size: var(--fs-small); }
+  .phone:hover .phone__handle { text-decoration: underline; text-underline-offset: 0.22em; }
+</style>
