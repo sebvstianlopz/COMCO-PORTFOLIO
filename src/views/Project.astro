@@ -15,13 +15,13 @@ const next = nextProject(p.slug);
 <BaseLayout lang={lang} title={p.title[lang]} description={p.summary[lang]}>
   <article>
     <header class="wrap phead">
-      <a class="back" href={href(lang, '/work')}><Icon name="arrow-left" size={18} />{t.work.back}</a>
+      <a class="back" href={href(lang, '/work')}>{t.work.back}</a>
       <h1 data-reveal>{p.title[lang]}</h1>
       <p class="lead" data-reveal style="--i:1">{p.summary[lang]}</p>
     </header>
 
     <section class="wrap intro">
-      <Media item={p.cover} lang={lang} display={820} class="intro__cover" transitionName={`cover-${p.slug}`} eager tag />
+      <Media item={p.cover} lang={lang} display={820} class="intro__cover" transitionName={`cover-${p.slug}`} eager tag cap />
       <div class="intro__side">
         <p class="intro__body" data-reveal>{p.body[lang]}</p>
         <dl class="meta" data-reveal style="--i:1">
@@ -91,7 +91,7 @@ const next = nextProject(p.slug);
   .phead { padding-top: clamp(8.5rem, 14vw, 11.5rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1.25rem; }
   .phead h1 { font-size: clamp(3.4rem, 1.8rem + 7.5vw, 8.5rem); line-height: 0.88; max-width: 12ch; }
   .phead .lead { color: var(--c-ash); }
-  .back { display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content; color: var(--c-ash); text-decoration: none; font-weight: 500; padding-block: 0.5rem; margin-bottom: 1rem; }
+  .back { display: inline-flex; align-items: center; width: fit-content; color: var(--c-ash); text-decoration: underline; text-decoration-color: var(--c-line-strong); text-underline-offset: 0.25em; font-weight: 500; padding-block: 0.5rem; margin-bottom: 1rem; }
   .back:hover { color: var(--c-bone); }
 
   .intro { display: grid; gap: clamp(2.5rem, 5vw, 4rem); padding-bottom: var(--section); }
@@ -108,7 +108,7 @@ const next = nextProject(p.slug);
   .meta ul { display: grid; gap: 0.25rem; }
 
   .feeds { padding-bottom: var(--section); }
-  .feeds__row { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 3rem); max-width: 60rem; margin-inline: auto; }
+  .feeds__row { position: relative; align-items: start; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 3rem); max-width: 60rem; margin-inline: auto; }
   .feeds__row--one { grid-template-columns: minmax(0, 18rem); justify-content: center; }
   @media (max-width: 760px) {
     .feeds__row { grid-template-columns: repeat(3, 66vw); overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }

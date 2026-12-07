@@ -20,5 +20,7 @@ export const site = {
 } as const;
 
 export const igUrl = (handle: string) => `https://www.instagram.com/${handle}/`;
+/** True once the real WhatsApp number is set. Until then no WhatsApp link is rendered. */
+export const waReady = !site.whatsappIsPlaceholder;
 export const waUrl = (text: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;

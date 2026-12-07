@@ -54,6 +54,7 @@ const ogLocale = lang === 'es' ? 'es_PR' : 'en_US';
     position: fixed; left: clamp(0.6rem, 1.4vw, 1.4rem); top: 22vh; bottom: 22vh; width: 2px;
     background: var(--c-line); z-index: var(--z-float); pointer-events: none; border-radius: 2px;
   }
+  .rule::before { content: ''; position: absolute; inset: 0 0 auto; height: 2.5rem; background: var(--c-red); border-radius: 2px; }
   .rule span {
     position: absolute; inset: 0; background: var(--c-red); border-radius: 2px;
     transform-origin: top; transform: scaleY(0);

@@ -64,7 +64,7 @@ const en = {
     gallery: 'Gallery',
     events: 'Events covered',
     disclaimer:
-      'Examples are illustrative and tailored to each client’s needs. All media is the intellectual property of the respective clients.',
+      'Examples are illustrative and tailored to each client’s needs. Results may vary. All media is the intellectual property of the respective clients.',
   },
   disciplines: {
     social: 'Social media',

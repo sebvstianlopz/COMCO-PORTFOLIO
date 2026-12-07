@@ -2,7 +2,7 @@
 import Wordmark from './Wordmark.astro';
 import Icon from './Icon.astro';
 import { useT, href, type Lang } from '../i18n';
-import { site, waUrl } from '../config/site';
+import { site, waUrl, waReady } from '../config/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
     </nav>
     <ul role="list" class="ftr__contact">
       <li><a href={`mailto:${site.email}`}><Icon name="mail" size={18} />{site.email}</a></li>
-      <li><a href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />{t.cta.whatsappShort}<span class="sr-only"> ({t.a11y.newTab})</span></a></li>
+      {waReady && <li><a href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />{t.cta.whatsappShort}<span class="sr-only"> ({t.a11y.newTab})</span></a></li>}
     </ul>
   </div>
   <div class="wrap ftr__base">

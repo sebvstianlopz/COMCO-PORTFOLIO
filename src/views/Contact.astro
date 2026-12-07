@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { site, waUrl } from '../config/site';
+import { site, waUrl, waReady } from '../config/site';
 import { useT, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -17,7 +17,7 @@ const options = Object.entries(c.options) as [string, string][];
       <p class="lead muted" data-reveal style="--i:1">{c.lead}</p>
     </header>
 
-    <div class="shell" data-reveal style="--i:2">
+    <div class="form-wrap" data-reveal style="--i:2">
       <form class="panel" novalidate data-contact
         data-email={site.email}
         data-subject={c.subject('{who}')}
@@ -68,7 +68,7 @@ const options = Object.entries(c.options) as [string, string][];
         <div class="submit">
           <button type="submit" class="btn-submit">
             <span>{c.send}</span>
-            <span class="btn-submit__icon" aria-hidden="true"><Icon name="mail" size={18} /></span>
+            <span class="btn-submit__icon" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span></span>
           </button>
           <p class="hint">{c.sendNote}</p>
         </div>
@@ -80,12 +80,15 @@ const options = Object.entries(c.options) as [string, string][];
       <div class="wa" data-reveal style="--i:3">
         <h2>{c.preferWa}</h2>
         <p class="muted">{c.preferWaBody}</p>
-        <a class="wa__btn" href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener">
-          <Icon name="whatsapp" size={22} />
-          <span>{t.cta.whatsapp}</span>
-          <span class="sr-only">({t.a11y.newTab})</span>
-        </a>
-        {site.whatsappIsPlaceholder && <p class="small muted">{c.waPlaceholder}</p>}
+        {waReady ? (
+          <a class="wa__btn" href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={22} />
+            <span>{t.cta.whatsapp}</span>
+            <span class="sr-only">({t.a11y.newTab})</span>
+          </a>
+        ) : (
+          <p class="wa__soon"><Icon name="whatsapp" size={20} />{c.waPlaceholder}</p>
+        )}
       </div>
       <div class="mail" data-reveal style="--i:4">
         <p class="muted">{c.emailDirect}</p>
@@ -105,9 +108,7 @@ const options = Object.entries(c.options) as [string, string][];
   .contact__head { display: grid; gap: 1.25rem; }
   .contact__head h1 { font-size: clamp(4rem, 2rem + 10vw, 10rem); line-height: 0.85; }
 
-  /* Double bezel: outer tray + inner panel. */
-  .shell { padding: 0.5rem; border-radius: calc(var(--r-panel) + 0.5rem); background: rgb(242 238 232 / 0.03); border: 1px solid var(--c-line); }
-  .panel { display: grid; gap: 1.75rem; padding: clamp(1.25rem, 3.5vw, 2.75rem); border-radius: var(--r-panel); background: var(--c-raised); box-shadow: inset 0 1px 0 rgb(242 238 232 / 0.06); }
+  .panel { display: grid; gap: 1.75rem; padding: clamp(1.25rem, 3.5vw, 2.75rem); border-radius: var(--r-panel); background: var(--c-raised); border: 1px solid var(--c-line); }
   .row { display: grid; gap: 1.75rem; }
   @media (min-width: 700px) { .row { grid-template-columns: 1fr 1fr; } }
   .field { display: grid; gap: 0.5rem; align-content: start; }
@@ -154,26 +155,34 @@ const options = Object.entries(c.options) as [string, string][];
   }
   .btn-submit:hover { background: var(--c-red-hover); }
   .btn-submit:active { transform: scale(0.98); }
-  .btn-submit__icon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: rgb(0 0 0 / 0.18); transition: transform var(--dur) var(--ease-out); }
-  .btn-submit:hover .btn-submit__icon { transform: translate(2px, -1px) scale(1.05); }
+  .btn-submit__icon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--c-on-red); color: var(--c-red); }
+  .dots { display: flex; gap: 3px; }
+  .dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn-submit:hover .dots i, .btn-submit:focus-visible .dots i { animation: hop 0.9s var(--ease-in-out) infinite; }
+    .dots i:nth-child(2) { animation-delay: 0.12s !important; }
+    .dots i:nth-child(3) { animation-delay: 0.24s !important; }
+  }
+  @keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-3px); } }
   .sent { padding: 1rem 1.25rem; border-radius: 0.75rem; background: var(--c-raised-2); }
   .sent a { color: var(--c-bone); }
 
   .side { display: grid; gap: 1.25rem; }
-  .wa { display: grid; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--r-panel); background: var(--c-bone); color: var(--c-ground); }
+  /* On phones the quick routes come before the form. */
+  @media (max-width: 1019px) { .side { order: -1; } .contact__head { order: -2; } }
+  .wa { display: grid; gap: 0.85rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--r-panel); border: 1px solid var(--c-line-strong); }
   .wa h2 { font-size: var(--fs-h3); }
-  .wa .muted { color: #4a4642; }
   .wa__btn {
     display: inline-flex; align-items: center; gap: 0.75rem; width: fit-content; min-height: 3.25rem; padding: 0 1.4rem;
-    border-radius: var(--r-pill); background: var(--c-ground); color: var(--c-bone); text-decoration: none; font-weight: 600;
+    border-radius: var(--r-pill); background: var(--c-bone); color: var(--c-ground); text-decoration: none; font-weight: 600;
     transition: transform var(--dur-fast) var(--ease-press), background-color var(--dur) var(--ease-out);
   }
-  .wa__btn:hover { background: #000; }
+  .wa__btn:hover { background: #fff; }
   .wa__btn:active { transform: scale(0.98); }
-  .wa .small { color: #4a4642; }
-  .mail { display: grid; gap: 0.35rem; padding: 0 clamp(1.5rem, 3vw, 2.25rem); }
-  .mail__link { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.2rem); text-decoration: none; overflow-wrap: anywhere; }
-  .mail__link:hover { color: var(--c-red-hover); }
+  .wa__soon { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--c-ash); font-size: var(--fs-small); }
+  .mail { display: grid; gap: 0.35rem; padding: 0 clamp(1.25rem, 3vw, 2rem); }
+  .mail__link { font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem); font-weight: 600; text-underline-offset: 0.2em; text-decoration-color: var(--c-line-strong); overflow-wrap: anywhere; }
+  .mail__link:hover { text-decoration-color: var(--c-bone); }
 </style>
 
 <script>

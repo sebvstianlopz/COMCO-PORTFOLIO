@@ -82,13 +82,13 @@ feeds.sort((a, b) => order.findIndex((o) => a.handle.includes(o)) - order.findIn
         <div class="index__viewer" aria-hidden="true">
           {featured.map((p, i) => (
             <div class:list={['index__frame', { 'is-active': i === 0 }]} data-index-frame={i}>
-              <Media item={p.cover} lang={lang} display={560} ratio="4 / 5" tag />
+              <Media item={p.cover} lang={lang} display={560} ratio="4 / 5" tag cap />
             </div>
           ))}
         </div>
       </div>
       <div class="featured__foot" data-reveal>
-        <a class="link-arrow" href={href(lang, '/work')}>{t.home.allWork}<Icon name="arrow-right" size={18} /></a>
+        <a class="link-arrow" href={href(lang, '/work')}>{t.home.allWork}</a>
       </div>
     </div>
   </section>
@@ -109,7 +109,7 @@ feeds.sort((a, b) => order.findIndex((o) => a.handle.includes(o)) - order.findIn
         ))}
       </div>
       <div data-reveal>
-        <a class="link-arrow" href={href(lang, '/services')}>{t.home.servicesLink}<Icon name="arrow-right" size={18} /></a>
+        <a class="link-arrow" href={href(lang, '/services')}>{t.home.servicesLink}</a>
       </div>
     </div>
   </section>
@@ -121,7 +121,7 @@ feeds.sort((a, b) => order.findIndex((o) => a.handle.includes(o)) - order.findIn
         <h2 id="why-title" data-reveal>{t.home.whyTitle}</h2>
         <p class="lead muted" data-reveal style="--i:1">{t.home.whyLead}</p>
         <div data-reveal style="--i:2">
-          <a class="link-arrow" href={href(lang, '/about')}>{t.home.whyLink}<Icon name="arrow-right" size={18} /></a>
+          <a class="link-arrow" href={href(lang, '/about')}>{t.home.whyLink}</a>
         </div>
       </div>
       <ul role="list" class="why__points">
@@ -165,6 +165,7 @@ feeds.sort((a, b) => order.findIndex((o) => a.handle.includes(o)) - order.findIn
   .hero__scrim {
     position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background:
+      linear-gradient(180deg, rgb(29 28 27 / 0.72) 0%, rgb(29 28 27 / 0) 9rem),
       linear-gradient(0deg, rgb(29 28 27 / 0.97) 0%, rgb(29 28 27 / 0.82) 30%, rgb(29 28 27 / 0.2) 62%, rgb(29 28 27 / 0.3) 100%),
       linear-gradient(90deg, rgb(29 28 27 / 0.65) 0%, rgb(29 28 27 / 0) 60%);
   }
@@ -201,7 +202,7 @@ feeds.sort((a, b) => order.findIndex((o) => a.handle.includes(o)) - order.findIn
   }
   .marquee__list { display: flex; flex-shrink: 0; gap: 3rem; padding-right: 3rem; animation: marquee 60s linear infinite; }
   .marquee__list li { white-space: nowrap; font-size: 1.125rem; font-weight: 500; color: var(--c-ash); display: flex; align-items: center; gap: 3rem; }
-  .marquee__list li::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--c-red); }
+  .marquee__list li::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--c-line-strong); }
   .hero.is-paused .marquee__list { animation-play-state: paused; }
   @keyframes marquee { to { transform: translateX(-100%); } }
   @media (prefers-reduced-motion: reduce) { .marquee__list { animation: none; } .marquee { overflow-x: auto; } }
@@ -273,7 +274,7 @@ feeds.sort((a, b) => order.findIndex((o) => a.handle.includes(o)) - order.findIn
   .pillar__summary { color: var(--c-bone); max-width: 36ch; }
   .pillar__items { display: grid; gap: 0.45rem; color: var(--c-ash); }
   .pillar__items li { display: flex; align-items: baseline; gap: 0.7rem; }
-  .pillar__items li::before { content: ''; width: 5px; height: 5px; flex-shrink: 0; border-radius: 50%; background: var(--c-red); transform: translateY(-2px); }
+  .pillar__items li::before { content: ''; width: 5px; height: 5px; flex-shrink: 0; border-radius: 50%; background: var(--c-line-strong); transform: translateY(-2px); }
 
   /* Why */
   .why__grid { display: grid; gap: 3rem; }
@@ -287,7 +288,7 @@ feeds.sort((a, b) => order.findIndex((o) => a.handle.includes(o)) - order.findIn
 
   /* Feeds */
   .feeds { padding-top: 0; }
-  .feeds__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.5rem); }
+  .feeds__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.5rem); align-items: start; }
   @media (max-width: 960px) {
     .feeds__row { grid-template-columns: repeat(4, 62vw); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
     .feeds__row > :global(*) { scroll-snap-align: start; }

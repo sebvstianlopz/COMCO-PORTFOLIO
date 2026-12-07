@@ -31,7 +31,7 @@ const filters: (Discipline | 'all')[] = ['all', 'social', 'photo', 'video', 'eve
       {projects.map((p, i) => (
         <li class="card" data-disciplines={p.disciplines.join(' ')} data-reveal style={`--i:${i % 2}`}>
           <a href={href(lang, `/work/${p.slug}`)} class="card__link">
-            <Media item={p.cover} lang={lang} display={760} ratio={i % 3 === 0 ? '4 / 3' : '4 / 5'} class="card__media" transitionName={`cover-${p.slug}`} tag />
+            <Media item={p.cover} lang={lang} display={760} ratio={i % 3 === 0 ? '4 / 3' : '4 / 5'} class="card__media" transitionName={`cover-${p.slug}`} tag cap />
             <span class="card__body">
               <span class="card__title">{p.title[lang]}</span>
               <Icon name="arrow-up-right" size={26} class="card__arrow" />

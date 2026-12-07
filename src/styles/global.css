@@ -113,17 +113,15 @@ button { cursor: pointer; }
 }
 .skip:focus { top: 1rem; }
 
-/* Text links with a drawn arrow */
+/* Quiet text link: hairline underline that firms up on hover */
 .link-arrow {
-  display: inline-flex; align-items: center; gap: 0.55rem;
+  display: inline-flex; align-items: center;
   font-weight: 600; text-decoration: none;
   padding-block: 0.4rem;
   border-bottom: 1px solid var(--c-line-strong);
   transition: border-color var(--dur-fast) var(--ease-out);
 }
-.link-arrow svg { transition: transform var(--dur) var(--ease-out); }
 .link-arrow:hover { border-color: var(--c-bone); }
-.link-arrow:hover svg { transform: translateX(4px); }
 
 /* Reveal system: content is visible by default; JS opts elements into the entrance. */
 html.js [data-reveal] {

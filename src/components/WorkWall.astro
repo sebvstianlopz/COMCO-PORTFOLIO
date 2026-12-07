@@ -5,7 +5,7 @@
  * so it is hidden from assistive tech and keyboard order; mouse users can still click through.
  */
 import Media from './Media.astro';
-import { wallTiles } from '../data/projects';
+import { wallTiles, projects } from '../data/projects';
 import { href, type Lang } from '../i18n';
 
 interface Props { lang: Lang; columns?: number }
@@ -14,6 +14,7 @@ const tiles = wallTiles();
 const cols: typeof tiles[] = Array.from({ length: columns }, () => []);
 tiles.forEach((t, i) => cols[i % columns].push(t));
 const speeds = [92, 74, 104, 82, 98, 70];
+const titleOf = (slug: string) => projects.find((p) => p.slug === slug)!.title[lang];
 ---
 <div class="wall" aria-hidden="true" data-wall>
   {cols.map((col, c) => (
@@ -22,6 +23,7 @@ const speeds = [92, 74, 104, 82, 98, 70];
         {[0, 1].map((copy) => col.map(({ item, slug }, j) => (
           <a class="wall__tile" href={href(lang, `/work/${slug}`)} tabindex="-1" data-copy={copy}>
             <Media item={item} lang={lang} display={260} decorative eager={copy === 0 && j < 3} />
+            <span class="wall__cap">{titleOf(slug)}</span>
           </a>
         )))}
       </div>
@@ -45,7 +47,16 @@ const speeds = [92, 74, 104, 82, 98, 70];
   .wall__col--down .wall__track { animation-direction: reverse; }
   .wall__col:hover .wall__track,
   .wall.is-paused .wall__track { animation-play-state: paused; }
-  .wall__tile { display: block; border-radius: var(--r-tile); }
+  .wall__tile { position: relative; display: block; border-radius: var(--r-tile); text-decoration: none; }
+  .wall__cap {
+    position: absolute; left: 0.5rem; bottom: 0.5rem; z-index: 3; max-width: calc(100% - 1rem);
+    padding: 0.3rem 0.6rem; border-radius: var(--r-pill);
+    background: rgb(22 21 20 / 0.78); color: var(--c-bone);
+    font-size: var(--fs-micro); font-weight: 600; line-height: 1.2;
+    opacity: 0; transform: translateY(4px);
+    transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .wall__tile:hover .wall__cap { opacity: 1; transform: none; }
   .wall__tile :global(.media) { transition: filter var(--dur) var(--ease-out); }
   .wall:hover .wall__tile :global(.media) { filter: brightness(0.75); }
   .wall .wall__tile:hover :global(.media) { filter: brightness(1.05); }

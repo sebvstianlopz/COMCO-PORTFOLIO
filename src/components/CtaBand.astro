@@ -4,24 +4,28 @@
  */
 import Button from './Button.astro';
 import { useT, href, type Lang } from '../i18n';
-import { waUrl } from '../config/site';
+import Wordmark from './Wordmark.astro';
+import { site, waUrl, waReady } from '../config/site';
 interface Props { lang: Lang; title?: string }
 const { lang, title } = Astro.props;
 const t = useT(lang);
 const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.typed)}`;
 ---
 <section class="cta" aria-labelledby="cta-title">
+  <div class="cta__ghost" aria-hidden="true"><Wordmark /></div>
   <div class="wrap cta__grid">
     <h2 id="cta-title" class="cta__title" data-reveal>{title ?? t.closing.title}</h2>
     <div class="cta__talk">
-      <div class="bubble" data-typing data-text={t.closing.typed}>
+      <a class="bubble" href={contact} tabindex="-1" data-typing data-text={t.closing.typed}>
         <p class="bubble__text"><span class="sr-only">{t.closing.typed}</span><span data-typed aria-hidden="true">{t.closing.typed}</span><span class="bubble__caret" aria-hidden="true"></span></p>
         <svg class="bubble__tail" viewBox="0 0 40 30" aria-hidden="true"><path d="M0 0h40L6 30Z" fill="currentColor" /></svg>
-      </div>
+      </a>
       <div class="cta__actions">
         <Button href={contact} size="lg">{t.closing.start}</Button>
         <span class="cta__or">{t.closing.or}</span>
-        <a class="link-arrow" href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener">{t.cta.whatsapp}<span class="sr-only"> ({t.a11y.newTab})</span></a>
+        {waReady
+          ? <a class="link-arrow" href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener">{t.cta.whatsapp}<span class="sr-only"> ({t.a11y.newTab})</span></a>
+          : <a class="link-arrow" href={`mailto:${site.email}`}>{t.cta.email}</a>}
       </div>
     </div>
   </div>
@@ -38,14 +42,18 @@ const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.ty
   .cta__grid { display: grid; grid-template-columns: 1fr; gap: clamp(2.5rem, 5vw, 4rem); }
   @media (min-width: 960px) { .cta__grid { grid-template-columns: 1.05fr 1fr; align-items: end; } }
   .cta__title { font-size: var(--fs-display); max-width: 11ch; }
+  .cta__ghost { position: absolute; right: -4%; top: 50%; width: clamp(16rem, 38vw, 36rem); transform: translateY(-50%); color: var(--c-bone); opacity: 0.04; pointer-events: none; --wordmark-dots: transparent; }
+  .cta__grid { position: relative; }
   .bubble {
-    position: relative;
+    position: relative; display: block; text-decoration: none; cursor: text;
+    transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
     background: var(--c-bone); color: var(--c-ground);
     border-radius: 2.2rem;
     padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.5rem, 3vw, 2.4rem);
     min-height: 6.5rem;
     max-width: 34rem;
   }
+  .bubble:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.6); }
   .bubble__text { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; }
   .bubble__caret {
     display: inline-block; width: 2px; height: 1.1em; margin-left: 2px;

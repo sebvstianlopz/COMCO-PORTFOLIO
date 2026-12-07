@@ -19,14 +19,18 @@ interface Props {
   class?: string;
   transitionName?: string;
   decorative?: boolean;
+  /** While the source is a small stand-in, cap the rendered width so it is never stretched past ~4x. */
+  cap?: boolean;
 }
-const { item, lang, display, ratio, tag = false, eager = false, class: cls, transitionName, decorative = false } = Astro.props;
+const { item, lang, display: wanted, ratio, tag = false, eager = false, class: cls, transitionName, decorative = false, cap = false } = Astro.props;
 const t = useT(lang);
 const temporary = statusOf(item.key) === 'temporary';
-// How far a stand-in is stretched on a 2x screen; soften accordingly (max 1.4px).
+const capPx = cap && temporary ? Math.max(340, Math.round(item.src.width * 4)) : 0;
+const display = capPx ? Math.min(wanted, capPx) : wanted;
+// How far a stand-in is stretched on a 2x screen; soften accordingly (up to 3px for heavy stretches).
 const stretch = (display * 2) / item.src.width;
-const blur = temporary ? Math.min(1.4, Math.max(0, (stretch - 2) * 0.18)).toFixed(2) : '0';
-const style = [ratio ? `aspect-ratio:${ratio}` : '', `--soft:${blur}px`].filter(Boolean).join(';');
+const blur = temporary ? Math.min(stretch > 6 ? 3 : 1.4, Math.max(0, (stretch - 2) * 0.2)).toFixed(2) : '0';
+const style = [ratio ? `aspect-ratio:${ratio}` : '', `--soft:${blur}px`, capPx ? `max-width:${capPx}px` : ''].filter(Boolean).join(';');
 ---
 <figure class:list={['media', { 'media--preview': temporary }, cls]} style={style} transition:name={transitionName}>
   <Image

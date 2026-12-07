@@ -66,7 +66,7 @@ const es: Dict = {
     gallery: 'Galería',
     events: 'Eventos cubiertos',
     disclaimer:
-      'Los ejemplos son ilustrativos y se adaptan a las necesidades de cada cliente. Todo el material es propiedad intelectual de sus respectivos clientes.',
+      'Los ejemplos son ilustrativos y se adaptan a las necesidades de cada cliente. Los resultados pueden variar. Todo el material es propiedad intelectual de sus respectivos clientes.',
   },
   disciplines: {
     social: 'Redes sociales',
