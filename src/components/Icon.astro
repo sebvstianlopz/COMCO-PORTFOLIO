@@ -1,6 +1,6 @@
 ---
 /** Small authored icon set, 1.6 stroke on a 24 grid. Decorative unless a label is given. */
-type Name = 'arrow-right' | 'arrow-up-right' | 'arrow-left' | 'whatsapp' | 'instagram' | 'mail' | 'close' | 'pause' | 'play';
+type Name = 'arrow-right' | 'arrow-up-right' | 'arrow-left' | 'whatsapp' | 'instagram' | 'mail' | 'close' | 'pause' | 'play' | 'check';
 interface Props { name: Name; size?: number; label?: string; class?: string }
 const { name, size = 20, label, class: cls } = Astro.props;
 const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hidden': 'true' as const };
@@ -15,4 +15,5 @@ const a11y = label ? { role: 'img' as const, 'aria-label': label } : { 'aria-hid
   {name === 'close' && <path d="M6 6l12 12M18 6 6 18" />}
   {name === 'pause' && <path d="M9 6v12M15 6v12" />}
   {name === 'play' && <path d="M8 5.5v13l10-6.5Z" />}
+  {name === 'check' && <path d="m5 12.5 4.5 4.5L19 7.5" />}
 </svg>

@@ -67,9 +67,15 @@ const options = Object.entries(c.options) as [string, string][];
         </div>
 
         <div class="submit">
-          <button type="submit" class="btn-submit">
-            <span>{c.send}</span>
-            <span class="btn-submit__icon" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span></span>
+          <button type="submit" class="btn-submit" data-send>
+            <span class="btn-submit__label">
+              <span data-label-idle>{c.send}</span>
+              <span data-label-busy aria-hidden="true">{c.opening}</span>
+            </span>
+            <span class="btn-submit__icon" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <Icon name="check" size={18} class="btn-submit__check" />
+            </span>
           </button>
           <p class="hint">{c.sendNote}</p>
         </div>
@@ -82,15 +88,15 @@ const options = Object.entries(c.options) as [string, string][];
         <h2>{c.preferWa}</h2>
         <p class="muted">{c.preferWaBody}</p>
         {waReady ? (
-          <a class="wa__btn" href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener">
+          <a class="wa__btn" href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener" data-reveal="pop" style="--i:4">
             <Icon name="whatsapp" size={22} />
             <span>{t.cta.whatsapp}</span>
             <span class="sr-only">({t.a11y.newTab})</span>
           </a>
         ) : (
-          <p class="wa__soon"><Icon name="whatsapp" size={20} />{c.waPlaceholder}</p>
+          <p class="wa__soon" data-reveal="pop" style="--i:4"><Icon name="whatsapp" size={20} />{c.waPlaceholder}</p>
         )}
-        <div class="mail">
+        <div class="mail" data-reveal="pop" style="--i:5">
           <p class="muted">{c.emailDirect}</p>
           <a class="mail__link" href={`mailto:${site.email}`}><Icon name="mail" size={18} />{site.email}</a>
         </div>
@@ -136,17 +142,30 @@ const options = Object.entries(c.options) as [string, string][];
   .chip { position: relative; font-weight: 500; }
   .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
   .chip span {
+    position: relative; isolation: isolate;
     display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem;
     border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); color: var(--c-muted);
-    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-press);
+    transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform 150ms var(--ease-press);
+  }
+  /* The red fill grows from the centre of the chip when it is checked. */
+  .chip span::before {
+    content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit;
+    background: var(--c-action); opacity: 0; scale: 0.6;
+    transition: opacity 180ms var(--ease-out), scale 220ms var(--ease-out);
   }
   .chip:hover span { color: var(--c-fg); border-color: var(--c-fg); }
-  .chip input:checked + span { background: var(--c-action); color: var(--c-on-action); border-color: var(--c-action); }
+  .chip input:checked + span { color: var(--c-on-action); border-color: var(--c-action); }
+  .chip input:checked + span::before { opacity: 1; scale: 1; }
   .chip input:focus-visible + span { outline: 2px solid var(--c-fg); outline-offset: 3px; }
   .chip input:active + span { transform: scale(0.97); }
 
   .summary { padding: 1rem 1.25rem; border-radius: 0.75rem; border: 1px solid var(--c-error); color: var(--c-error); }
   .summary:focus { outline: none; }
+  /* One small shake when the summary appears; with reduced motion only its colour says something is wrong. */
+  @media (prefers-reduced-motion: no-preference) {
+    .summary.is-shaking { animation: shake 300ms var(--ease-out); }
+  }
+  @keyframes shake { 25% { translate: -4px 0; } 50% { translate: 4px 0; } 75% { translate: -2px 0; } }
 
   .submit { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
   .btn-submit {
@@ -158,6 +177,13 @@ const options = Object.entries(c.options) as [string, string][];
   .btn-submit:hover { background: var(--c-action-hover); }
   .btn-submit:active { transform: scale(0.98); }
   .btn-submit__icon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--c-on-action); color: var(--c-action); }
+  /* Sending: the label crossfades to "Opening your email…" and the dots become a check, then both return. */
+  .btn-submit__label, .btn-submit__icon { display: grid; }
+  .btn-submit__label > *, .btn-submit__icon > :global(*) { grid-area: 1 / 1; transition: opacity 250ms var(--ease-out), translate 250ms var(--ease-out); }
+  .btn-submit__icon > :global(*) { place-self: center; }
+  [data-label-busy], .btn-submit__icon :global(.btn-submit__check) { opacity: 0; translate: 0 6px; }
+  .btn-submit.is-sending [data-label-idle], .btn-submit.is-sending .dots { opacity: 0; translate: 0 -6px; }
+  .btn-submit.is-sending [data-label-busy], .btn-submit.is-sending :global(.btn-submit__check) { opacity: 1; translate: 0 0; }
   .dots { display: flex; gap: 3px; }
   .dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
   @media (prefers-reduced-motion: no-preference) {
@@ -222,6 +248,9 @@ const options = Object.entries(c.options) as [string, string][];
       const bad = Object.keys(rules).filter((n) => !check(n));
       if (bad.length) {
         summary.hidden = false;
+        summary.classList.remove('is-shaking');
+        void summary.offsetWidth;
+        summary.classList.add('is-shaking');
         summary.focus();
         field(bad[0]).focus();
         return;
@@ -246,6 +275,19 @@ const options = Object.entries(c.options) as [string, string][];
       // The address link in the confirmation re-opens the same pre-filled email.
       sent.querySelector('a')!.href = href;
       sent.hidden = false;
+      // The button confirms that something happened, since the email app opens outside the page.
+      const btn = form.querySelector<HTMLButtonElement>('[data-send]')!;
+      const idle = btn.querySelector<HTMLElement>('[data-label-idle]')!;
+      const busy = btn.querySelector<HTMLElement>('[data-label-busy]')!;
+      // The button's spoken name follows its visible label.
+      const sending = (on: boolean) => {
+        btn.classList.toggle('is-sending', on);
+        idle.toggleAttribute('aria-hidden', on);
+        busy.toggleAttribute('aria-hidden', !on);
+      };
+      sending(true);
+      clearTimeout(Number(btn.dataset.timer));
+      btn.dataset.timer = String(setTimeout(() => sending(false), 4000));
       window.location.href = href;
     });
   }

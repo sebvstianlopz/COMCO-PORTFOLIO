@@ -130,6 +130,7 @@ const en = {
     message: 'Tell us about the project',
     messageHint: 'Goals, timing, links to your accounts: anything helps.',
     send: 'Send message',
+    opening: 'Opening your email…',
     sendNote: 'This opens your email app with your message ready to send.',
     sent: 'Your email app should now be open with your message. If it didn’t open, write to us at',
     errors: {

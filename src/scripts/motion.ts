@@ -7,6 +7,8 @@ const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').match
 function startLenis() {
   if (reduce() || lenis) return;
   lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+  // Scroll speed, for things that respond to it (the Home marquee).
+  lenis.on('scroll', (l: Lenis) => window.dispatchEvent(new CustomEvent('comco:velocity', { detail: l.velocity })));
   const raf = (time: number) => { lenis?.raf(time); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
   window.addEventListener('comco:lock', (e) => {

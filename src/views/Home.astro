@@ -462,12 +462,15 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
 <script>
   let stopParallax: (() => void) | undefined;
   let stopPin: (() => void) | undefined;
+  let stopVelocity: (() => void) | undefined;
 
   function setupHome() {
     stopParallax?.();
     stopParallax = undefined;
     stopPin?.();
     stopPin = undefined;
+    stopVelocity?.();
+    stopVelocity = undefined;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Marquee pause (WCAG 2.2.2): paused by default under reduced motion.
@@ -484,6 +487,29 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
       };
       if (reduce) set(true);
       toggle.addEventListener('click', () => set(toggle.getAttribute('aria-pressed') !== 'true'));
+
+      // The marquee answers the scroll: it speeds up to about 3x with scroll speed, then glides back to calm.
+      // A paused marquee stays paused (only its rate changes).
+      const anims = [...band.querySelectorAll<HTMLElement>('.band__list')].flatMap((l) => l.getAnimations());
+      let rate = 1, target = 1, raf = 0, last = 0;
+      const step = (now: number) => {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        target += (1 - target) * (1 - Math.exp(-dt * 5));
+        rate += (target - rate) * (1 - Math.exp(-dt * 10));
+        const done = Math.abs(rate - 1) < 0.01 && Math.abs(target - 1) < 0.01;
+        if (done) rate = 1;
+        anims.forEach((a) => a.updatePlaybackRate(rate));
+        raf = done ? 0 : requestAnimationFrame(step);
+      };
+      const onVelocity = (e: Event) => {
+        target = Math.max(target, 1 + Math.min(2, Math.abs((e as CustomEvent<number>).detail) / 25));
+        if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+      };
+      if (!reduce && anims.length) {
+        window.addEventListener('comco:velocity', onVelocity);
+        stopVelocity = () => { window.removeEventListener('comco:velocity', onVelocity); cancelAnimationFrame(raf); };
+      }
     }
 
     // Hand-off: pin the hero with its bottom edge level with the screen's, so nothing below the fold is hidden.
@@ -512,5 +538,5 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
     stopParallax = () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
   }
   document.addEventListener('astro:page-load', setupHome);
-  document.addEventListener('astro:before-swap', () => { stopParallax?.(); stopParallax = undefined; stopPin?.(); stopPin = undefined; });
+  document.addEventListener('astro:before-swap', () => { stopParallax?.(); stopParallax = undefined; stopPin?.(); stopPin = undefined; stopVelocity?.(); stopVelocity = undefined; });
 </script>

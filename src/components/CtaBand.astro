@@ -29,8 +29,8 @@ const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.ty
       <div class="cta__actions">
         <Button href={contact} size="lg">{t.closing.start}</Button>
         <ul role="list" class="pills">
-          <li><a class="pill" href={`mailto:${site.email}`}><Icon name="mail" size={18} />{site.email}</a></li>
-          {waReady && <li><a class="pill" href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />{t.cta.whatsappShort}<span class="sr-only"> ({t.a11y.newTab})</span></a></li>}
+          <li data-reveal="pop" style="--i:2"><a class="pill" href={`mailto:${site.email}`}><Icon name="mail" size={18} />{site.email}</a></li>
+          {waReady && <li data-reveal="pop" style="--i:3"><a class="pill" href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />{t.cta.whatsappShort}<span class="sr-only"> ({t.a11y.newTab})</span></a></li>}
         </ul>
       </div>
     </div>
@@ -78,6 +78,7 @@ const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.ty
 
   .cta__actions { display: grid; justify-items: start; gap: 1.25rem; margin-top: 2.75rem; }
   .pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .pills li { transform-origin: 1.5rem 100%; }
   .pill {
     display: inline-flex; align-items: center; gap: 0.6rem;
     min-height: 2.75rem; padding: 0 1.1rem;

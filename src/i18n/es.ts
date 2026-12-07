@@ -131,6 +131,7 @@ const es: Dict = {
     message: 'Cuéntanos del proyecto',
     messageHint: 'Metas, fechas, enlaces a tus cuentas: todo ayuda.',
     send: 'Enviar mensaje',
+    opening: 'Abriendo tu correo…',
     sendNote: 'Esto abre tu app de correo con tu mensaje listo para enviar.',
     sent: 'Tu app de correo debería abrirse con tu mensaje. Si no abrió, escríbenos a',
     errors: {

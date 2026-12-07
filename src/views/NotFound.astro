@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
+import Wordmark from '../components/Wordmark.astro';
 import { useT, href, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -8,7 +9,10 @@ const t = useT(lang);
 ---
 <BaseLayout lang={lang} title={t.notFound.title} description={t.notFound.body}>
   <section class="wrap nf">
-    <p class="nf__code" aria-hidden="true">404</p>
+    <div class="nf__top" aria-hidden="true">
+      <p class="nf__code">{[...'404'].map((d, i) => <span style={`--d:${i}`}>{d}</span>)}</p>
+      <span class="nf__mark"><Wordmark animated /></span>
+    </div>
     <h1>{t.notFound.title}</h1>
     <p class="lead muted">{t.notFound.body}</p>
     <div class="nf__actions">
@@ -19,7 +23,18 @@ const t = useT(lang);
 </BaseLayout>
 <style>
   .nf { min-height: 100dvh; display: grid; align-content: center; gap: 1.5rem; padding-block: 9rem 6rem; }
+  .nf__top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 2rem; }
   .nf__code { font-family: var(--font-display); font-size: clamp(7rem, 4rem + 18vw, 18rem); line-height: 0.8; color: var(--c-action); }
+  .nf__code span { display: inline-block; }
+  .nf__mark { display: block; width: clamp(7rem, 12vw, 10rem); margin-bottom: 0.6rem; color: var(--c-fg); --wordmark-dots: var(--c-bg); }
+  /* A rare page, so a little delight: the digits drop onto the page like prints and settle with a small bounce,
+     while the wordmark keeps typing. */
+  @media (prefers-reduced-motion: no-preference) {
+    .nf__code span { animation: digit-drop 700ms var(--ease-pop) both; animation-delay: calc(120ms + var(--d) * 120ms); }
+    .nf__code span:nth-child(2) { --r: -5deg; }
+    .nf__code span:nth-child(3) { --r: 4deg; }
+  }
+  @keyframes digit-drop { from { translate: 0 -0.35em; rotate: var(--r, 6deg); opacity: 0; } }
   .nf h1 { font-size: var(--fs-h1); max-width: 14ch; }
   .nf__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 1rem; }
 </style>
