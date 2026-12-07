@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Media from '../components/Media.astro';
-import Icon from '../components/Icon.astro';
+import Print from '../components/Print.astro';
+import ScriptHead from '../components/ScriptHead.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { projects, type Discipline } from '../data/projects';
 import { useT, href, type Lang } from '../i18n';
@@ -13,8 +13,8 @@ const filters: (Discipline | 'all')[] = ['all', 'social', 'photo', 'video', 'eve
 ---
 <BaseLayout lang={lang} title={t.work.title} description={t.work.lead}>
   <section class="page-head wrap" aria-labelledby="work-title">
-    <h1 id="work-title" data-reveal>{t.work.title}</h1>
-    <p class="lead muted" data-reveal style="--i:1">{t.work.lead}</p>
+    <ScriptHead as="h1" id="work-title" s={t.heads.work.s} m={t.heads.work.m} class="page-title" />
+    <p class="lead" data-reveal style="--i:1">{t.work.lead}</p>
   </section>
 
   <section class="wrap work" data-work>
@@ -31,10 +31,9 @@ const filters: (Discipline | 'all')[] = ['all', 'social', 'photo', 'video', 'eve
       {projects.map((p, i) => (
         <li class="card" data-disciplines={p.disciplines.join(' ')} data-reveal style={`--i:${i % 2}`}>
           <a href={href(lang, `/work/${p.slug}`)} class="card__link">
-            <Media item={p.cover} lang={lang} display={760} ratio={i % 3 === 0 ? '4 / 3' : '4 / 5'} class="card__media" transitionName={`cover-${p.slug}`} tag cap />
+            <Print item={p.cover} lang={lang} display={i % 4 === 0 || i % 4 === 3 ? 520 : 400} tilt={[-2, 2.5, -1.5, 3][i % 4]} class="card__print" transitionName={`cover-${p.slug}`} tag reveal={false} />
             <span class="card__body">
               <span class="card__title">{p.title[lang]}</span>
-              <Icon name="arrow-up-right" size={26} class="card__arrow" />
               <span class="card__summary">{p.summary[lang]}</span>
               <span class="card__tags">{p.disciplines.map((d) => <span>{t.disciplines[d]}</span>)}</span>
             </span>
@@ -49,18 +48,18 @@ const filters: (Discipline | 'all')[] = ['all', 'social', 'photo', 'video', 'eve
 </BaseLayout>
 
 <style>
-  .page-head { padding-top: clamp(9rem, 16vw, 13rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1.5rem; }
-  .page-head h1 { font-size: clamp(4rem, 2rem + 10vw, 10rem); line-height: 0.85; }
-  @media (min-width: 960px) { .page-head { grid-template-columns: 1fr 1fr; align-items: end; } }
+  .page-head { padding-top: clamp(9rem, 15vw, 12rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1.5rem; }
+  .page-head :global(.page-title) { font-size: clamp(5rem, 1.5rem + 17vw, 17rem); line-height: 0.82; }
+  @media (min-width: 960px) { .page-head { grid-template-columns: 1.3fr 1fr; align-items: end; gap: 4rem; } }
 
   .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding-block: 1.25rem; border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); margin-bottom: clamp(2.5rem, 5vw, 4rem); }
   .filter {
     min-height: 2.75rem; padding: 0 1.1rem; border-radius: var(--r-pill);
-    border: 1px solid var(--c-line-strong); background: transparent; color: var(--c-ash); font-weight: 500;
+    border: 1px solid var(--c-line-strong); background: transparent; color: var(--c-muted); font-weight: 500;
     transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
   }
-  .filter:hover { color: var(--c-bone); border-color: var(--c-bone); }
-  .filter[aria-pressed='true'] { background: var(--c-bone); color: var(--c-ground); border-color: var(--c-bone); }
+  .filter:hover { color: var(--c-fg); border-color: var(--c-fg); }
+  .filter[aria-pressed='true'] { background: var(--c-action); color: var(--c-on-action); border-color: var(--c-action); }
   .filters__count { margin-left: auto; font-size: var(--fs-small); }
 
   .grid { display: grid; gap: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 3vw, 3rem); grid-template-columns: 1fr; }
@@ -77,16 +76,18 @@ const filters: (Discipline | 'all')[] = ['all', 'social', 'photo', 'video', 'eve
     .grid.is-filtered .card:nth-child(even) { margin-top: 0; }
   }
   .card[hidden] { display: none; }
-  .card__link { display: grid; gap: 1.25rem; text-decoration: none; }
-  .card__link :global(.card__media img) { transition: transform 1.2s var(--ease-out); }
-  .card__link:hover :global(.card__media img) { transform: scale(1.04); }
-  .card__body { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 1rem; }
-  .card__title { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.8rem); line-height: 1; }
-  .card :global(.card__arrow) { color: var(--c-ash); transition: transform var(--dur) var(--ease-out), color var(--dur) var(--ease-out); }
-  .card__link:hover :global(.card__arrow) { color: var(--c-red); transform: translate(3px, -3px); }
-  .card__summary { grid-column: 1 / -1; color: var(--c-ash); max-width: 48ch; }
-  .card__tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .card__tags span { font-size: var(--fs-micro); padding: 0.2rem 0.6rem; border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); color: var(--c-ash); }
+  .card__link { display: grid; gap: 1.5rem; text-decoration: none; }
+  .card__link:hover :global(.print), .card__link:focus-visible :global(.print) { transform: rotate(calc(var(--tilt) * 0.4)) translateY(-6px); box-shadow: var(--shadow-lift); }
+  .card__body { display: grid; gap: 0.5rem; }
+  @media (max-width: 859px) {
+    .card :global(.card__print) { width: 82%; }
+    .card:nth-child(even) :global(.card__print) { margin-left: auto; }
+  }
+  .card__title { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.8rem); line-height: 1; transition: color var(--dur) var(--ease-out); }
+  .card__link:hover .card__title { color: var(--c-action); }
+  .card__summary { color: var(--c-muted); max-width: 48ch; }
+  .card__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .card__tags span { font-size: var(--fs-micro); padding: 0.2rem 0.6rem; border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); color: var(--c-muted); }
   .disclaimer { margin-block: clamp(4rem, 8vw, 6rem) var(--section); max-width: 70ch; }
 </style>
 

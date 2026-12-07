@@ -1,20 +1,26 @@
 ---
 /**
- * Closing band: the COMCO speech bubble "types" the visitor's first line, which pre-fills the contact form.
+ * Closing slide (red): "Let's talk." The COMCO speech bubble types the visitor's first line,
+ * which pre-fills the contact form. Contact pills give the direct routes.
  */
 import Button from './Button.astro';
-import { useT, href, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+import ScriptHead from './ScriptHead.astro';
 import Wordmark from './Wordmark.astro';
+import { useT, href, type Lang } from '../i18n';
 import { site, waUrl, waReady } from '../config/site';
-interface Props { lang: Lang; title?: string }
-const { lang, title } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const t = useT(lang);
 const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.typed)}`;
 ---
-<section class="cta" aria-labelledby="cta-title">
+<section class="slide slide--red cta" aria-labelledby="cta-title">
   <div class="cta__ghost" aria-hidden="true"><Wordmark /></div>
   <div class="wrap cta__grid">
-    <h2 id="cta-title" class="cta__title" data-reveal>{title ?? t.closing.title}</h2>
+    <div class="cta__head">
+      <ScriptHead id="cta-title" s={t.heads.closing.s} m={t.heads.closing.m} class="cta__title" />
+      <p class="lead" data-reveal style="--i:1">{t.closing.title}</p>
+    </div>
     <div class="cta__talk">
       <a class="bubble" href={contact} tabindex="-1" data-typing data-text={t.closing.typed}>
         <p class="bubble__text"><span class="sr-only">{t.closing.typed}</span><span data-typed aria-hidden="true">{t.closing.typed}</span><span class="bubble__caret" aria-hidden="true"></span></p>
@@ -22,48 +28,53 @@ const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.ty
       </a>
       <div class="cta__actions">
         <Button href={contact} size="lg">{t.closing.start}</Button>
-        <span class="cta__or">{t.closing.or}</span>
-        {waReady
-          ? <a class="link-arrow" href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener">{t.cta.whatsapp}<span class="sr-only"> ({t.a11y.newTab})</span></a>
-          : <a class="link-arrow" href={`mailto:${site.email}`}>{t.cta.email}</a>}
+        <ul role="list" class="pills">
+          <li><a class="pill" href={`mailto:${site.email}`}><Icon name="mail" size={18} />{site.email}</a></li>
+          {waReady && <li><a class="pill" href={waUrl(t.cta.whatsappText)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} />{t.cta.whatsappShort}<span class="sr-only"> ({t.a11y.newTab})</span></a></li>}
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .cta {
-    position: relative;
-    padding-block: var(--section);
-    background: var(--c-sunken);
-    border-top: 1px solid var(--c-line);
-    overflow: hidden;
-  }
-  .cta__grid { display: grid; grid-template-columns: 1fr; gap: clamp(2.5rem, 5vw, 4rem); }
-  @media (min-width: 960px) { .cta__grid { grid-template-columns: 1.05fr 1fr; align-items: end; } }
-  .cta__title { font-size: var(--fs-display); max-width: 11ch; }
-  .cta__ghost { position: absolute; right: -4%; top: 50%; width: clamp(16rem, 38vw, 36rem); transform: translateY(-50%); color: var(--c-bone); opacity: 0.04; pointer-events: none; --wordmark-dots: transparent; }
-  .cta__grid { position: relative; }
+  .cta { overflow: hidden; }
+  .cta__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 4rem); }
+  @media (min-width: 960px) { .cta__grid { grid-template-columns: 1.1fr 1fr; align-items: end; } }
+  .cta__head { display: grid; gap: 1.5rem; }
+  .cta :global(.cta__title) { font-size: clamp(5rem, 2rem + 13vw, 13rem); line-height: 0.82; }
+  .cta__ghost { position: absolute; right: -6%; bottom: -10%; width: clamp(20rem, 52vw, 52rem); color: var(--c-fg); opacity: 0.06; pointer-events: none; --wordmark-dots: transparent; }
+
   .bubble {
     position: relative; display: block; text-decoration: none; cursor: text;
-    transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
-    background: var(--c-bone); color: var(--c-ground);
+    background: var(--c-paper); color: var(--ink);
     border-radius: 2.2rem;
     padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.5rem, 3vw, 2.4rem);
     min-height: 6.5rem;
     max-width: 34rem;
+    box-shadow: 0 24px 50px -30px rgb(40 0 0 / 0.55);
+    transition: transform var(--dur) var(--ease-out);
   }
-  .bubble:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.6); }
+  .bubble:hover { transform: translateY(-3px) rotate(-0.6deg); }
   .bubble__text { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; }
   .bubble__caret {
     display: inline-block; width: 2px; height: 1.1em; margin-left: 2px;
-    background: var(--c-red); vertical-align: -0.15em;
+    background: var(--red); vertical-align: -0.15em;
     animation: caret 1s steps(1) infinite;
   }
   @keyframes caret { 50% { opacity: 0; } }
-  .bubble__tail { position: absolute; left: 2.2rem; bottom: -22px; width: 34px; color: var(--c-bone); }
-  .cta__actions { display: flex; align-items: center; gap: 1rem 1.25rem; flex-wrap: wrap; margin-top: 2.75rem; }
-  .cta__or { color: var(--c-ash); }
+  .bubble__tail { position: absolute; left: 2.2rem; bottom: -22px; width: 34px; color: var(--c-paper); }
+
+  .cta__actions { display: grid; justify-items: start; gap: 1.25rem; margin-top: 2.75rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    min-height: 2.75rem; padding: 0 1.1rem;
+    border: 1px solid var(--c-line-strong); border-radius: var(--r-pill);
+    text-decoration: none; font-weight: 500;
+    transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+  .pill:hover { border-color: var(--c-fg); background: var(--c-veil); }
 </style>
 
 <script>

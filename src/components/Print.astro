@@ -1,0 +1,39 @@
+---
+/**
+ * A photo "print": paper border, slight tilt, soft table shadow. Drops into place on reveal.
+ * Stand-ins are capped so they are never stretched far past their source size.
+ */
+import Media from './Media.astro';
+import type { MediaItem } from '../data/projects';
+import type { Lang } from '../i18n';
+import { statusOf } from '../data/media-status';
+
+interface Props {
+  item: MediaItem;
+  lang: Lang;
+  /** Largest CSS width the print is shown at. */
+  display: number;
+  tilt?: number;
+  ratio?: string;
+  class?: string;
+  i?: number;
+  eager?: boolean;
+  decorative?: boolean;
+  tag?: boolean;
+  reveal?: boolean;
+  transitionName?: string;
+}
+const { item, lang, display: wanted, tilt = 0, ratio, class: cls, i = 0, eager, decorative, tag, reveal = true, transitionName } = Astro.props;
+// Stand-ins: never wider than ~4x the source (the frame shrinks with the photo).
+const capPx = statusOf(item.key) === 'temporary' ? Math.round(item.src.width * 4) : 0;
+const display = capPx ? Math.min(wanted, capPx) : wanted;
+const style = [`--tilt:${tilt}deg`, `--i:${i}`, capPx ? `max-width:${capPx}px` : ''].filter(Boolean).join(';');
+---
+<span class:list={['print-wrap', cls]} data-reveal={reveal ? 'drop' : undefined} style={style}>
+  <span class="print">
+    <Media item={item} lang={lang} display={display} ratio={ratio} eager={eager} decorative={decorative} tag={tag} transitionName={transitionName} />
+  </span>
+</span>
+<style>
+  .print-wrap { display: block; }
+</style>

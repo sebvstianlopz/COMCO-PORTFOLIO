@@ -1,60 +1,119 @@
-/* COMCO design tokens. Charcoal ground, bone type, COMCO red reserved for actions and the brand marks. */
+/*
+ * COMCO design tokens: an editorial "deck" world.
+ * Cream pages with ink type; whole sections become red or burgundy slides.
+ * Colours are semantic (bg / fg / muted / line / action) so a slide flips everything inside it.
+ */
 :root {
-  /* Color */
-  --c-ground: #1d1c1b;
-  --c-raised: #262422;
-  --c-raised-2: #302d2a;
-  --c-sunken: #161514;
-  --c-bone: #f2eee8;
-  --c-ash: #aea89f;          /* secondary text, 7:1 on ground */
-  --c-line: rgb(242 238 232 / 0.12);
-  --c-line-strong: rgb(242 238 232 / 0.24);
-  --c-red: #b3201f;          /* COMCO red: actions, rule, dots */
-  --c-red-hover: #c72b27;
-  --c-red-deep: #8e1918;
-  --c-on-red: #fff7f2;       /* 6.3:1 on red */
-  --c-error: #ff8a7a;        /* error text, 7.4:1 on ground */
+  /* Palette */
+  --cream: #f3ede4;
+  --cream-2: #ebe3d7;
+  --paper: #fbf8f3;
+  --ink: #1d1c1b;
+  --ink-2: #5e5751;          /* 6.6:1 on cream */
+  --red: #b3201f;            /* COMCO red: 5.9:1 against cream */
+  --red-hover: #9c1b1a;
+  --burgundy: #6e1716;
+  --on-red: #f8f1e8;
+
+  /* Semantic (cream context) */
+  --c-bg: var(--cream);
+  --c-bg-2: var(--cream-2);
+  --c-paper: var(--paper);
+  --c-fg: var(--ink);
+  --c-muted: var(--ink-2);
+  --c-line: rgb(29 28 27 / 0.14);
+  --c-line-strong: rgb(29 28 27 / 0.32);
+  --c-accent: var(--red);            /* script words, small marks */
+  --c-action: var(--red);            /* primary button */
+  --c-action-hover: var(--red-hover);
+  --c-on-action: var(--on-red);
+  --c-error: #a3161b;                /* 6.4:1 on cream */
+  --c-veil: rgb(29 28 27 / 0.06);
 
   /* Type */
   --font-display: 'Anton', 'Arial Narrow', sans-serif;
   --font-body: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
-  --fs-display: clamp(3.1rem, 1.6rem + 6.2vw, 6rem);
-  --fs-h1: clamp(2.8rem, 1.7rem + 4.6vw, 5.5rem);
-  --fs-h2: clamp(2.2rem, 1.5rem + 3vw, 4rem);
-  --fs-h3: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem);
+  --font-script: 'Great Vibes', cursive;
+  --fs-poster: clamp(5.5rem, 1rem + 22vw, 24rem);
+  --fs-display: clamp(3.4rem, 1.6rem + 7vw, 7.5rem);
+  --fs-h1: clamp(3rem, 1.7rem + 5.2vw, 6.5rem);
+  --fs-h2: clamp(2.4rem, 1.5rem + 3.4vw, 4.6rem);
+  --fs-h3: clamp(1.4rem, 1.2rem + 0.9vw, 1.9rem);
   --fs-lead: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
   --fs-body: 1.0625rem;
   --fs-small: 0.9375rem;
   --fs-micro: 0.8125rem;
-  --lh-display: 0.94;
+  --lh-display: 0.9;
   --lh-body: 1.6;
 
   /* Space */
   --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
-  --section: clamp(6rem, 3rem + 10vw, 11rem);
+  --section: clamp(5.5rem, 3rem + 9vw, 10rem);
   --max: 1440px;
   --measure: 64ch;
 
   /* Shape */
-  --r-tile: 4px;
-  --r-panel: 1.5rem;
+  --r-tile: 3px;
+  --r-panel: 1.25rem;
   --r-pill: 999px;
 
   /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);       /* expo out */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-press: cubic-bezier(0.32, 0.72, 0, 1);
   --dur-fast: 220ms;
   --dur: 480ms;
   --dur-slow: 900ms;
 
-  /* Depth */
-  --shadow-lift: 0 18px 40px -18px rgb(0 0 0 / 0.55), 0 4px 10px -4px rgb(0 0 0 / 0.35);
+  /* Depth: prints sit on the page like photos on a table */
+  --shadow-print: 0 1px 1px rgb(60 30 20 / 0.08), 0 14px 28px -14px rgb(60 30 20 / 0.38);
+  --shadow-lift: 0 2px 2px rgb(60 30 20 / 0.08), 0 26px 44px -20px rgb(60 30 20 / 0.45);
 
   /* Layers */
-  --z-wall-ui: 2;
   --z-header: 40;
   --z-float: 45;
   --z-menu: 50;
-  --z-grain: 60;
 }
+
+/* Slides: whole sections in COMCO red or burgundy. Everything inside reads its colours from here. */
+.slide--red,
+.slide--burgundy {
+  --c-bg: var(--red);
+  --c-bg-2: #a11c1b;
+  --c-paper: var(--cream);
+  --c-fg: var(--on-red);
+  --c-muted: rgb(248 241 232 / 0.84);
+  --c-line: rgb(248 241 232 / 0.22);
+  --c-line-strong: rgb(248 241 232 / 0.45);
+  --c-accent: var(--on-red);
+  --c-action: var(--cream);
+  --c-action-hover: #fff;
+  --c-on-action: var(--red);
+  --c-error: #ffd9cf;
+  --c-veil: rgb(0 0 0 / 0.08);
+  background: var(--c-bg);
+  color: var(--c-fg);
+}
+.slide--burgundy {
+  --c-bg: var(--burgundy);
+  --c-bg-2: #5f1312;
+  --c-on-action: var(--burgundy);
+}
+/* Cream and paper panels inside a slide return to ink. */
+.slide--cream,
+.panel--paper {
+  --c-bg: var(--cream);
+  --c-paper: var(--paper);
+  --c-fg: var(--ink);
+  --c-muted: var(--ink-2);
+  --c-line: rgb(29 28 27 / 0.14);
+  --c-line-strong: rgb(29 28 27 / 0.32);
+  --c-accent: var(--red);
+  --c-action: var(--red);
+  --c-action-hover: var(--red-hover);
+  --c-on-action: var(--on-red);
+  --c-error: #a3161b;
+  background: var(--c-bg);
+  color: var(--c-fg);
+}
+.panel--paper { --c-bg: var(--paper); }

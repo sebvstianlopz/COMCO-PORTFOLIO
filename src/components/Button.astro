@@ -47,16 +47,16 @@ const ext = external ? { target: '_blank', rel: 'noopener' } : {};
   .btn--lg .btn__icon { width: 3rem; height: 3rem; }
   .btn:hover .btn__icon { transform: translateX(2px) scale(1.05); }
 
-  .btn--primary { background: var(--c-red); color: var(--c-on-red); }
-  .btn--primary:hover { background: var(--c-red-hover); }
-  .btn--primary .btn__icon { background: var(--c-on-red); color: var(--c-red); }
+  .btn--primary { background: var(--c-action); color: var(--c-on-action); }
+  .btn--primary:hover { background: var(--c-action-hover); }
+  .btn--primary .btn__icon { background: var(--c-on-action); color: var(--c-action); }
 
-  .btn--ghost { color: var(--c-bone); border: 1px solid var(--c-line-strong); background: rgb(29 28 27 / 0.35); }
-  .btn--ghost:hover { border-color: var(--c-bone); }
-  .btn--ghost .btn__icon { background: rgb(242 238 232 / 0.1); }
+  .btn--ghost { color: var(--c-fg); border: 1px solid var(--c-line-strong); background: transparent; }
+  .btn--ghost:hover { border-color: var(--c-fg); }
+  .btn--ghost .btn__icon { background: var(--c-veil); }
 
-  .btn--light { background: var(--c-bone); color: var(--c-ground); }
-  .btn--light .btn__icon { background: var(--c-ground); color: var(--c-bone); }
+  .btn--light { background: var(--c-fg); color: var(--c-bg); }
+  .btn--light .btn__icon { background: var(--c-bg); color: var(--c-fg); }
 
   .dots { display: inline-flex; gap: 3px; }
   .dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: block; }

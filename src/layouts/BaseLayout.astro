@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import WhatsAppBubble from '../components/WhatsAppBubble.astro';
 import { useT, href, basePath, langs, type Lang } from '../i18n';
 
-interface Props { lang: Lang; title?: string; description?: string; /** Hide the floating WhatsApp bubble (the contact page has its own card). */ hideBubble?: boolean }
+interface Props { lang: Lang; title?: string; description?: string; /** Hide the floating WhatsApp bubble (the contact page has its own card). */ hideBubble?: boolean; /** Page opens on a red slide. */ invertHeader?: boolean }
 const { lang, title, description } = Astro.props;
 const t = useT(lang);
 const pageTitle = title ? `${title} | COMCO` : t.meta.title;
@@ -21,7 +21,7 @@ const ogLocale = lang === 'es' ? 'es_PR' : 'en_US';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
-    <meta name="theme-color" content="#1d1c1b" />
+    <meta name="theme-color" content="#f3ede4" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {/* Language alternates need absolute URLs: they appear once `site` is set in astro.config.mjs. */}
     {Astro.site && langs.map((l) => <link rel="alternate" hreflang={l === 'es' ? 'es-PR' : 'en'} href={new URL(href(l, base), Astro.site)} />)}
@@ -38,7 +38,7 @@ const ogLocale = lang === 'es' ? 'es_PR' : 'en_US';
   <body>
     <a class="skip" href="#main">{t.a11y.skip}</a>
     <div class="rule" aria-hidden="true"><span data-progress></span></div>
-    <Header lang={lang} />
+    <Header lang={lang} invert={Astro.props.invertHeader} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
@@ -54,9 +54,9 @@ const ogLocale = lang === 'es' ? 'es_PR' : 'en_US';
     position: fixed; left: clamp(0.6rem, 1.4vw, 1.4rem); top: 22vh; bottom: 22vh; width: 2px;
     background: var(--c-line); z-index: var(--z-float); pointer-events: none; border-radius: 2px;
   }
-  .rule::before { content: ''; position: absolute; inset: 0 0 auto; height: 2.5rem; background: var(--c-red); border-radius: 2px; }
+  .rule::before { content: ''; position: absolute; inset: 0 0 auto; height: 2.5rem; background: var(--c-action); border-radius: 2px; }
   .rule span {
-    position: absolute; inset: 0; background: var(--c-red); border-radius: 2px;
+    position: absolute; inset: 0; background: var(--c-action); border-radius: 2px;
     transform-origin: top; transform: scaleY(0);
   }
   @media (max-width: 860px) { .rule { display: none; } }

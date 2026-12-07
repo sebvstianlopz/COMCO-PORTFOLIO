@@ -12,14 +12,14 @@ const t = useT(lang);
     <h1>{t.notFound.title}</h1>
     <p class="lead muted">{t.notFound.body}</p>
     <div class="nf__actions">
-      <Button href={href(lang, '/work')} variant="light">{t.cta.seeWork}</Button>
+      <Button href={href(lang, '/work')} >{t.cta.seeWork}</Button>
       <a class="link-arrow" href={href(lang, '/')}>{t.notFound.home}</a>
     </div>
   </section>
 </BaseLayout>
 <style>
   .nf { min-height: 100dvh; display: grid; align-content: center; gap: 1.5rem; padding-block: 9rem 6rem; }
-  .nf__code { font-family: var(--font-display); font-size: clamp(7rem, 4rem + 18vw, 18rem); line-height: 0.8; color: var(--c-red); }
+  .nf__code { font-family: var(--font-display); font-size: clamp(7rem, 4rem + 18vw, 18rem); line-height: 0.8; color: var(--c-action); }
   .nf h1 { font-size: var(--fs-h1); max-width: 14ch; }
   .nf__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 1rem; }
 </style>

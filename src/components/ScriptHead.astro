@@ -1,0 +1,16 @@
+---
+/**
+ * Section heading: one handwritten script word set into a condensed uppercase line.
+ * Both parts live in the same heading element, so it reads as one phrase.
+ */
+interface Props { as?: 'h1' | 'h2' | 'h3'; s: string; m: string; id?: string; class?: string; reveal?: boolean }
+const { as: Tag = 'h2', s, m, id, class: cls, reveal = true } = Astro.props;
+---
+<Tag id={id} class:list={['shead', cls]} data-reveal={reveal ? '' : undefined}>
+  <span class="script">{s}</span>
+  <span class="shead__main">{m}</span>
+</Tag>
+<style>
+  .shead { display: block; }
+  .shead__main { display: block; }
+</style>

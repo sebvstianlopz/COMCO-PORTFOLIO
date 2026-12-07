@@ -225,10 +225,3 @@ export const nextProject = (slug: string): Project => {
 };
 
 /** Tiles for the home "work wall": every image across projects, interleaved for variety. */
-export const wallTiles = (): { item: MediaItem; slug: string }[] => {
-  const lists = projects.map((p) => [p.cover, ...p.gallery].map((item) => ({ item, slug: p.slug })));
-  const out: { item: MediaItem; slug: string }[] = [];
-  const max = Math.max(...lists.map((l) => l.length));
-  for (let i = 0; i < max; i++) for (const l of lists) if (l[i]) out.push(l[i]);
-  return out.filter((t) => !t.item.key.includes('/feed-') && !t.item.key.includes('jameson'));
-};

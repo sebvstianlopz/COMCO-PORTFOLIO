@@ -8,7 +8,7 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const year = new Date().getFullYear();
 ---
-<footer class="ftr">
+<footer class="ftr slide--burgundy">
   <div class="wrap ftr__top">
     <a href={href(lang, '/')} class="ftr__mark" aria-label={t.a11y.home}><Wordmark /></a>
     <p class="ftr__tag">{t.footer.tagline}</p>
@@ -32,13 +32,13 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 <style>
-  .ftr { border-top: 1px solid var(--c-line); padding-block: clamp(3.5rem, 7vw, 6rem) 6rem; }
+  .ftr { padding-block: clamp(3.5rem, 7vw, 6rem) 2.5rem; }
   .ftr__top { display: grid; gap: 2rem 3rem; grid-template-columns: 1fr; align-items: start; }
   @media (min-width: 860px) { .ftr__top { grid-template-columns: auto 1fr auto auto; } }
-  .ftr__mark { display: block; width: 96px; color: var(--c-bone); --wordmark-dots: var(--c-ground); border-radius: 6px; }
-  .ftr__tag { color: var(--c-ash); max-width: 22ch; align-self: center; }
+  .ftr__mark { display: block; width: clamp(150px, 16vw, 220px); color: var(--c-fg); --wordmark-dots: var(--c-bg); border-radius: 6px; }
+  .ftr__tag { color: var(--c-muted); max-width: 22ch; align-self: center; }
   .ftr__nav ul, .ftr__contact { display: grid; gap: 0.35rem; }
-  .ftr a { text-decoration: none; color: var(--c-bone); display: inline-flex; align-items: center; gap: 0.55rem; padding-block: 0.35rem; }
-  .ftr a:hover { color: var(--c-ash); }
-  .ftr__base { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--c-line); display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; color: var(--c-ash); font-size: var(--fs-micro); }
+  .ftr a { text-decoration: none; color: var(--c-fg); display: inline-flex; align-items: center; gap: 0.55rem; padding-block: 0.35rem; }
+  .ftr a:hover { color: var(--c-muted); }
+  .ftr__base { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--c-line); display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; color: var(--c-muted); font-size: var(--fs-micro); }
 </style>

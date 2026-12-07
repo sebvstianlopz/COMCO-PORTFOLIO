@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import ScriptHead from '../components/ScriptHead.astro';
 import { site, waUrl, waReady } from '../config/site';
 import { useT, type Lang } from '../i18n';
 
@@ -13,8 +14,8 @@ const options = Object.entries(c.options) as [string, string][];
 <BaseLayout lang={lang} title={c.title} description={c.lead} hideBubble>
   <section class="wrap contact" aria-labelledby="contact-title">
     <header class="contact__head">
-      <h1 id="contact-title" data-reveal>{c.title}</h1>
-      <p class="lead muted" data-reveal style="--i:1">{c.lead}</p>
+      <ScriptHead as="h1" id="contact-title" s={t.heads.contact.s} m={t.heads.contact.m} class="page-title" />
+      <p class="lead" data-reveal style="--i:1">{c.lead}</p>
     </header>
 
     <div class="form-wrap" data-reveal style="--i:2">
@@ -77,7 +78,7 @@ const options = Object.entries(c.options) as [string, string][];
     </div>
 
     <aside class="side" aria-label={c.preferWa}>
-      <div class="wa" data-reveal style="--i:3">
+      <div class="wa slide--red" data-reveal style="--i:3">
         <h2>{c.preferWa}</h2>
         <p class="muted">{c.preferWaBody}</p>
         {waReady ? (
@@ -89,10 +90,10 @@ const options = Object.entries(c.options) as [string, string][];
         ) : (
           <p class="wa__soon"><Icon name="whatsapp" size={20} />{c.waPlaceholder}</p>
         )}
-      </div>
-      <div class="mail" data-reveal style="--i:4">
-        <p class="muted">{c.emailDirect}</p>
-        <a class="mail__link" href={`mailto:${site.email}`}>{site.email}</a>
+        <div class="mail">
+          <p class="muted">{c.emailDirect}</p>
+          <a class="mail__link" href={`mailto:${site.email}`}><Icon name="mail" size={18} />{site.email}</a>
+        </div>
       </div>
     </aside>
   </section>
@@ -106,24 +107,25 @@ const options = Object.entries(c.options) as [string, string][];
     .side { position: sticky; top: 7.5rem; }
   }
   .contact__head { display: grid; gap: 1.25rem; }
-  .contact__head h1 { font-size: clamp(4rem, 2rem + 10vw, 10rem); line-height: 0.85; }
+  .contact__head :global(.page-title) { font-size: clamp(5rem, 1.5rem + 14vw, 14rem); line-height: 0.82; }
+  @media (min-width: 1020px) { .contact__head { grid-template-columns: 1.3fr 1fr; align-items: end; gap: 4rem; } }
 
-  .panel { display: grid; gap: 1.75rem; padding: clamp(1.25rem, 3.5vw, 2.75rem); border-radius: var(--r-panel); background: var(--c-raised); border: 1px solid var(--c-line); }
+  .panel { display: grid; gap: 1.75rem; padding: clamp(1.25rem, 3.5vw, 2.75rem); border-radius: var(--r-panel); background: var(--c-paper); box-shadow: var(--shadow-print); }
   .row { display: grid; gap: 1.75rem; }
   @media (min-width: 700px) { .row { grid-template-columns: 1fr 1fr; } }
   .field { display: grid; gap: 0.5rem; align-content: start; }
   label, legend { font-weight: 600; }
-  .opt { font-weight: 400; color: var(--c-ash); }
-  .hint { font-size: var(--fs-small); color: var(--c-ash); }
+  .opt { font-weight: 400; color: var(--c-muted); }
+  .hint { font-size: var(--fs-small); color: var(--c-muted); }
   input:not([type='checkbox']), textarea {
     width: 100%; min-height: 3.25rem; padding: 0.8rem 1rem;
-    font: inherit; color: var(--c-bone); background: var(--c-sunken);
+    font: inherit; color: var(--c-fg); background: var(--c-bg-2);
     border: 1px solid var(--c-line-strong); border-radius: 0.75rem;
     transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
   }
   textarea { resize: vertical; min-height: 9rem; line-height: 1.5; }
-  input:not([type='checkbox']):hover, textarea:hover { border-color: var(--c-ash); }
-  input:not([type='checkbox']):focus-visible, textarea:focus-visible { outline: none; border-color: var(--c-bone); box-shadow: 0 0 0 3px rgb(242 238 232 / 0.18); }
+  input:not([type='checkbox']):hover, textarea:hover { border-color: var(--c-muted); }
+  input:not([type='checkbox']):focus-visible, textarea:focus-visible { outline: none; border-color: var(--c-fg); box-shadow: 0 0 0 3px rgb(179 32 31 / 0.16); }
   [aria-invalid='true'] { border-color: var(--c-error) !important; }
   .err { color: var(--c-error); font-size: var(--fs-small); }
 
@@ -135,12 +137,12 @@ const options = Object.entries(c.options) as [string, string][];
   .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
   .chip span {
     display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem;
-    border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); color: var(--c-ash);
+    border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); color: var(--c-muted);
     transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-press);
   }
-  .chip:hover span { color: var(--c-bone); border-color: var(--c-bone); }
-  .chip input:checked + span { background: var(--c-bone); color: var(--c-ground); border-color: var(--c-bone); }
-  .chip input:focus-visible + span { outline: 2px solid var(--c-bone); outline-offset: 3px; }
+  .chip:hover span { color: var(--c-fg); border-color: var(--c-fg); }
+  .chip input:checked + span { background: var(--c-action); color: var(--c-on-action); border-color: var(--c-action); }
+  .chip input:focus-visible + span { outline: 2px solid var(--c-fg); outline-offset: 3px; }
   .chip input:active + span { transform: scale(0.97); }
 
   .summary { padding: 1rem 1.25rem; border-radius: 0.75rem; border: 1px solid var(--c-error); color: var(--c-error); }
@@ -149,13 +151,13 @@ const options = Object.entries(c.options) as [string, string][];
   .submit { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
   .btn-submit {
     display: inline-flex; align-items: center; gap: 0.9rem; min-height: 3.5rem; padding: 0.4rem 0.45rem 0.4rem 1.5rem;
-    border: 0; border-radius: var(--r-pill); background: var(--c-red); color: var(--c-on-red);
+    border: 0; border-radius: var(--r-pill); background: var(--c-action); color: var(--c-on-action);
     font: inherit; font-weight: 600; font-size: 1.0625rem; cursor: pointer;
     transition: background-color var(--dur) var(--ease-out), transform var(--dur-fast) var(--ease-press);
   }
-  .btn-submit:hover { background: var(--c-red-hover); }
+  .btn-submit:hover { background: var(--c-action-hover); }
   .btn-submit:active { transform: scale(0.98); }
-  .btn-submit__icon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--c-on-red); color: var(--c-red); }
+  .btn-submit__icon { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--c-on-action); color: var(--c-action); }
   .dots { display: flex; gap: 3px; }
   .dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
   @media (prefers-reduced-motion: no-preference) {
@@ -164,25 +166,25 @@ const options = Object.entries(c.options) as [string, string][];
     .dots i:nth-child(3) { animation-delay: 0.24s !important; }
   }
   @keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-3px); } }
-  .sent { padding: 1rem 1.25rem; border-radius: 0.75rem; background: var(--c-raised-2); }
-  .sent a { color: var(--c-bone); }
+  .sent { padding: 1rem 1.25rem; border-radius: 0.75rem; background: var(--c-bg-2); }
+  .sent a { color: var(--c-fg); }
 
   .side { display: grid; gap: 1.25rem; }
   /* On phones the quick routes come before the form. */
   @media (max-width: 1019px) { .side { order: -1; } .contact__head { order: -2; } }
-  .wa { display: grid; gap: 0.85rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--r-panel); border: 1px solid var(--c-line-strong); }
+  .wa { display: grid; gap: 0.85rem; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--r-panel); }
   .wa h2 { font-size: var(--fs-h3); }
   .wa__btn {
     display: inline-flex; align-items: center; gap: 0.75rem; width: fit-content; min-height: 3.25rem; padding: 0 1.4rem;
-    border-radius: var(--r-pill); background: var(--c-bone); color: var(--c-ground); text-decoration: none; font-weight: 600;
+    border-radius: var(--r-pill); background: var(--c-fg); color: var(--c-bg); text-decoration: none; font-weight: 600;
     transition: transform var(--dur-fast) var(--ease-press), background-color var(--dur) var(--ease-out);
   }
   .wa__btn:hover { background: #fff; }
   .wa__btn:active { transform: scale(0.98); }
-  .wa__soon { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--c-ash); font-size: var(--fs-small); }
-  .mail { display: grid; gap: 0.35rem; padding: 0 clamp(1.25rem, 3vw, 2rem); }
-  .mail__link { font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem); font-weight: 600; text-underline-offset: 0.2em; text-decoration-color: var(--c-line-strong); overflow-wrap: anywhere; }
-  .mail__link:hover { text-decoration-color: var(--c-bone); }
+  .wa__soon { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--c-muted); font-size: var(--fs-small); }
+  .mail { display: grid; gap: 0.35rem; margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--c-line); }
+  .mail__link { display: inline-flex; align-items: center; gap: 0.6rem; font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); font-weight: 600; text-underline-offset: 0.2em; text-decoration-color: var(--c-line-strong); overflow-wrap: anywhere; }
+  .mail__link:hover { text-decoration-color: var(--c-fg); }
 </style>
 
 <script>

@@ -1,5 +1,7 @@
 @import '@fontsource/anton/400.css';
 @import '@fontsource-variable/schibsted-grotesk/index.css';
+@import '@fontsource/great-vibes/latin-400.css';
+@import '@fontsource/great-vibes/latin-ext-400.css';
 @import './tokens.css';
 
 *,
@@ -9,8 +11,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  color-scheme: dark;
-  scrollbar-color: var(--c-raised-2) var(--c-sunken);
+  color-scheme: light;
+  scrollbar-color: #c9bfb1 var(--cream);
   scrollbar-width: thin;
 }
 html.lenis, html.lenis body { height: auto; }
@@ -19,8 +21,8 @@ html.lenis, html.lenis body { height: auto; }
 
 body {
   margin: 0;
-  background: var(--c-ground);
-  color: var(--c-bone);
+  background: var(--c-bg);
+  color: var(--c-fg);
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -31,21 +33,24 @@ body {
   overflow-x: clip;
 }
 
-/* Film grain: fixed, never on scrolling layers. */
+/* Paper tooth: a fixed, very light grain so cream reads as stock, not a flat fill. */
 body::after {
   content: '';
   position: fixed;
   inset: 0;
-  z-index: var(--z-grain);
+  z-index: 70;
   pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-::selection { background: var(--c-red); color: var(--c-on-red); }
+::selection { background: var(--red); color: var(--on-red); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: var(--c-sunken); }
-::-webkit-scrollbar-thumb { background: var(--c-raised-2); border-radius: 10px; border: 2px solid var(--c-sunken); }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: #c9bfb1; border-radius: 10px; border: 2px solid var(--cream); }
+::placeholder { color: var(--c-muted); opacity: 1; }
+textarea, input { caret-color: var(--red); }
 
 img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
@@ -58,7 +63,7 @@ h1, h2, .display {
   font-weight: 400;
   text-transform: uppercase;
   line-height: var(--lh-display);
-  letter-spacing: 0.005em;
+  letter-spacing: 0.002em;
   text-wrap: balance;
 }
 h1 { font-size: var(--fs-h1); }
@@ -72,15 +77,52 @@ h3 {
 }
 p { text-wrap: pretty; }
 
-.lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--c-bone); max-width: 46ch; }
-.muted { color: var(--c-ash); }
+/*
+ * Script word: one handwritten word set into a condensed heading (user-pinned from the references).
+ * It stays inside the heading element, so the heading reads as one phrase.
+ */
+.script {
+  display: block;
+  font-family: var(--font-script);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 0.6;
+  font-size: 0.62em;
+  color: var(--c-accent);
+  margin-bottom: -0.08em;
+  margin-left: -0.04em;
+  transform: rotate(-4deg);
+  transform-origin: left bottom;
+  position: relative;
+  z-index: 1;
+}
+
+/* Slides */
+.slide { position: relative; padding-block: var(--section); }
+
+/* Prints: photos laid on the page with a paper border and a slight tilt. */
+.print {
+  --tilt: 0deg;
+  display: block;
+  padding: clamp(5px, 0.6vw, 9px);
+  padding-bottom: clamp(16px, 1.8vw, 26px);
+  background: var(--paper);
+  box-shadow: var(--shadow-print);
+  transform: rotate(var(--tilt));
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+a:hover > .print, a:focus-visible > .print, .print--lift:hover { transform: rotate(calc(var(--tilt) * 0.4)) translateY(-6px); box-shadow: var(--shadow-lift); }
+
+.lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--c-fg); max-width: 46ch; }
+.muted { color: var(--c-muted); }
 .small { font-size: var(--fs-small); }
 
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--c-line-strong); }
 a:hover { text-decoration-color: currentColor; }
 
 :focus-visible {
-  outline: 2px solid var(--c-bone);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -106,7 +148,7 @@ button { cursor: pointer; }
 
 .skip {
   position: absolute; left: 1rem; top: -4rem; z-index: 100;
-  background: var(--c-bone); color: var(--c-ground);
+  background: var(--c-fg); color: var(--c-bg);
   padding: 0.75rem 1rem; border-radius: var(--r-pill); font-weight: 600;
   text-decoration: none;
   transition: top var(--dur-fast) var(--ease-out);
@@ -121,7 +163,7 @@ button { cursor: pointer; }
   border-bottom: 1px solid var(--c-line-strong);
   transition: border-color var(--dur-fast) var(--ease-out);
 }
-.link-arrow:hover { border-color: var(--c-bone); }
+.link-arrow:hover { border-color: var(--c-fg); }
 
 /* Reveal system: content is visible by default; JS opts elements into the entrance. */
 html.js [data-reveal] {
@@ -139,6 +181,12 @@ html.js [data-reveal='clip'] {
   clip-path: inset(100% 0 0 0);
   transition: clip-path 1.1s var(--ease-out);
   transition-delay: calc(var(--i, 0) * 90ms);
+}
+html.js [data-reveal='drop'] {
+  opacity: 0; filter: none;
+  transform: translateY(-26px) rotate(calc(var(--tilt, 0deg) * -1)) scale(1.03);
+  transition: opacity 700ms var(--ease-out), transform 1.2s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 110ms);
 }
 html.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
 html.js [data-reveal='clip'].is-in { clip-path: inset(0 0 0 0); }

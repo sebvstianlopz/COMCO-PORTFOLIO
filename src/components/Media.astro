@@ -52,7 +52,7 @@ const style = [ratio ? `aspect-ratio:${ratio}` : '', `--soft:${blur}px`, capPx ?
     position: relative;
     overflow: hidden;
     border-radius: var(--r-tile);
-    background: var(--c-raised);
+    background: var(--cream-2);
     isolation: isolate;
   }
   .media img {
@@ -60,26 +60,20 @@ const style = [ratio ? `aspect-ratio:${ratio}` : '', `--soft:${blur}px`, capPx ?
     height: 100%;
     object-fit: cover;
   }
-  /* Stand-in treatment: gentle softening, a charcoal veil and a finer grain hide the upscaling. */
-  .media--preview img { filter: blur(var(--soft)) saturate(0.92) contrast(1.04); transform: scale(1.02); }
-  .media--preview::before {
-    content: '';
-    position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(180deg, rgb(29 28 27 / 0.04), rgb(29 28 27 / 0.16));
-  }
+  /* Stand-in treatment for small source images: a little softening and a fine print grain. */
+  .media--preview img { filter: blur(var(--soft)) saturate(0.95) contrast(1.03); transform: scale(1.02); }
   .media--preview::after {
     content: '';
     position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    opacity: 0.16; mix-blend-mode: overlay;
+    opacity: 0.22; mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .media__tag {
-    position: absolute; left: 0.75rem; bottom: 0.75rem; z-index: 2;
-    padding: 0.3rem 0.65rem;
+    position: absolute; left: 0.6rem; bottom: 0.6rem; z-index: 2;
+    padding: 0.25rem 0.6rem;
     border-radius: var(--r-pill);
-    background: rgb(22 21 20 / 0.72);
-    color: var(--c-bone);
+    background: rgb(251 248 243 / 0.9);
+    color: var(--ink);
     font-size: var(--fs-micro); font-weight: 500;
-    backdrop-filter: blur(6px);
   }
 </style>

@@ -28,7 +28,7 @@ const t = useT(lang);
     padding: 7px;
     border-radius: 2.4rem;
     background: linear-gradient(160deg, #3a3633, #1a1918 60%);
-    border: 1px solid var(--c-line-strong);
+    border: 1px solid rgb(0 0 0 / 0.5);
     box-shadow: var(--shadow-lift);
     transition: transform var(--dur-slow) var(--ease-out);
   }
@@ -47,6 +47,6 @@ const t = useT(lang);
   .phone:hover .phone__shell { transform: translateY(-6px); }
   .phone__meta { display: grid; gap: 0.1rem; padding-left: 0.4rem; }
   .phone__handle { font-weight: 600; }
-  .phone__name { color: var(--c-ash); font-size: var(--fs-small); }
+  .phone__name { color: var(--c-muted); font-size: var(--fs-small); }
   .phone:hover .phone__handle { text-decoration: underline; text-underline-offset: 0.22em; }
 </style>

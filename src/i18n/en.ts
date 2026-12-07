@@ -42,6 +42,23 @@ const en = {
     feedsTitle: 'Feeds we run.',
     feedsLead: 'Daily posting, copy, community management and content for these accounts.',
     feedsView: 'View on Instagram',
+    viewProject: 'View project',
+  },
+  /** Section heads: a handwritten script word (s) set into a condensed line (m). */
+  heads: {
+    hero: { s: 'Portfolio', m: 'COMCO' },
+    featured: { s: 'Selected', m: 'Work' },
+    services: { s: 'Our', m: 'Services' },
+    why: { s: 'Why', m: 'A team, not a freelancer.' },
+    feeds: { s: 'Feeds', m: 'We run.' },
+    closing: { s: 'Let’s', m: 'Talk.' },
+    work: { s: 'Our', m: 'Work' },
+    servicesPage: { s: 'What we', m: 'Do' },
+    about: { s: 'About us', m: 'We take on the heavy lifting.' },
+    aboutWhy: { s: 'Why', m: 'An agency over a freelancer?' },
+    brands: { s: 'Brands', m: 'We have worked with' },
+    contact: { s: 'Let’s', m: 'Connect.' },
+    next: 'Next',
   },
   closing: {
     title: 'Tell us what you’re building.',
