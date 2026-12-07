@@ -22,7 +22,7 @@ const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.ty
       <p class="lead" data-reveal style="--i:1">{t.closing.title}</p>
     </div>
     <div class="cta__talk">
-      <a class="bubble" href={contact} tabindex="-1" data-typing data-text={t.closing.typed}>
+      <a class="bubble" href={contact} tabindex="-1" data-typing data-text={t.closing.typed} data-reveal="pop">
         <p class="bubble__text"><span class="sr-only">{t.closing.typed}</span><span data-typed aria-hidden="true">{t.closing.typed}</span><span class="bubble__caret" aria-hidden="true"></span></p>
         <svg class="bubble__tail" viewBox="0 0 40 30" aria-hidden="true"><path d="M0 0h40L6 30Z" fill="currentColor" /></svg>
       </a>
@@ -44,6 +44,16 @@ const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.ty
   .cta__head { display: grid; gap: 1.5rem; }
   .cta :global(.cta__title) { font-size: clamp(5rem, 2rem + 13vw, 13rem); line-height: 0.82; }
   .cta__ghost { position: absolute; right: -6%; bottom: -10%; width: clamp(20rem, 52vw, 52rem); color: var(--c-fg); opacity: 0.06; pointer-events: none; --wordmark-dots: transparent; }
+  /* The ghosted wordmark drifts a little slower than the page. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .cta__ghost {
+        --drift: 30%;
+        animation-name: drift; animation-fill-mode: both; animation-timing-function: linear;
+        animation-timeline: view(); animation-range: cover 0% cover 100%;
+      }
+    }
+  }
 
   .bubble {
     position: relative; display: block; text-decoration: none; cursor: text;
@@ -55,6 +65,7 @@ const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.ty
     box-shadow: 0 24px 50px -30px rgb(40 0 0 / 0.55);
     transition: transform var(--dur) var(--ease-out);
   }
+  .bubble { transform-origin: 3rem 100%; }
   .bubble:hover { transform: translateY(-3px) rotate(-0.6deg); }
   .bubble__text { font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 500; line-height: 1.35; letter-spacing: -0.015em; }
   .bubble__caret {

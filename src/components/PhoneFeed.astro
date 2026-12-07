@@ -1,5 +1,8 @@
 ---
-/** An Instagram feed in a phone frame (outer shell + inner screen), linking to the profile. */
+/**
+ * An Instagram feed in a phone frame (outer shell + inner screen), linking to the profile. It tips up into view,
+ * and while it is on screen the feed scrolls itself slowly inside the phone (paused on hover; off with reduced motion).
+ */
 import Media from './Media.astro';
 import type { MediaItem } from '../data/projects';
 import { igUrl } from '../config/site';
@@ -8,7 +11,7 @@ interface Props { handle: string; name: string; image: MediaItem; lang: Lang; i?
 const { handle, name, image, lang, i = 0 } = Astro.props;
 const t = useT(lang);
 ---
-<a class="phone" href={igUrl(handle)} target="_blank" rel="noopener" data-reveal style={`--i:${i}`}>
+<a class="phone" href={igUrl(handle)} target="_blank" rel="noopener" data-reveal="tilt" data-phone style={`--i:${i}`}>
   <span class="phone__shell">
     <span class="phone__screen">
       <span class="phone__bar" aria-hidden="true"><i></i></span>
@@ -43,10 +46,33 @@ const t = useT(lang);
   .phone__bar { position: absolute; top: 8px; left: 0; right: 0; z-index: 3; display: flex; justify-content: center; }
   .phone__bar i { width: 34%; height: 18px; border-radius: 999px; background: #050505; display: block; }
   .phone__screen :global(.media) { position: absolute; inset: 0; border-radius: 0; }
-  .phone__screen :global(.media img) { object-position: top; }
+  .phone__screen :global(.media img) { object-position: top; transform-origin: 50% 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .phone__screen :global(.media img) {
+      scale: 1.14;
+      animation: feed-scroll 14s var(--ease-in-out) infinite alternate paused;
+      animation-delay: calc(var(--i, 0) * -3.5s);
+    }
+    .phone.is-live .phone__screen :global(.media img) { animation-play-state: running; }
+    .phone.is-live:hover .phone__screen :global(.media img) { animation-play-state: paused; }
+  }
+  @keyframes feed-scroll { from { translate: 0 0; } to { translate: 0 -12%; } }
   .phone:hover .phone__shell { transform: translateY(-6px); }
   .phone__meta { display: grid; gap: 0.1rem; padding-left: 0.4rem; }
   .phone__handle { font-weight: 600; }
   .phone__name { color: var(--c-muted); font-size: var(--fs-small); }
   .phone:hover .phone__handle { text-decoration: underline; text-underline-offset: 0.22em; }
 </style>
+<script>
+  // The feed only scrolls while its phone is on screen.
+  let io: IntersectionObserver | undefined;
+  document.addEventListener('astro:page-load', () => {
+    io?.disconnect();
+    const phones = document.querySelectorAll<HTMLElement>('[data-phone]');
+    if (!phones.length) return;
+    io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.target.classList.toggle('is-live', e.isIntersecting);
+    });
+    phones.forEach((el) => io!.observe(el));
+  });
+</script>

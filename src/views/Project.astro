@@ -74,7 +74,7 @@ const tilts = [-3, 2.5, -1.5, 3, -2, 1.5];
       <section class="wrap gallery" aria-label={t.work.gallery}>
         <ul role="list" class="gallery__grid">
           {p.gallery.map((m, i) => (
-            <li><Print item={m} lang={lang} display={300} tilt={tilts[(i + 1) % tilts.length]} i={i % 4} /></li>
+            <li style={`--drift:${[14, -18, 8, -12][i % 4]}px`}><Print item={m} lang={lang} display={300} tilt={tilts[(i + 1) % tilts.length]} i={i % 4} /></li>
           ))}
         </ul>
       </section>
@@ -147,6 +147,16 @@ const tilts = [-3, 2.5, -1.5, 3, -2, 1.5];
   .gallery__grid { columns: 4 12rem; column-gap: clamp(1rem, 2.5vw, 2.25rem); }
   @media (max-width: 599px) { .gallery__grid { columns: 2; } }
   .gallery__grid li { break-inside: avoid; margin-bottom: clamp(1.25rem, 3vw, 2.5rem); }
+  /* Table-top depth: neighbouring prints drift at slightly different speeds (not on phones, where the gaps are
+     tight). */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 600px) {
+    @supports (animation-timeline: view()) {
+      .gallery__grid li {
+        animation-name: drift; animation-fill-mode: both; animation-timing-function: linear;
+        animation-timeline: view(); animation-range: cover 0% cover 100%;
+      }
+    }
+  }
   .disclaimer { padding-bottom: var(--section); max-width: 70ch; }
 
   .next { padding-block: clamp(4rem, 8vw, 6.5rem); }
@@ -154,11 +164,27 @@ const tilts = [-3, 2.5, -1.5, 3, -2, 1.5];
   .next__inner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem; }
   .next__text { display: block; }
   .next__script { font-size: clamp(2.2rem, 1.4rem + 3vw, 4.5rem); }
-  .next__title { display: block; font-family: var(--font-display); text-transform: uppercase; font-size: clamp(3rem, 1.5rem + 7vw, 8rem); line-height: 0.9; transition: transform var(--dur-slow) var(--ease-out); }
+  .next__title {
+    display: block; width: fit-content;
+    font-family: var(--font-display); text-transform: uppercase; font-size: clamp(3rem, 1.5rem + 7vw, 8rem); line-height: 0.9;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 0.05em no-repeat;
+    transition: transform var(--dur-slow) var(--ease-out), background-size 400ms var(--ease-out);
+  }
+  .next__link:hover .next__title, .next__link:focus-visible .next__title { background-size: 100% 0.05em; }
+  /* The next cover slides in from the right and settles into its tilt as the slide arrives. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .next :global(.next__thumb) {
+        animation-name: thumb-in; animation-fill-mode: both; animation-timing-function: linear;
+        animation-timeline: view(); animation-range: entry 10% entry 100%;
+      }
+    }
+  }
+  @keyframes thumb-in { from { translate: 40px 0; rotate: 6deg; opacity: 0.4; } }
   .next :global(.next__thumb) { width: clamp(7rem, 14vw, 13rem); }
   .next__link:hover .next__title { transform: translateX(10px); }
   .next__link:hover :global(.print) { transform: rotate(-2deg) translateY(-6px); box-shadow: var(--shadow-lift); }
   .next__link:focus-visible { outline: none; }
-  .next__link:focus-visible .next__title { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+
   @media (max-width: 600px) { .next :global(.next__thumb) { display: none; } }
 </style>

@@ -88,6 +88,30 @@ const micro = bySlug('design').gallery[0] ?? bySlug('design').cover;
   .owner :global(.owner__big) { grid-column: 1 / span 8; grid-row: 1; }
   .owner :global(.owner__small) { grid-column: 7 / span 5; grid-row: 1; margin-bottom: -8%; position: relative; z-index: 1; }
   .owner__copy { display: grid; gap: 1.1rem; justify-items: start; }
+
+  /* Scroll moments. Owner: the two prints start stacked and spread apart like photos laid out on a table.
+     Macros and micros: the big print grows a little while the small one shrinks. Brands: the names light up one
+     row after another, a roll call. */
+  .owner__prints { view-timeline-name: --owner; }
+  .micros__grid { view-timeline-name: --micros; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .owner :global(.owner__big), .owner :global(.owner__small),
+      .micros :global(.micros__big), .micros :global(.micros__small), .brands__list li {
+        animation-fill-mode: both; animation-timing-function: linear;
+      }
+      .owner :global(.owner__big) { animation-name: spread-right; animation-timeline: --owner; animation-range: entry 10% cover 50%; }
+      .owner :global(.owner__small) { animation-name: spread-left; animation-timeline: --owner; animation-range: entry 10% cover 50%; }
+      .micros :global(.micros__big) { transform-origin: 50% 100%; animation-name: grow; animation-timeline: --micros; animation-range: cover 0% cover 100%; }
+      .micros :global(.micros__small) { transform-origin: 50% 100%; animation-name: shrink; animation-timeline: --micros; animation-range: cover 0% cover 100%; }
+      .brands__list li { animation-name: roll-call; animation-timeline: view(); animation-range: cover 0% cover 35%; }
+    }
+  }
+  @keyframes spread-right { from { translate: 14% 0; } }
+  @keyframes spread-left { from { translate: -22% 0; } }
+  @keyframes grow { from { scale: 1; } to { scale: 1.04; } }
+  @keyframes shrink { from { scale: 1; } to { scale: 0.96; } }
+  @keyframes roll-call { from { opacity: 0.3; } }
   .owner :global(.owner__title) { font-size: var(--fs-h1); max-width: 10ch; margin-bottom: 0.75rem; }
   .owner__name { font-family: var(--font-display); text-transform: uppercase; font-size: var(--fs-h3); line-height: 1; }
   .owner__role { font-size: var(--fs-lead); margin-top: -0.4rem; }
@@ -108,7 +132,12 @@ const micro = bySlug('design').gallery[0] ?? bySlug('design').cover;
   .why__list { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--c-line-strong); }
   @media (min-width: 760px) { .why__list { grid-template-columns: repeat(2, 1fr); column-gap: clamp(2rem, 5vw, 5rem); } }
   @media (min-width: 1100px) { .why__list { grid-template-columns: repeat(3, 1fr); } }
-  .why__list li { display: grid; gap: 0.6rem; align-content: start; padding-block: 2rem 2.25rem; border-bottom: 1px solid var(--c-line-strong); }
+  .why__list li { position: relative; display: grid; gap: 0.6rem; align-content: start; padding-block: 2rem 2.25rem; }
+  .why__list li::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--c-line-strong); transform-origin: 0 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .why__list li::after { transform: scaleX(0); transition: transform 500ms var(--ease-out); transition-delay: calc(100ms + var(--i, 0) * 120ms); }
+    :global(html.js) .why__list li.is-in::after { transform: none; }
+  }
   .why__list h3 { font-size: 1.25rem; font-weight: 600; }
 
   .brands { padding-block: var(--section); display: grid; gap: 2rem; }

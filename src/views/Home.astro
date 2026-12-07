@@ -121,7 +121,7 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
           const work = bySlug(p.work);
           return (
             <li class="pillar" data-reveal style={`--i:${i}`}>
-              <h3 class="pillar__title display">{p.title[lang]}</h3>
+              <h3 class="pillar__title display" data-reveal="wipe" style={`--i:${i}`}><a class="pillar__link" href={`${href(lang, '/services')}#${p.id}`}>{p.title[lang]}</a></h3>
               <div class="pillar__body">
                 <p class="pillar__summary">{p.summary[lang]}</p>
                 <ul role="list" class="pillar__items">
@@ -368,10 +368,33 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
   .collage :global(.collage__item--2) { margin-top: 0.75rem; }
   .collage :global(.collage__item--3) { margin-top: 3.5rem; }
   .collage :global(.media) { aspect-ratio: 3 / 4; }
-  .feat:hover :global(.print) { transform: rotate(calc(var(--tilt) * 0.4)) translateY(-6px); box-shadow: var(--shadow-lift); }
-  .feat:hover :global(.collage__item--1 .print) { transition-delay: 40ms; }
-  .feat:hover :global(.collage__item--2 .print) { transition-delay: 80ms; }
-  .feat:hover :global(.collage__item--3 .print) { transition-delay: 120ms; }
+  /* Hover (pointer only): the prints fan out, each turning further into its tilt and moving outward, a
+     preview of the rest of the project. */
+  .collage :global(.collage__item--0) { --fan: -8px; --drift: 10px; }
+  .collage :global(.collage__item--1) { --fan: -3px; --drift: -14px; }
+  .collage :global(.collage__item--2) { --fan: 3px; --drift: 6px; }
+  .collage :global(.collage__item--3) { --fan: 8px; --drift: -18px; }
+  @media (hover: hover) and (pointer: fine) {
+    .feat :global(.print) { transition-duration: 400ms; }
+    .feat:hover :global(.print) { transform: rotate(calc(var(--tilt) * 1.5)) translate(var(--fan, 0), -4px); box-shadow: var(--shadow-lift); }
+    .feat:hover :global(.collage__item--1 .print) { transition-delay: 30ms; }
+    .feat:hover :global(.collage__item--2 .print) { transition-delay: 60ms; }
+    .feat:hover :global(.collage__item--3 .print) { transition-delay: 90ms; }
+  }
+  /* Scroll: each card settles from 0.96 as it comes in, and its prints drift at three depths. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .feat {
+        animation-name: card-in; animation-fill-mode: both; animation-timing-function: linear;
+        animation-timeline: view(); animation-range: entry 0% entry 70%;
+      }
+      .collage :global(.print-wrap) {
+        animation-name: drift; animation-fill-mode: both; animation-timing-function: linear;
+        animation-timeline: view(); animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+  @keyframes card-in { from { scale: 0.96; } }
   @media (max-width: 599px) {
     .collage { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 0 0.5rem; }
     .collage :global(.collage__item--3) { display: none; }
@@ -387,7 +410,20 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
     align-items: start;
   }
   @media (min-width: 960px) { .pillar { grid-template-columns: 1.1fr 1.4fr auto; } }
+  .pillar { position: relative; }
   .pillar__title { font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.8rem); }
+  .pillar__link {
+    text-decoration: none;
+    background: linear-gradient(var(--red), var(--red)) 0 100% / 0 0.06em no-repeat;
+    transition: background-size 300ms var(--ease-out);
+  }
+  .pillar__link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .pillar__link:focus-visible { outline: none; }
+  .pillar:has(.pillar__link:focus-visible) { outline: 2px solid var(--c-fg); outline-offset: 4px; }
+  .pillar:hover .pillar__link, .pillar__link:focus-visible { background-size: 100% 0.06em; }
+  .services :global(.pillar__print) { transition: translate 400ms var(--ease-out); }
+  .pillar:hover :global(.pillar__print) { translate: -12px 0; }
+  .pillar:hover :global(.pillar__print .print) { transform: none; }
   .pillar__body { display: grid; gap: 1rem; }
   @media (min-width: 720px) { .pillar__body { grid-template-columns: 1fr 1fr; gap: 2rem; } }
   .pillar__summary { max-width: 36ch; }
@@ -405,7 +441,12 @@ const tilts = [[-3, 2.5, -1.5, 3], [2, -2.5, 1.5, -3], [-2, 3, -3, 1.5], [3, -1.
   .why__side { display: grid; gap: 1.5rem; justify-items: start; }
   .why__points { display: grid; gap: 0 clamp(2rem, 4vw, 4rem); }
   @media (min-width: 860px) { .why__points { grid-template-columns: repeat(3, 1fr); } }
-  .why__points li { display: grid; gap: 0.75rem; align-content: start; padding-block: 1.75rem; border-top: 1px solid var(--c-line-strong); }
+  .why__points li { position: relative; display: grid; gap: 0.75rem; align-content: start; padding-block: 1.75rem; }
+  .why__points li::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--c-line-strong); transform-origin: 0 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .why__points li::before { transform: scaleX(0); transition: transform 500ms var(--ease-out); transition-delay: calc(100ms + var(--i, 0) * 120ms); }
+    :global(html.js) .why__points li.is-in::before { transform: none; }
+  }
 
   /* ---------- Feeds ---------- */
   .feeds__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.5rem); align-items: start; position: relative; }

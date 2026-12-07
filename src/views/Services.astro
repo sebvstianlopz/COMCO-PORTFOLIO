@@ -17,7 +17,9 @@ const t = useT(lang);
     <p class="lead" data-reveal style="--i:1">{t.services.lead}</p>
   </section>
 
-  <nav class="wrap jump" aria-label={t.services.title} data-reveal style="--i:2">
+  <!-- The jump pills stick under the header while the three pillars pass, and mark the one being read. -->
+  <div class="pillars">
+  <nav class="wrap jump" aria-label={t.services.title} data-reveal style="--i:2" data-jump>
     <ul role="list">
       {pillars.map((p) => <li><a href={`#${p.id}`}>{p.title[lang]}</a></li>)}
     </ul>
@@ -48,6 +50,7 @@ const t = useT(lang);
       </section>
     );
   })}
+  </div>
 
   <section class="wrap" data-reveal>
     <div class="rates">
@@ -65,19 +68,49 @@ const t = useT(lang);
   @media (min-width: 960px) { .page-head { grid-template-columns: 1.2fr 1fr; align-items: end; gap: 4rem; } }
 
   .jump ul { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-block: 1.25rem; border-top: 1px solid var(--c-line); }
-  .jump a { display: inline-flex; min-height: 2.75rem; align-items: center; padding: 0 1.1rem; border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); text-decoration: none; font-weight: 500; }
+  .jump a {
+    display: inline-flex; min-height: 2.75rem; align-items: center; padding: 0 1.1rem;
+    border: 1px solid var(--c-line-strong); border-radius: var(--r-pill); text-decoration: none; font-weight: 500;
+    transition: background-color 300ms var(--ease-out), border-color 300ms var(--ease-out), color 300ms var(--ease-out);
+  }
   .jump a:hover { border-color: var(--c-fg); background: var(--c-veil); }
+  .jump a[aria-current] { background: var(--red); border-color: var(--red); color: var(--on-red); }
+  /* Wide screens: the pills float as a pill bar under the header and follow it when it tucks away. */
+  @media (min-width: 760px) {
+    .jump { position: sticky; top: 5.6rem; z-index: 5; pointer-events: none; transition: translate var(--dur) var(--ease-out); }
+    .jump ul {
+      pointer-events: auto; width: fit-content; padding: 0.35rem; border: 1px solid var(--c-line);
+      border-radius: var(--r-pill); background: rgb(251 248 243 / 0.92);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      box-shadow: 0 10px 30px -18px rgb(40 20 10 / 0.35);
+    }
+    .jump a { border-color: transparent; }
+    :global(html:has(.hdr.is-hidden)) .jump { translate: 0 -4.7rem; }
+    .pillar { scroll-margin-top: 10rem; }
+  }
 
   .pillar { padding-block: var(--section); scroll-margin-top: 5rem; }
   .pillar__grid { display: grid; gap: 3rem; }
   @media (min-width: 960px) {
     .pillar__grid { grid-template-columns: 5fr 7fr; gap: clamp(3rem, 7vw, 7rem); }
-    .pillar__intro { position: sticky; top: 7.5rem; align-self: start; }
+    .pillar__intro { position: sticky; top: 11rem; align-self: start; }
   }
   .pillar__intro { display: grid; gap: 1.5rem; }
   .pillar__intro h2 { font-size: var(--fs-h1); }
   .pillar__work { display: grid; justify-items: start; gap: 1.25rem; text-decoration: none; max-width: 17rem; margin-top: 1rem; }
   .pillar__work:hover :global(.print) { transform: rotate(calc(var(--tilt) * 0.4)) translateY(-6px); box-shadow: var(--shadow-lift); }
+  /* The pillar's print is picked up: it straightens as its section reaches the middle of the screen and tilts
+     back as it leaves (the section's own scroll progress, since the print itself is pinned). */
+  .pillar { view-timeline-name: --pillar; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pillar__work :global(.print-wrap) {
+        animation-name: straighten; animation-fill-mode: both; animation-timing-function: linear;
+        animation-timeline: --pillar; animation-range: cover 20% cover 80%;
+      }
+    }
+  }
+  @keyframes straighten { 0%, 100% { rotate: 0deg; } 50% { rotate: calc(var(--tilt) * -1); } }
   .pillar__work-label { font-weight: 600; padding-block: 0.3rem; border-bottom: 1px solid var(--c-line-strong); }
   .pillar__work:hover .pillar__work-label { border-color: var(--c-fg); }
   .pillar__items { border-top: 1px solid var(--c-line-strong); }
@@ -87,3 +120,26 @@ const t = useT(lang);
   .rates { padding-block: var(--section); display: grid; gap: 1rem; max-width: 52rem; }
   .rates__text { font-family: var(--font-display); text-transform: uppercase; font-size: var(--fs-h2); line-height: 0.95; }
 </style>
+
+<script>
+  // Mark the pill of the pillar being read (the section that crosses the middle of the screen).
+  let io: IntersectionObserver | undefined;
+  let onScroll: (() => void) | undefined;
+  document.addEventListener('astro:page-load', () => {
+    io?.disconnect();
+    if (onScroll) window.removeEventListener('scroll', onScroll);
+    onScroll = undefined;
+    const nav = document.querySelector<HTMLElement>('[data-jump]');
+    if (!nav) return;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const set = (id: string | null) => links.forEach((a) => (a.getAttribute('href') === `#${id}` ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) set(e.target.id);
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    links.forEach((a) => { const sec = document.getElementById(a.getAttribute('href')!.slice(1)); if (sec) io!.observe(sec); });
+    // Above the first pillar, nothing is marked.
+    const first = document.getElementById(links[0]?.getAttribute('href')!.slice(1) ?? '');
+    onScroll = () => { if (first && first.getBoundingClientRect().top > window.innerHeight / 2) set(null); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+  });
+</script>

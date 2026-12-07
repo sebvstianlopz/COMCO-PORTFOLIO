@@ -188,6 +188,30 @@ html.js [data-reveal='drop'] {
   transition-delay: calc(var(--i, 0) * 110ms);
 }
 html.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+/* wipe: a line of display type is uncovered left to right (the inset overhangs so glyphs are never cut). The clip
+   sits on the child: an element clipped to nothing never reports itself on screen to the observer. */
+html.js [data-reveal='wipe'] { opacity: 1; filter: none; transform: none; transition: none; }
+html.js [data-reveal='wipe'] > * { display: inline-block; clip-path: inset(-0.2em 100% -0.2em -0.2em); }
+/* Ends on no clip at all, so a stretched link inside stays clickable. */
+html.js [data-reveal='wipe'].is-in > * { animation: wipe-in 900ms var(--ease-out) calc(150ms + var(--i, 0) * 90ms) both; }
+@keyframes wipe-in {
+  from { clip-path: inset(-0.2em 100% -0.2em -0.2em); }
+  99.9% { clip-path: inset(-0.2em -0.2em -0.2em -0.2em); }
+  to { clip-path: none; }
+}
+/* tilt: a phone tips up into view from the table. */
+html.js [data-reveal='tilt'] {
+  transform: perspective(900px) rotateX(10deg) translateY(24px);
+  transform-origin: 50% 100%;
+  filter: none;
+}
+/* pop: a small element springs up from its own origin (set transform-origin where it is used). */
+html.js [data-reveal='pop'] {
+  opacity: 0; filter: none; transform: none; scale: 0.9;
+  transition: opacity 400ms var(--ease-out), scale 520ms var(--ease-out), transform var(--dur) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+html.js [data-reveal='pop'].is-in { scale: 1; }
 
 /* Written headings (ScriptHead, project titles, Words): the script word is written in left to right,
    then each condensed word rises out of an invisible baseline. The heading itself never fades. */
@@ -229,6 +253,11 @@ html.js [data-reveal='head'] { opacity: 1; transform: none; filter: none; transi
     }
   }
 }
+/* Depth drift: an element moves a little against the scroll (set --drift where it is used; scroll-linked). */
+@keyframes drift {
+  from { translate: 0 calc(var(--drift, 16px) * -1); }
+  to { translate: 0 var(--drift, 16px); }
+}
 @keyframes slide-open {
   0% { clip-path: inset(4rem 3vw 0 3vw round 2.5rem); }
   99.9% { clip-path: inset(0 0 0 0 round 0); }
@@ -243,7 +272,8 @@ html.js [data-reveal='clip'].is-in { clip-path: inset(0 0 0 0); }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  html.js [data-reveal] { opacity: 1; transform: none; filter: none; clip-path: none; }
+  html.js [data-reveal] { opacity: 1; transform: none; filter: none; clip-path: none; scale: none; }
+  html.js [data-reveal='wipe'] > * { clip-path: none; }
 }
 
 /* Page change is a slide change: the old page sinks back onto the dark table and the new page wipes
