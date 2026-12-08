@@ -61,11 +61,12 @@ const ext = external ? { target: '_blank', rel: 'noopener' } : {};
   .dots { display: inline-flex; gap: 3px; }
   .dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: block; }
   @media (prefers-reduced-motion: no-preference) {
-    /* At rest the dots breathe slowly, like someone about to reply; on hover they type. */
-    .btn--primary .dots i { animation: breathe 3.6s var(--ease-in-out) infinite; }
+    /* After the page settles the dots take two slow breaths, like someone about to reply, then rest; on hover
+       they type a few beats. Nothing here loops for ever. */
+    .btn--primary .dots i { animation: breathe 3.6s var(--ease-in-out) 2; }
     .btn--primary .dots i:nth-child(2) { animation-delay: 0.25s; }
     .btn--primary .dots i:nth-child(3) { animation-delay: 0.5s; }
-    .btn:hover .dots i, .btn:focus-visible .dots i { animation: dot 1.2s var(--ease-in-out) infinite; }
+    .btn:hover .dots i, .btn:focus-visible .dots i { animation: dot 1.2s var(--ease-in-out) 3; }
     .btn:hover .dots i:nth-child(2), .btn:focus-visible .dots i:nth-child(2) { animation-delay: 0.15s; }
     .btn:hover .dots i:nth-child(3), .btn:focus-visible .dots i:nth-child(3) { animation-delay: 0.3s; }
   }

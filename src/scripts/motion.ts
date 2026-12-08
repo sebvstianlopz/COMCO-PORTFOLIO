@@ -1,4 +1,5 @@
 import Lenis from 'lenis';
+import { startScrubs, stopScrubs } from './scrub';
 
 let lenis: Lenis | null = null;
 let io: IntersectionObserver | null = null;
@@ -42,7 +43,16 @@ function progress() {
 
 document.addEventListener('astro:page-load', () => {
   startLenis();
-  lenis?.scrollTo(0, { immediate: true });
+  // A link to a section (#id) lands on that section; any other page starts at the top.
+  const id = location.hash.slice(1);
+  const target = id ? document.getElementById(decodeURIComponent(id)) : null;
+  if (target) {
+    target.scrollIntoView({ block: 'start' }); // honours the section's scroll-margin
+    lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
+  } else {
+    lenis?.scrollTo(0, { immediate: true });
+  }
   reveals();
   progress();
+  if (reduce()) stopScrubs(); else startScrubs();
 });

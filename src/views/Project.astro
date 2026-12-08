@@ -150,12 +150,7 @@ const tilts = [-3, 2.5, -1.5, 3, -2, 1.5];
   /* Table-top depth: neighbouring prints drift at slightly different speeds (not on phones, where the gaps are
      tight). */
   @media (prefers-reduced-motion: no-preference) and (min-width: 600px) {
-    @supports (animation-timeline: view()) {
-      .gallery__grid li {
-        animation-name: drift; animation-fill-mode: both; animation-timing-function: linear;
-        animation-timeline: view(); animation-range: cover 0% cover 100%;
-      }
-    }
+    :global(html.js) .gallery__grid li { translate: 0 calc((var(--p, 0.5) * 2 - 1) * var(--drift, 16px)); }
   }
   .disclaimer { padding-bottom: var(--section); max-width: 70ch; }
 
@@ -173,14 +168,11 @@ const tilts = [-3, 2.5, -1.5, 3, -2, 1.5];
   .next__link:hover .next__title, .next__link:focus-visible .next__title { background-size: 100% 0.05em; }
   /* The next cover slides in from the right and settles into its tilt as the slide arrives. */
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .next :global(.next__thumb) {
-        animation-name: thumb-in; animation-fill-mode: both; animation-timing-function: linear;
-        animation-timeline: view(); animation-range: entry 10% entry 100%;
-      }
+    :global(html.js) .next :global(.next__thumb) {
+      --q: calc(1 - var(--p, 1));
+      translate: calc(40px * var(--q)) 0; rotate: calc(6deg * var(--q)); opacity: calc(1 - 0.6 * var(--q));
     }
   }
-  @keyframes thumb-in { from { translate: 40px 0; rotate: 6deg; opacity: 0.4; } }
   .next :global(.next__thumb) { width: clamp(7rem, 14vw, 13rem); }
   .next__link:hover .next__title { transform: translateX(10px); }
   .next__link:hover :global(.print) { transform: rotate(-2deg) translateY(-6px); box-shadow: var(--shadow-lift); }

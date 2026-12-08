@@ -272,7 +272,7 @@
       {
         "name": "ease-in-out",
         "value": "cubic-bezier(0.65, 0, 0.35, 1)",
-        "purpose": "Looping dots (breathe, type) and view-transition exit."
+        "purpose": "Dots (breathe twice, type on hover) and view-transition exit."
       },
       {
         "name": "ease-press",
@@ -301,7 +301,7 @@
       },
       {
         "name": "marquee",
-        "value": "70s linear infinite, pausable; playbackRate eases up to 3x with Lenis scroll velocity",
+        "value": "70s linear infinite, only while on screen (.band.is-live), pausable; playbackRate eases up to 3x with Lenis scroll velocity",
         "purpose": "Brand band; paused by default under reduced motion."
       },
       {
@@ -321,7 +321,7 @@
       },
       {
         "name": "slide-arrive",
-        "value": "clip-path inset(5% 3% 0 3% round 2.5rem) to none, animation-timeline view(), range entry 0% to 45%",
+        "value": "clip-path inset(4rem 3vw 0 3vw round 2.5rem) to none, scrubbed by --p over entry 0% to 45%; is-open drops the clip",
         "purpose": "Red and burgundy sections (data-slide) open from card to full bleed."
       },
       {
@@ -331,7 +331,7 @@
       },
       {
         "name": "scroll-scrub",
-        "value": "CSS animation-timeline (longhands only) inside @supports; resting state where unsupported",
+        "value": "src/scripts/scrub.ts writes --p (0-1) and --pm (mid-peak) per element over cover/entry/top ranges; CSS maps them with calc() and var(--p, rest) defaults; works in every browser, no Animation objects, so pages reach rest",
         "purpose": "Card scale-in, print drift, pillar straighten, About spreads, brand roll call."
       },
       {
@@ -467,7 +467,7 @@
       "**Do** show photos through `Print` with a small tilt (roughly -4deg to 4deg) and a stagger index, and keep stand-ins capped at about 4x their source width.",
       "**Do** end each page in a conversation: the red closing slide with the typing bubble, a primary button, and email (plus WhatsApp once `waReady`).",
       "**Do** use the client's own work only, recorded in `src/data/media-status.ts` with its status.",
-      "**Do** keep every animation behind `prefers-reduced-motion: no-preference` and give any looping motion a pause control."
+      "**Do** keep every animation behind `prefers-reduced-motion: no-preference`, make ambient loops finite, and give any endless loop a pause control and run it only while on screen."
     ],
     "donts": [
       "**Don't** use a dark agency hero with a showreel, an eyebrow label over a giant slogan, or rows of equal hover-zoom cards.",

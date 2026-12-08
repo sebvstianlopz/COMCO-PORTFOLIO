@@ -101,16 +101,10 @@ const t = useT(lang);
   .pillar__work:hover :global(.print) { transform: rotate(calc(var(--tilt) * 0.4)) translateY(-6px); box-shadow: var(--shadow-lift); }
   /* The pillar's print is picked up: it straightens as its section reaches the middle of the screen and tilts
      back as it leaves (the section's own scroll progress, since the print itself is pinned). */
-  .pillar { view-timeline-name: --pillar; }
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .pillar__work :global(.print-wrap) {
-        animation-name: straighten; animation-fill-mode: both; animation-timing-function: linear;
-        animation-timeline: --pillar; animation-range: cover 20% cover 80%;
-      }
-    }
+    /* --pm from src/scripts/scrub.ts: 0 as the section enters and leaves (cover 20% to 80%), 1 at its middle. */
+    :global(html.js) .pillar__work :global(.print-wrap) { rotate: calc(var(--tilt) * -1 * var(--pm, 0)); }
   }
-  @keyframes straighten { 0%, 100% { rotate: 0deg; } 50% { rotate: calc(var(--tilt) * -1); } }
   .pillar__work-label { font-weight: 600; padding-block: 0.3rem; border-bottom: 1px solid var(--c-line-strong); }
   .pillar__work:hover .pillar__work-label { border-color: var(--c-fg); }
   .pillar__items { border-top: 1px solid var(--c-line-strong); }

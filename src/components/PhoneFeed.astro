@@ -48,12 +48,12 @@ const t = useT(lang);
   .phone__screen :global(.media) { position: absolute; inset: 0; border-radius: 0; }
   .phone__screen :global(.media img) { object-position: top; transform-origin: 50% 0; }
   @media (prefers-reduced-motion: no-preference) {
-    .phone__screen :global(.media img) {
-      scale: 1.14;
-      animation: feed-scroll 14s var(--ease-in-out) infinite alternate paused;
+    .phone__screen :global(.media img) { scale: 1.14; }
+    /* The feed drifts only while its phone is on screen; off screen the animation is removed entirely. */
+    .phone.is-live .phone__screen :global(.media img) {
+      animation: feed-scroll 14s var(--ease-in-out) infinite alternate;
       animation-delay: calc(var(--i, 0) * -3.5s);
     }
-    .phone.is-live .phone__screen :global(.media img) { animation-play-state: running; }
     .phone.is-live:hover .phone__screen :global(.media img) { animation-play-state: paused; }
   }
   @keyframes feed-scroll { from { translate: 0 0; } to { translate: 0 -12%; } }

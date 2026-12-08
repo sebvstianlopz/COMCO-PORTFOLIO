@@ -46,13 +46,7 @@ const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.ty
   .cta__ghost { position: absolute; right: -6%; bottom: -10%; width: clamp(20rem, 52vw, 52rem); color: var(--c-fg); opacity: 0.06; pointer-events: none; --wordmark-dots: transparent; }
   /* The ghosted wordmark drifts a little slower than the page. */
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .cta__ghost {
-        --drift: 30%;
-        animation-name: drift; animation-fill-mode: both; animation-timing-function: linear;
-        animation-timeline: view(); animation-range: cover 0% cover 100%;
-      }
-    }
+    :global(html.js) .cta__ghost { translate: 0 calc((var(--p, 0.5) * 2 - 1) * 30%); }
   }
 
   .bubble {
@@ -71,9 +65,12 @@ const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.ty
   .bubble__caret {
     display: inline-block; width: 2px; height: 1.1em; margin-left: 2px;
     background: var(--red); vertical-align: -0.15em;
-    animation: caret 1s steps(1) infinite;
   }
+  /* The caret blinks while the message types and three times after, then holds still. */
+  .bubble.is-typing .bubble__caret { animation: caret-typing 1s steps(1) infinite; }
+  .bubble.is-typed .bubble__caret { animation: caret 1s steps(1) 3; }
   @keyframes caret { 50% { opacity: 0; } }
+  @keyframes caret-typing { 50% { opacity: 0; } }
   .bubble__tail { position: absolute; left: 2.2rem; bottom: -22px; width: 34px; color: var(--c-paper); }
 
   .cta__actions { display: grid; justify-items: start; gap: 1.25rem; margin-top: 2.75rem; }
@@ -102,9 +99,11 @@ const contact = `${href(lang, '/contact')}?msg=${encodeURIComponent(t.closing.ty
         if (!entries.some((e) => e.isIntersecting)) return;
         io.disconnect();
         let i = 0;
+        el.classList.add('is-typing');
         const step = () => {
           target.textContent = text.slice(0, ++i);
           if (i < text.length) setTimeout(step, text[i - 1] === ',' ? 320 : 42 + Math.random() * 50);
+          else { el.classList.remove('is-typing'); el.classList.add('is-typed'); }
         };
         setTimeout(step, 500);
       }, { threshold: 0.6 });

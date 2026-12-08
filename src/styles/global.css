@@ -236,30 +236,15 @@ html.js [data-reveal='head'] { opacity: 1; transform: none; filter: none; transi
 }
 
 /* Slides arrive as slides: a red or burgundy section opens from a rounded card to full bleed as it
-   scrolls in. Scroll-linked, so it scrubs with the page; browsers without scroll timelines show the
-   resting state. The last keyframe drops the clip so nothing that overhangs the section is cut. */
+   scrolls in (over the first 45% of its entry). Depth drift elsewhere uses the same progress: an element
+   moves from -drift to +drift as it crosses the screen, translate 0 calc((var(--p, 0.5) * 2 - 1) * var(--drift)). Scroll-linked effects are driven by src/scripts/scrub.ts,
+   which writes the progress as --p (0 to 1) and --pm (0 at the ends, 1 in the middle); the defaults in
+   var() are the resting state. Once open, the slide drops its clip so nothing that overhangs it is cut. */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    /* Longhands on purpose: the minifier would fold a shorthand plus animation-timeline into one
-       `animation` declaration, which browsers reject. */
-    [data-slide] {
-      animation-name: slide-open;
-      animation-fill-mode: both;
-      animation-timing-function: linear;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
+  html.js [data-slide]:not(.is-open) {
+    --q: calc(1 - var(--p, 1));
+    clip-path: inset(calc(4rem * var(--q)) calc(3vw * var(--q)) 0 calc(3vw * var(--q)) round calc(2.5rem * var(--q)));
   }
-}
-/* Depth drift: an element moves a little against the scroll (set --drift where it is used; scroll-linked). */
-@keyframes drift {
-  from { translate: 0 calc(var(--drift, 16px) * -1); }
-  to { translate: 0 var(--drift, 16px); }
-}
-@keyframes slide-open {
-  0% { clip-path: inset(4rem 3vw 0 3vw round 2.5rem); }
-  99.9% { clip-path: inset(0 0 0 0 round 0); }
-  100% { clip-path: none; }
 }
 html.js [data-reveal='clip'].is-in { clip-path: inset(0 0 0 0); }
 
